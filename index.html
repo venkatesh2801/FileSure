@@ -2,164 +2,49 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<title>Tarangini Packaging, year by year</title>
-<meta name="claude:search" content="A scrolling story that turns one made-up company’s yearly filings into plain English. Stacks of cartons show sales growing year by year, followed by profit, people, loans, questions to ask, and how problems in the data were found and fixed. A visual company timeline and annual report explainer.">
+<title>Tarangini Packaging, from filings to story</title>
+<meta name="claude:search" content="A scroll-driven 3D story about a made-up company. Its filings float as paper documents, sort themselves into years and become a 3D chart of sales and profit, with data problems fixed in view. Tap any document to read it, drag to look around, or open another filings file.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="One made-up company’s filings, told as a story a business owner can follow in a minute.">
+<meta name="description" content="One made-up company's filings, told as a story a business owner can follow in a minute.">
+<link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/scene.js">
+<link rel="modulepreload" href="js/vendor/three.module.min.js">
 </head>
 <body>
-
-<header class="top">
-  <p>This company and every figure are made up.</p>
-  <nav class="scroll" aria-label="Sections">
-    <a href="#story">Story</a>
-    <a href="#profit">Profit</a>
-    <a href="#people">People and money</a>
-    <a href="#decide">Before you decide</a>
-    <a href="#fixes">Data fixes</a>
-    <a href="#filings">All filings</a>
-  </nav>
-</header>
+<header class="top"><strong id="name">Company filings</strong><nav class="rail" id="rail" aria-label="Jump to a year"></nav></header>
 
 <main>
-<section class="story" id="story">
-  <div class="intro">
-    <h1>Tarangini Packaging went from ₹18 lakh to ₹11 crore in yearly sales</h1>
-    <p>It began in 2016 with two directors. It lost money twice, borrowed ₹120 lakh and changed a director. Every set of accounts since 2021-22 shows a profit.</p>
-    <p class="hint">Scroll to go year by year, or tap a stack.</p>
-  </div>
+  <section class="state" id="state" aria-live="polite"><h1>Reading the filings</h1></section>
 
-  <figure class="stage" aria-labelledby="stage-title">
-    <figcaption>
-      <strong id="stage-title">Sales each year, in ₹ lakh</strong>
-      <span><i class="carton key"></i> 1 carton = ₹100 lakh (₹1 crore)</span>
-    </figcaption>
-    <ol class="stacks" id="stacks"></ol>
-  </figure>
-
-  <div class="steps" id="steps"></div>
-</section>
-
-<section class="profit" id="profit">
-  <div class="wrap">
-    <h2>It now keeps about ₹9 of every ₹100 it sells</h2>
-    <p class="lead">Sales show how big a company is. Profit shows what is left after paying its costs. Tap a year to compare.</p>
-    <div class="profit-grid">
-      <figure>
-        <figcaption><strong>Profit or loss each year, in ₹ lakh</strong>
-          <span class="legend"><i class="gain"></i>Profit <i class="loss"></i>Loss</span>
-        </figcaption>
-        <div class="bars" id="bars"></div>
-      </figure>
-      <div class="hundred" id="hundred" aria-live="polite"></div>
-    </div>
-    <details class="table">
-      <summary>See the numbers as a table</summary>
-      <div class="scroll"><table id="table"></table></div>
-    </details>
-  </div>
-</section>
-
-<section class="people" id="people">
-  <div class="wrap">
-    <h2>Who runs it, who owns it and who paid for it</h2>
-    <div class="runs">
-      <h3>Running it</h3>
-      <p>Directors make the decisions. On 02/12/2020 the company filed that one had left and another had joined.</p>
-      <div id="directors"></div>
-    </div>
-    <div class="owns">
-      <h3>Owning it</h3>
-      <p>Shareholders own the company. The count went from 2 to 5, but the returns for the years between aren’t in the file, so we can’t say exactly when.</p>
-      <ul id="owners"></ul>
-    </div>
-    <div class="funds">
-      <h3>Paying for it</h3>
-      <p>Money put in by owners doesn’t have to be repaid. A loan does.</p>
-      <ul id="money"></ul>
-      <div class="unknown" id="loan-note"></div>
-    </div>
-  </div>
-</section>
-
-<section class="decide" id="decide">
-  <div class="wrap">
-    <h2>If you were thinking of investing</h2>
-    <div class="cols">
-      <div>
-        <h3>What looks good</h3>
-        <ul>
-          <li>Sales grew in each of the last three years: 55%, 40%, then 26%.</li>
-          <li>It keeps more of each sale: ₹7.22 of every ₹100 in <span class="nb">2021-22</span>, ₹9.10 in <span class="nb">2024-25</span>.</li>
-          <li>Profit passed ₹100 lakh for the first time in <span class="nb">2024-25</span>.</li>
-        </ul>
+  <div id="page" hidden>
+    <section class="story">
+      <div class="stage" id="stage"></div>
+      <div class="steps" id="steps"></div>
+    </section>
+    <section class="after">
+      <div class="wrap asks" id="asks"></div>
+      <div class="wrap" id="fixed">
+        <h2>What we found and fixed in the data</h2>
+        <table><thead><tr><th scope="col">Problem</th><th scope="col">In the file</th><th scope="col">What we did</th></tr></thead><tbody id="fixes"></tbody></table>
       </div>
-      <div>
-        <h3>What needs care</h3>
-        <ul>
-          <li>Growth is slowing, even though it is still strong.</li>
-          <li>It lost ₹22.6 lakh in 2019-20, the same year it registered a ₹120 lakh loan.</li>
-          <li>Nothing here shows how it did in 2020-21.</li>
-          <li>The 2023-24 figures rely on our correction.</li>
-        </ul>
+      <div class="wrap">
+        <h2>Every filing, and what it is for</h2>
+        <div id="kinds"></div>
       </div>
-      <div>
-        <h3>What to ask the company for</h3>
-        <ul>
-          <li>Proof from the bank that the loan is cleared</li>
-          <li>The 2020-21 accounts</li>
-          <li>The original 2023-24 accounts, to confirm the unit</li>
-          <li>Its cash, debts and assets today</li>
-          <li>The current list of shareholders</li>
-          <li>What it makes and who its biggest customers are</li>
-        </ul>
-      </div>
-    </div>
-    <p class="note">These filings are a starting point, not enough for an investment decision on their own.</p>
+    </section>
   </div>
-</section>
-
-<section class="fixes" id="fixes">
-  <div class="wrap">
-    <h2>The raw data told a very different story</h2>
-    <p class="lead">Here are the sales figures exactly as filed. Mixed units make the first year look enormous and every other year vanish. Switch to see what our fixes changed.</p>
-    <figure class="compare">
-      <div class="switch" role="group" aria-label="Which figures to show">
-        <button type="button" id="show-raw" aria-pressed="true">As filed</button>
-        <button type="button" id="show-clean" aria-pressed="false">After our fixes</button>
-      </div>
-      <div class="rows raw" id="rows"></div>
-      <figcaption id="rows-note" aria-live="polite"></figcaption>
-    </figure>
-    <h3 class="sub">Six problems, and what we did about each</h3>
-    <p class="lead">We fixed what the evidence supports and flagged what it doesn’t. The original values are all still here.</p>
-    <div class="labels" id="labels"></div>
-    <div class="gaps">
-      <h3>What isn’t in the file</h3>
-      <dl id="gaps"></dl>
-    </div>
-  </div>
-</section>
-
-<section class="filings" id="filings">
-  <div class="wrap">
-    <h2>All 18 filings, and what each kind is for</h2>
-    <p class="lead">Companies send forms to the government when they start, once a year, and whenever something important changes. Open a kind to see its filings, and a filing to see the original record.</p>
-    <div id="kinds"></div>
-  </div>
-</section>
 </main>
 
-<footer><p>Built from one file of made-up filings. ₹1 lakh is ₹1,00,000, and 100 lakh is ₹1 crore. Dates are day/month/year, as on company forms. A financial year runs from April to March.</p></footer>
+<footer>
+  <div class="wrap">
+    <p>₹1 lakh is ₹1,00,000, and 100 lakh is ₹1 crore. A financial year runs from April to March.</p>
+    <label class="open">Open another filings file<input type="file" id="file" accept=".json,application/json"></label>
+  </div>
+</footer>
 
-<div popover id="unit-note" class="pop">
-  <h3>We corrected this year</h3>
-  <p id="unit-text"></p>
-  <button type="button" popovertarget="unit-note" popovertargetaction="hide">Close</button>
-</div>
-
-<noscript><p class="error">This page needs JavaScript to read the filings.</p></noscript>
+<dialog id="doc" aria-labelledby="doc-title"><h3 id="doc-title"></h3><dl id="doc-fields"></dl><button type="button" id="doc-close">Close</button></dialog>
+<noscript><p class="state">This page needs JavaScript to read the filings.</p></noscript>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

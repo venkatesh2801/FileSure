@@ -1,0 +1,89 @@
+{
+ "note": "Made-up data for testing.",
+ "company": "Mistakes Example Private Limited",
+ "filings": [
+  {
+   "id": "W1",
+   "form": "Incorporation",
+   "filed": "2021-04-01",
+   "financial_year": null,
+   "directors": [
+    "Asha <script>alert(1)</script>"
+   ],
+   "capital_inr": 100000
+  },
+  {
+   "id": "W2",
+   "form": "Accounts",
+   "filed": "2022-10-20",
+   "financial_year": "2021-22",
+   "unit": "lakhs",
+   "revenue": 40,
+   "profit": 3
+  },
+  {
+   "id": "W3",
+   "form": "Accounts",
+   "filed": "2023-10-20",
+   "financial_year": "2022-23",
+   "unit": "lakhs",
+   "revenue": 55,
+   "profit": 5
+  },
+  {
+   "id": "W4",
+   "form": "Accounts",
+   "filed": "31/02/2024",
+   "financial_year": "2023-24",
+   "unit": "lakhs",
+   "revenue": 60,
+   "profit": 6
+  },
+  {
+   "id": "W5",
+   "form": "Accounts",
+   "filed": "2024-10-20",
+   "financial_year": "2023-24",
+   "unit": "lakhs",
+   "revenue": "sixty",
+   "profit": 6
+  },
+  {
+   "id": "W6",
+   "form": "Accounts",
+   "filed": "2024-10-20",
+   "financial_year": "2023-24",
+   "unit": "dollars",
+   "revenue": 60,
+   "profit": 6
+  },
+  {
+   "id": "W7",
+   "form": "Accounts",
+   "filed": "2024-10-20",
+   "financial_year": "2023-29",
+   "unit": "lakhs",
+   "revenue": 60,
+   "profit": 6
+  },
+  {
+   "id": "W8",
+   "form": "Loan registered",
+   "filed": "2022-05-05"
+  },
+  null,
+  "hello",
+  {
+   "form": "Accounts"
+  },
+  {
+   "id": "W2",
+   "form": "Accounts",
+   "filed": "2022-10-20",
+   "financial_year": "2021-22",
+   "unit": "lakhs",
+   "revenue": 99,
+   "profit": 3
+  }
+ ]
+}
