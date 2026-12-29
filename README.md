@@ -38,6 +38,8 @@ Also missing: accounts for 2020-21, and annual returns for 6 of 9 years. These a
 - `empty.json`: says there are no filings yet
 - `wrong.json`: leaves out the records it can't use, says why, and tells the rest of the story
 - `long.json`: 35 years, 73 filings, very long names and very large amounts
+- `small-company.json`: 2 years, 5 filings
+- `large-company.json`: 45 years, 500 records, with 4 duplicates, 2 wrong units, 3 revised years, 3 missing years, 10 impossible loan dates and 2 unusable records planted in it
 
 A damaged file, a failed download, or a device that can't show 3D each get their own message. The text tells the whole story without the 3D view.
 

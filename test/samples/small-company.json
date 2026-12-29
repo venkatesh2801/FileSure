@@ -1,0 +1,50 @@
+{
+ "note": "This company and every figure are made up.",
+ "company": "Kaveri Lamps Private Limited",
+ "filings": [
+  {
+   "id": "K101",
+   "form": "Incorporation",
+   "filed": "2022-05-09",
+   "financial_year": null,
+   "directors": [
+    "Nila Raman",
+    "Dev Pillai"
+   ],
+   "capital_inr": 200000
+  },
+  {
+   "id": "K118",
+   "form": "Accounts",
+   "filed": "2023-10-21",
+   "financial_year": "2022-23",
+   "unit": "rupees",
+   "revenue": 950000,
+   "profit": -120000
+  },
+  {
+   "id": "K119",
+   "form": "Annual return",
+   "filed": "2023-11-19",
+   "financial_year": "2022-23",
+   "shareholders": 2
+  },
+  {
+   "id": "K140",
+   "form": "Loan registered",
+   "filed": "14/08/2023",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 1500000
+  },
+  {
+   "id": "K163",
+   "form": "Accounts",
+   "filed": "2024-10-25",
+   "financial_year": "2023-24",
+   "unit": "lakhs",
+   "revenue": 31.2,
+   "profit": 2.6
+  }
+ ]
+}

@@ -1,0 +1,3884 @@
+{
+ "note": "This company and every figure are made up.",
+ "company": "Godavari Engineering and Tools Private Limited",
+ "filings": [
+  {
+   "id": "G1003",
+   "form": "Incorporation",
+   "filed": "1979-08-14",
+   "financial_year": null,
+   "directors": [
+    "Anita Bose C.",
+    "Kiran Bose J.",
+    "Nisha Reddy P."
+   ],
+   "capital_inr": 500000
+  },
+  {
+   "id": "G1006",
+   "form": "Accounts",
+   "filed": "1980-10-18",
+   "financial_year": "1979-80",
+   "unit": "rupees",
+   "revenue": 4970000,
+   "profit": 330000
+  },
+  {
+   "id": "G1008",
+   "form": "Annual return",
+   "filed": "1980-11-02",
+   "financial_year": "1979-80",
+   "shareholders": 9
+  },
+  {
+   "id": "G1012",
+   "form": "Loan registered",
+   "filed": "1980-02-10",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 601979
+  },
+  {
+   "id": "G1014",
+   "form": "Loan repaid",
+   "filed": "1982-05-03",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 601979
+  },
+  {
+   "id": "G1015",
+   "form": "Director left",
+   "filed": "1980-01-07",
+   "financial_year": null,
+   "name": "Nisha Reddy P."
+  },
+  {
+   "id": "G1019",
+   "form": "Director joined",
+   "filed": "1980-01-07",
+   "financial_year": null,
+   "name": "Imran Reddy Q."
+  },
+  {
+   "id": "G1022",
+   "form": "Loan registered",
+   "filed": "1980-02-13",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 403979
+  },
+  {
+   "id": "G1024",
+   "form": "Loan repaid",
+   "filed": "1981-05-21",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 403979
+  },
+  {
+   "id": "G1025",
+   "form": "Loan registered",
+   "filed": "1980-02-06",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 804979
+  },
+  {
+   "id": "G1027",
+   "form": "Loan repaid",
+   "filed": "1981-05-03",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 804979
+  },
+  {
+   "id": "G1028",
+   "form": "Loan registered",
+   "filed": "1980-03-10",
+   "financial_year": null,
+   "lender": "Test Finance",
+   "amount_inr": 505979
+  },
+  {
+   "id": "G1031",
+   "form": "Loan repaid",
+   "filed": "1982-05-08",
+   "financial_year": null,
+   "lender": "Test Finance",
+   "amount_inr": 505979
+  },
+  {
+   "id": "G1032",
+   "form": "Accounts",
+   "filed": "1981-10-01",
+   "financial_year": "1980-81",
+   "unit": "rupees",
+   "revenue": 4280000,
+   "profit": -340000
+  },
+  {
+   "id": "G1035",
+   "form": "Annual return",
+   "filed": "1981-11-12",
+   "financial_year": "1980-81",
+   "shareholders": 11
+  },
+  {
+   "id": "G1039",
+   "form": "Loan registered",
+   "filed": "1981-02-17",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 701980
+  },
+  {
+   "id": "G1041",
+   "form": "Loan repaid",
+   "filed": "1982-05-01",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 701980
+  },
+  {
+   "id": "G1043",
+   "form": "Loan registered",
+   "filed": "1981-01-24",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 602980
+  },
+  {
+   "id": "G1045",
+   "form": "Loan repaid",
+   "filed": "1983-05-03",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 602980
+  },
+  {
+   "id": "G1049",
+   "form": "Loan registered",
+   "filed": "1981-03-28",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 103980
+  },
+  {
+   "id": "G1051",
+   "form": "Loan repaid",
+   "filed": "1983-05-06",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 103980
+  },
+  {
+   "id": "G1052",
+   "form": "Loan registered",
+   "filed": "1981-03-14",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 404980
+  },
+  {
+   "id": "G1054",
+   "form": "Loan repaid",
+   "filed": "1983-05-18",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 404980
+  },
+  {
+   "id": "G1057",
+   "form": "Director left",
+   "filed": "1981-01-18",
+   "financial_year": null,
+   "name": "Imran Reddy Q."
+  },
+  {
+   "id": "G1061",
+   "form": "Director joined",
+   "filed": "1981-01-18",
+   "financial_year": null,
+   "name": "Tara Patel Y."
+  },
+  {
+   "id": "G1062",
+   "form": "Director left",
+   "filed": "1981-01-27",
+   "financial_year": null,
+   "name": "Kiran Bose J."
+  },
+  {
+   "id": "G1066",
+   "form": "Director joined",
+   "filed": "1981-01-27",
+   "financial_year": null,
+   "name": "Kiran Nair H."
+  },
+  {
+   "id": "G1068",
+   "form": "Accounts",
+   "filed": "1982-10-28",
+   "financial_year": "1981-82",
+   "unit": "rupees",
+   "revenue": 4790000,
+   "profit": 370000
+  },
+  {
+   "id": "G1069",
+   "form": "Annual return",
+   "filed": "1982-11-17",
+   "financial_year": "1981-82",
+   "shareholders": 13
+  },
+  {
+   "id": "G1072",
+   "form": "Director left",
+   "filed": "1982-03-15",
+   "financial_year": null,
+   "name": "Kiran Nair H."
+  },
+  {
+   "id": "G1076",
+   "form": "Director joined",
+   "filed": "1982-03-15",
+   "financial_year": null,
+   "name": "Anita Reddy A."
+  },
+  {
+   "id": "G1077",
+   "form": "Director left",
+   "filed": "1982-02-20",
+   "financial_year": null,
+   "name": "Anita Reddy A."
+  },
+  {
+   "id": "G1080",
+   "form": "Director joined",
+   "filed": "1982-02-20",
+   "financial_year": null,
+   "name": "Kiran Thomas H."
+  },
+  {
+   "id": "G1083",
+   "form": "Director left",
+   "filed": "1982-03-02",
+   "financial_year": null,
+   "name": "Anita Bose C."
+  },
+  {
+   "id": "G1084",
+   "form": "Director joined",
+   "filed": "1982-03-02",
+   "financial_year": null,
+   "name": "Meena Iyer H."
+  },
+  {
+   "id": "G1085",
+   "form": "Director left",
+   "filed": "1982-02-04",
+   "financial_year": null,
+   "name": "Tara Patel Y."
+  },
+  {
+   "id": "G1088",
+   "form": "Director joined",
+   "filed": "1982-02-04",
+   "financial_year": null,
+   "name": "Suresh Shah G."
+  },
+  {
+   "id": "G1089",
+   "form": "Share allotment",
+   "filed": "1982-03-02",
+   "financial_year": null,
+   "shares": 38000,
+   "raised_inr": 100000
+  },
+  {
+   "id": "G1093",
+   "form": "Loan registered",
+   "filed": "1982-01-02",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 506981
+  },
+  {
+   "id": "G1094",
+   "form": "Loan repaid",
+   "filed": "1983-05-09",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 506981
+  },
+  {
+   "id": "G1096",
+   "form": "Accounts",
+   "filed": "1983-10-21",
+   "financial_year": "1982-83",
+   "unit": "rupees",
+   "revenue": 5780000,
+   "profit": 390000
+  },
+  {
+   "id": "G1096",
+   "form": "Accounts",
+   "filed": "21/10/1983",
+   "financial_year": "1982-83",
+   "unit": "rupees",
+   "revenue": 5780000,
+   "profit": 390000
+  },
+  {
+   "id": "G1098",
+   "form": "Annual return",
+   "filed": "1983-11-08",
+   "financial_year": "1982-83",
+   "shareholders": 14
+  },
+  {
+   "id": "G1102",
+   "form": "Share allotment",
+   "filed": "1983-02-28",
+   "financial_year": null,
+   "shares": 17000,
+   "raised_inr": 100000
+  },
+  {
+   "id": "G1104",
+   "form": "Loan registered",
+   "filed": "1983-01-23",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 402982
+  },
+  {
+   "id": "G1105",
+   "form": "Loan repaid",
+   "filed": "1985-05-10",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 402982
+  },
+  {
+   "id": "G1107",
+   "form": "Director left",
+   "filed": "1983-03-03",
+   "financial_year": null,
+   "name": "Meena Iyer H."
+  },
+  {
+   "id": "G1110",
+   "form": "Director joined",
+   "filed": "1983-03-03",
+   "financial_year": null,
+   "name": "Leela Iyer A."
+  },
+  {
+   "id": "G1111",
+   "form": "Share allotment",
+   "filed": "1983-02-18",
+   "financial_year": null,
+   "shares": 6000,
+   "raised_inr": 300000
+  },
+  {
+   "id": "G1114",
+   "form": "Loan registered",
+   "filed": "1983-02-08",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 405982
+  },
+  {
+   "id": "G1118",
+   "form": "Loan repaid",
+   "filed": "1984-05-27",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 405982
+  },
+  {
+   "id": "G1121",
+   "form": "Accounts",
+   "filed": "1984-10-16",
+   "financial_year": "1983-84",
+   "unit": "rupees",
+   "revenue": 6990000,
+   "profit": 610000
+  },
+  {
+   "id": "G1125",
+   "form": "Annual return",
+   "filed": "1984-11-13",
+   "financial_year": "1983-84",
+   "shareholders": 16
+  },
+  {
+   "id": "G1126",
+   "form": "Loan registered",
+   "filed": "1984-02-25",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 1101983
+  },
+  {
+   "id": "G1130",
+   "form": "Loan repaid",
+   "filed": "1986-05-05",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 1101983
+  },
+  {
+   "id": "G1134",
+   "form": "Loan registered",
+   "filed": "1984-01-11",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 1102983
+  },
+  {
+   "id": "G1137",
+   "form": "Loan repaid",
+   "filed": "1983-06-11",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 1102983
+  },
+  {
+   "id": "G1140",
+   "form": "Loan registered",
+   "filed": "1984-02-11",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 403983
+  },
+  {
+   "id": "G1143",
+   "form": "Loan repaid",
+   "filed": "1983-06-22",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 403983
+  },
+  {
+   "id": "G1147",
+   "form": "Loan registered",
+   "filed": "1984-01-20",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 304983
+  },
+  {
+   "id": "G1148",
+   "form": "Loan repaid",
+   "filed": "1986-05-16",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 304983
+  },
+  {
+   "id": "G1152",
+   "form": "Share allotment",
+   "filed": "1984-02-05",
+   "financial_year": null,
+   "shares": 21000,
+   "raised_inr": 400000
+  },
+  {
+   "id": "G1155",
+   "form": "Loan registered",
+   "filed": "1984-02-16",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 606983
+  },
+  {
+   "id": "G1159",
+   "form": "Loan repaid",
+   "filed": "1986-05-12",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 606983
+  },
+  {
+   "id": "G1161",
+   "form": "Accounts",
+   "filed": "1985-10-06",
+   "financial_year": "1984-85",
+   "unit": "rupees",
+   "revenue": 8400000,
+   "profit": 590000
+  },
+  {
+   "id": "G1163",
+   "form": "Director left",
+   "filed": "1985-01-21",
+   "financial_year": null,
+   "name": "Kiran Thomas H."
+  },
+  {
+   "id": "G1166",
+   "form": "Director joined",
+   "filed": "1985-01-21",
+   "financial_year": null,
+   "name": "Suresh Nair V."
+  },
+  {
+   "id": "G1168",
+   "form": "Share allotment",
+   "filed": "1985-03-26",
+   "financial_year": null,
+   "shares": 18000,
+   "raised_inr": 200000
+  },
+  {
+   "id": "G1169",
+   "form": "Loan registered",
+   "filed": "1985-03-04",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 403984
+  },
+  {
+   "id": "G1170",
+   "form": "Loan repaid",
+   "filed": "1987-05-19",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 403984
+  },
+  {
+   "id": "G1173",
+   "form": "Loan registered",
+   "filed": "1985-02-03",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 1304984
+  },
+  {
+   "id": "G1177",
+   "form": "Loan repaid",
+   "filed": "1986-05-19",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 1304984
+  },
+  {
+   "id": "G1180",
+   "form": "Director left",
+   "filed": "1985-03-11",
+   "financial_year": null,
+   "name": "Leela Iyer A."
+  },
+  {
+   "id": "G1183",
+   "form": "Director joined",
+   "filed": "1985-03-11",
+   "financial_year": null,
+   "name": "Gopal Gill I."
+  },
+  {
+   "id": "G1185",
+   "form": "Accounts",
+   "filed": "1986-10-17",
+   "financial_year": "1985-86",
+   "unit": "rupees",
+   "revenue": 9380000,
+   "profit": 880000
+  },
+  {
+   "id": "G1186",
+   "form": "Annual return",
+   "filed": "1986-11-13",
+   "financial_year": "1985-86",
+   "shareholders": 18
+  },
+  {
+   "id": "G1188",
+   "form": "Director left",
+   "filed": "1986-02-15",
+   "financial_year": null,
+   "name": "Suresh Nair V."
+  },
+  {
+   "id": "G1192",
+   "form": "Director joined",
+   "filed": "1986-02-15",
+   "financial_year": null,
+   "name": "Ravi Thomas F."
+  },
+  {
+   "id": "G1195",
+   "form": "Loan registered",
+   "filed": "1986-01-12",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 1202985
+  },
+  {
+   "id": "G1196",
+   "form": "Loan registered",
+   "filed": "1986-02-05",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 203985
+  },
+  {
+   "id": "G1199",
+   "form": "Loan repaid",
+   "filed": "1988-05-23",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 203985
+  },
+  {
+   "id": "G1200",
+   "form": "Loan registered",
+   "filed": "1986-03-20",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 1304985
+  },
+  {
+   "id": "G1201",
+   "form": "Loan repaid",
+   "filed": "1987-05-15",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 1304985
+  },
+  {
+   "id": "G1202",
+   "form": "Accounts",
+   "filed": "1987-10-14",
+   "financial_year": "1986-87",
+   "unit": "lakhs",
+   "revenue": 104.1,
+   "profit": 9.7
+  },
+  {
+   "id": "G1204",
+   "form": "Annual return",
+   "filed": "1987-11-01",
+   "financial_year": "1986-87",
+   "shareholders": 19
+  },
+  {
+   "id": "G1206",
+   "form": "Loan registered",
+   "filed": "1987-01-26",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 701986
+  },
+  {
+   "id": "G1207",
+   "form": "Loan repaid",
+   "filed": "1988-05-27",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 701986
+  },
+  {
+   "id": "G1209",
+   "form": "Loan registered",
+   "filed": "1987-02-19",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 1302986
+  },
+  {
+   "id": "G1213",
+   "form": "Loan repaid",
+   "filed": "1989-05-17",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 1302986
+  },
+  {
+   "id": "G1215",
+   "form": "Loan registered",
+   "filed": "1987-01-06",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 1703986
+  },
+  {
+   "id": "G1218",
+   "form": "Loan repaid",
+   "filed": "1988-05-21",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 1703986
+  },
+  {
+   "id": "G1220",
+   "form": "Director left",
+   "filed": "1987-01-10",
+   "financial_year": null,
+   "name": "Gopal Gill I."
+  },
+  {
+   "id": "G1224",
+   "form": "Director joined",
+   "filed": "1987-01-10",
+   "financial_year": null,
+   "name": "Farida Bose B."
+  },
+  {
+   "id": "G1228",
+   "form": "Accounts",
+   "filed": "1988-10-14",
+   "financial_year": "1987-88",
+   "unit": "lakhs",
+   "revenue": 127.3,
+   "profit": 7.2
+  },
+  {
+   "id": "G1230",
+   "form": "Annual return",
+   "filed": "1988-11-20",
+   "financial_year": "1987-88",
+   "shareholders": 20
+  },
+  {
+   "id": "G1232",
+   "form": "Loan registered",
+   "filed": "1988-02-27",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 1001987
+  },
+  {
+   "id": "G1234",
+   "form": "Loan repaid",
+   "filed": "1990-05-16",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 1001987
+  },
+  {
+   "id": "G1236",
+   "form": "Loan registered",
+   "filed": "1988-03-03",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 1802987
+  },
+  {
+   "id": "G1239",
+   "form": "Loan repaid",
+   "filed": "1989-05-14",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 1802987
+  },
+  {
+   "id": "G1242",
+   "form": "Share allotment",
+   "filed": "1988-01-24",
+   "financial_year": null,
+   "shares": 19000,
+   "raised_inr": 400000
+  },
+  {
+   "id": "G1245",
+   "form": "Loan registered",
+   "filed": "1988-02-05",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 1704987
+  },
+  {
+   "id": "G1246",
+   "form": "Loan repaid",
+   "filed": "1989-05-23",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 1704987
+  },
+  {
+   "id": "G1248",
+   "form": "Accounts",
+   "filed": "1989-10-13",
+   "financial_year": "1988-89",
+   "unit": "lakhs",
+   "revenue": 148.6,
+   "profit": 14.5
+  },
+  {
+   "id": "G1249",
+   "form": "Accounts",
+   "filed": "1989-12-23",
+   "financial_year": "1988-89",
+   "unit": "lakhs",
+   "revenue": 153.2,
+   "profit": 13.2,
+   "note": "Revised"
+  },
+  {
+   "id": "G1252",
+   "form": "Annual return",
+   "filed": "1989-11-10",
+   "financial_year": "1988-89",
+   "shareholders": 20
+  },
+  {
+   "id": "G1255",
+   "form": "Director left",
+   "filed": "1989-03-07",
+   "financial_year": null,
+   "name": "Suresh Shah G."
+  },
+  {
+   "id": "G1259",
+   "form": "Director joined",
+   "filed": "1989-03-07",
+   "financial_year": null,
+   "name": "Meena Bose F."
+  },
+  {
+   "id": "G1263",
+   "form": "Director left",
+   "filed": "1989-01-09",
+   "financial_year": null,
+   "name": "Farida Bose B."
+  },
+  {
+   "id": "G1267",
+   "form": "Director joined",
+   "filed": "1989-01-09",
+   "financial_year": null,
+   "name": "Imran Das R."
+  },
+  {
+   "id": "G1270",
+   "form": "Director left",
+   "filed": "1989-01-27",
+   "financial_year": null,
+   "name": "Imran Das R."
+  },
+  {
+   "id": "G1273",
+   "form": "Director joined",
+   "filed": "1989-01-27",
+   "financial_year": null,
+   "name": "Kiran Reddy R."
+  },
+  {
+   "id": "G1275",
+   "form": "Loan registered",
+   "filed": "1989-03-24",
+   "financial_year": null,
+   "lender": "Sample Co-operative Bank",
+   "amount_inr": 804988
+  },
+  {
+   "id": "G1279",
+   "form": "Loan repaid",
+   "filed": "1990-05-03",
+   "financial_year": null,
+   "lender": "Sample Co-operative Bank",
+   "amount_inr": 804988
+  },
+  {
+   "id": "G1282",
+   "form": "Director left",
+   "filed": "1989-03-07",
+   "financial_year": null,
+   "name": "Ravi Thomas F."
+  },
+  {
+   "id": "G1284",
+   "form": "Director joined",
+   "filed": "1989-03-07",
+   "financial_year": null,
+   "name": "Joseph Iyer Q."
+  },
+  {
+   "id": "G1286",
+   "form": "Accounts",
+   "filed": "1990-10-20",
+   "financial_year": "1989-90",
+   "unit": "lakhs",
+   "revenue": 178.6,
+   "profit": 18.3
+  },
+  {
+   "id": "G1290",
+   "form": "Annual return",
+   "filed": "1990-11-18",
+   "financial_year": "1989-90",
+   "shareholders": 20
+  },
+  {
+   "id": "G1292",
+   "form": "Loan registered",
+   "filed": "1990-02-21",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 2401989
+  },
+  {
+   "id": "G1293",
+   "form": "Loan repaid",
+   "filed": "1989-06-10",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 2401989
+  },
+  {
+   "id": "G1297",
+   "form": "Loan registered",
+   "filed": "1990-03-11",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 1202989
+  },
+  {
+   "id": "G1299",
+   "form": "Loan repaid",
+   "filed": "1991-05-26",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 1202989
+  },
+  {
+   "id": "G1300",
+   "form": "Loan registered",
+   "filed": "1990-03-06",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 1603989
+  },
+  {
+   "id": "G1303",
+   "form": "Loan repaid",
+   "filed": "1991-05-14",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 1603989
+  },
+  {
+   "id": "G1307",
+   "form": "Share allotment",
+   "filed": "1990-03-12",
+   "financial_year": null,
+   "shares": 46000,
+   "raised_inr": 500000
+  },
+  {
+   "id": "G1311",
+   "form": "Share allotment",
+   "filed": "1990-02-21",
+   "financial_year": null,
+   "shares": 18000,
+   "raised_inr": 600000
+  },
+  {
+   "id": "G1315",
+   "form": "Accounts",
+   "filed": "1991-10-16",
+   "financial_year": "1990-91",
+   "unit": "lakhs",
+   "revenue": 153.6,
+   "profit": -7.1
+  },
+  {
+   "id": "G1318",
+   "form": "Annual return",
+   "filed": "1991-11-15",
+   "financial_year": "1990-91",
+   "shareholders": 22
+  },
+  {
+   "id": "G1319",
+   "form": "Loan registered",
+   "filed": "1991-02-01",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 2201990
+  },
+  {
+   "id": "G1322",
+   "form": "Loan repaid",
+   "filed": "1992-05-14",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 2201990
+  },
+  {
+   "id": "G1326",
+   "form": "Share allotment",
+   "filed": "1991-03-28",
+   "financial_year": null,
+   "shares": 11000,
+   "raised_inr": 400000
+  },
+  {
+   "id": "G1327",
+   "form": "Loan registered",
+   "filed": "1991-03-01",
+   "financial_year": null,
+   "lender": "Sample Co-operative Bank",
+   "amount_inr": 1803990
+  },
+  {
+   "id": "G1331",
+   "form": "Loan repaid",
+   "filed": "1992-05-20",
+   "financial_year": null,
+   "lender": "Sample Co-operative Bank",
+   "amount_inr": 1803990
+  },
+  {
+   "id": "G1333",
+   "form": "Loan registered",
+   "filed": "1991-01-27",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 1304990
+  },
+  {
+   "id": "G1334",
+   "form": "Loan repaid",
+   "filed": "1992-05-27",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 1304990
+  },
+  {
+   "id": "G1335",
+   "form": "Loan registered",
+   "filed": "1991-01-20",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 1705990
+  },
+  {
+   "id": "G1337",
+   "form": "Loan repaid",
+   "filed": "1993-05-20",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 1705990
+  },
+  {
+   "id": "G1341",
+   "form": "Loan registered",
+   "filed": "1991-02-18",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 1706990
+  },
+  {
+   "id": "G1343",
+   "form": "Loan registered",
+   "filed": "1992-01-17",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 1501991
+  },
+  {
+   "id": "G1344",
+   "form": "Loan repaid",
+   "filed": "1991-06-21",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 1501991
+  },
+  {
+   "id": "G1347",
+   "form": "Loan registered",
+   "filed": "1992-03-25",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 2302991
+  },
+  {
+   "id": "G1348",
+   "form": "Loan repaid",
+   "filed": "1993-05-20",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 2302991
+  },
+  {
+   "id": "G1349",
+   "form": "Share allotment",
+   "filed": "1992-01-24",
+   "financial_year": null,
+   "shares": 18000,
+   "raised_inr": 300000
+  },
+  {
+   "id": "G1350",
+   "form": "Director left",
+   "filed": "1992-03-11",
+   "financial_year": null,
+   "name": "Kiran Reddy R."
+  },
+  {
+   "id": "G1351",
+   "form": "Director joined",
+   "filed": "1992-03-11",
+   "financial_year": null,
+   "name": "Imran Thomas G."
+  },
+  {
+   "id": "G1353",
+   "form": "Annual return",
+   "filed": "1993-11-11",
+   "financial_year": "1992-93",
+   "shareholders": 22
+  },
+  {
+   "id": "G1356",
+   "form": "Share allotment",
+   "filed": "1993-02-02",
+   "financial_year": null,
+   "shares": 23000,
+   "raised_inr": 400000
+  },
+  {
+   "id": "G1359",
+   "form": "Loan registered",
+   "filed": "1993-03-07",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 1502992
+  },
+  {
+   "id": "G1360",
+   "form": "Loan registered",
+   "filed": "1993-03-25",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 1703992
+  },
+  {
+   "id": "G1361",
+   "form": "Loan repaid",
+   "filed": "1994-05-23",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 1703992
+  },
+  {
+   "id": "G1364",
+   "form": "Loan registered",
+   "filed": "1993-02-08",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 1504992
+  },
+  {
+   "id": "G1367",
+   "form": "Loan registered",
+   "filed": "1993-01-16",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 1605992
+  },
+  {
+   "id": "G1371",
+   "form": "Loan repaid",
+   "filed": "1995-05-05",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 1605992
+  },
+  {
+   "id": "G1375",
+   "form": "Loan registered",
+   "filed": "1993-02-18",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 906992
+  },
+  {
+   "id": "G1378",
+   "form": "Loan repaid",
+   "filed": "1994-05-28",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 906992
+  },
+  {
+   "id": "G1379",
+   "form": "Accounts",
+   "filed": "1994-10-19",
+   "financial_year": "1993-94",
+   "unit": "lakhs",
+   "revenue": 233.5,
+   "profit": 22.7
+  },
+  {
+   "id": "G1382",
+   "form": "Annual return",
+   "filed": "1994-11-26",
+   "financial_year": "1993-94",
+   "shareholders": 22
+  },
+  {
+   "id": "G1386",
+   "form": "Director left",
+   "filed": "1994-03-08",
+   "financial_year": null,
+   "name": "Imran Thomas G."
+  },
+  {
+   "id": "G1389",
+   "form": "Director joined",
+   "filed": "1994-03-08",
+   "financial_year": null,
+   "name": "Nisha Reddy Y."
+  },
+  {
+   "id": "G1393",
+   "form": "Loan registered",
+   "filed": "1994-02-11",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 2502993
+  },
+  {
+   "id": "G1394",
+   "form": "Loan repaid",
+   "filed": "1996-05-27",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 2502993
+  },
+  {
+   "id": "G1398",
+   "form": "Share allotment",
+   "filed": "1994-03-14",
+   "financial_year": null,
+   "shares": 10000,
+   "raised_inr": 900000
+  },
+  {
+   "id": "G1402",
+   "form": "Loan registered",
+   "filed": "1994-03-16",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 2904993
+  },
+  {
+   "id": "G1403",
+   "form": "Loan repaid",
+   "filed": "1996-05-10",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 2904993
+  },
+  {
+   "id": "G1407",
+   "form": "Loan registered",
+   "filed": "1994-01-04",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 1605993
+  },
+  {
+   "id": "G1409",
+   "form": "Loan repaid",
+   "filed": "1996-05-19",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 1605993
+  },
+  {
+   "id": "G1410",
+   "form": "Loan registered",
+   "filed": "1994-01-16",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 1606993
+  },
+  {
+   "id": "G1412",
+   "form": "Loan repaid",
+   "filed": "1995-05-22",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 1606993
+  },
+  {
+   "id": "G1415",
+   "form": "Accounts",
+   "filed": "1995-10-24",
+   "financial_year": "1994-95",
+   "unit": "lakhs",
+   "revenue": 264.1,
+   "profit": 17.6
+  },
+  {
+   "id": "G1416",
+   "form": "Annual return",
+   "filed": "1995-11-09",
+   "financial_year": "1994-95",
+   "shareholders": 23
+  },
+  {
+   "id": "G1417",
+   "form": "Director left",
+   "filed": "1995-01-18",
+   "financial_year": null,
+   "name": "Joseph Iyer Q."
+  },
+  {
+   "id": "G1420",
+   "form": "Director joined",
+   "filed": "1995-01-18",
+   "financial_year": null,
+   "name": "Tara Nair Q."
+  },
+  {
+   "id": "G1420",
+   "form": "Director joined",
+   "filed": "18/01/1995",
+   "financial_year": null,
+   "name": "Tara Nair Q."
+  },
+  {
+   "id": "G1421",
+   "form": "Share allotment",
+   "filed": "1995-01-16",
+   "financial_year": null,
+   "shares": 45000,
+   "raised_inr": 400000
+  },
+  {
+   "id": "G1424",
+   "form": "Loan registered",
+   "filed": "1995-03-08",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 1703994
+  },
+  {
+   "id": "G1426",
+   "form": "Loan repaid",
+   "filed": "1996-05-18",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 1703994
+  },
+  {
+   "id": "G1429",
+   "form": "Loan registered",
+   "filed": "1995-02-13",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 3704994
+  },
+  {
+   "id": "G1433",
+   "form": "Loan repaid",
+   "filed": "1996-05-18",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 3704994
+  },
+  {
+   "id": "G1436",
+   "form": "Loan registered",
+   "filed": "1995-01-14",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 2005994
+  },
+  {
+   "id": "G1438",
+   "form": "Loan repaid",
+   "filed": "1994-06-10",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 2005994
+  },
+  {
+   "id": "G1442",
+   "form": "Director left",
+   "filed": "1995-02-15",
+   "financial_year": null,
+   "name": "Tara Nair Q."
+  },
+  {
+   "id": "G1446",
+   "form": "Director joined",
+   "filed": "1995-02-15",
+   "financial_year": null,
+   "name": "Suresh Reddy G."
+  },
+  {
+   "id": "G1447",
+   "form": "Loan registered",
+   "filed": "1995-03-21",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 3407994
+  },
+  {
+   "id": "G1451",
+   "form": "Loan repaid",
+   "filed": "1997-05-13",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 3407994
+  },
+  {
+   "id": "G1454",
+   "form": "Accounts",
+   "filed": "1996-10-01",
+   "financial_year": "1995-96",
+   "unit": "lakhs",
+   "revenue": 300.7,
+   "profit": 18.6
+  },
+  {
+   "id": "G1456",
+   "form": "Annual return",
+   "filed": "1996-11-17",
+   "financial_year": "1995-96",
+   "shareholders": 23
+  },
+  {
+   "id": "G1459",
+   "form": "Director left",
+   "filed": "1996-01-12",
+   "financial_year": null,
+   "name": "Meena Bose F."
+  },
+  {
+   "id": "G1463",
+   "form": "Director joined",
+   "filed": "1996-01-12",
+   "financial_year": null,
+   "name": "Joseph Shah X."
+  },
+  {
+   "id": "G1466",
+   "form": "Loan registered",
+   "filed": "1996-03-24",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 4302995
+  },
+  {
+   "id": "G1470",
+   "form": "Loan repaid",
+   "filed": "1998-05-20",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 4302995
+  },
+  {
+   "id": "G1473",
+   "form": "Loan registered",
+   "filed": "1996-02-27",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 3003995
+  },
+  {
+   "id": "G1474",
+   "form": "Loan repaid",
+   "filed": "1997-05-10",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 3003995
+  },
+  {
+   "id": "G1475",
+   "form": "Director left",
+   "filed": "1996-01-24",
+   "financial_year": null,
+   "name": "Suresh Reddy G."
+  },
+  {
+   "id": "G1476",
+   "form": "Director joined",
+   "filed": "1996-01-24",
+   "financial_year": null,
+   "name": "Imran Reddy M."
+  },
+  {
+   "id": "G1478",
+   "form": "Accounts",
+   "filed": "1997-10-02",
+   "financial_year": "1996-97",
+   "unit": "lakhs",
+   "revenue": 350,
+   "profit": 23
+  },
+  {
+   "id": "G1482",
+   "form": "Annual return",
+   "filed": "1997-11-16",
+   "financial_year": "1996-97",
+   "shareholders": 25
+  },
+  {
+   "id": "G1484",
+   "form": "Loan registered",
+   "filed": "1997-02-16",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 5801996
+  },
+  {
+   "id": "G1487",
+   "form": "Loan repaid",
+   "filed": "1999-05-07",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 5801996
+  },
+  {
+   "id": "G1489",
+   "form": "Share allotment",
+   "filed": "1997-02-01",
+   "financial_year": null,
+   "shares": 8000,
+   "raised_inr": 1800000
+  },
+  {
+   "id": "G1492",
+   "form": "Share allotment",
+   "filed": "1997-01-21",
+   "financial_year": null,
+   "shares": 30000,
+   "raised_inr": 1800000
+  },
+  {
+   "id": "G1495",
+   "form": "Loan registered",
+   "filed": "1997-03-28",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 2804996
+  },
+  {
+   "id": "G-BAD-1",
+   "form": "Accounts",
+   "filed": "2003-02-30",
+   "financial_year": "2002-03",
+   "unit": "lakhs",
+   "revenue": 1,
+   "profit": 1
+  },
+  {
+   "id": "G-BAD-2",
+   "form": "Loan registered",
+   "filed": "2003-02-10",
+   "financial_year": null,
+   "lender": "Demo Bank"
+  },
+  {
+   "id": "G1497",
+   "form": "Loan repaid",
+   "filed": "1999-05-01",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 2804996
+  },
+  {
+   "id": "G1498",
+   "form": "Loan registered",
+   "filed": "1997-02-08",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 3805996
+  },
+  {
+   "id": "G1499",
+   "form": "Loan repaid",
+   "filed": "1999-05-24",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 3805996
+  },
+  {
+   "id": "G1500",
+   "form": "Accounts",
+   "filed": "1998-10-18",
+   "financial_year": "1997-98",
+   "unit": "lakhs",
+   "revenue": 301,
+   "profit": -20.8
+  },
+  {
+   "id": "G1502",
+   "form": "Annual return",
+   "filed": "1998-11-16",
+   "financial_year": "1997-98",
+   "shareholders": 26
+  },
+  {
+   "id": "G1506",
+   "form": "Director left",
+   "filed": "1998-01-27",
+   "financial_year": null,
+   "name": "Nisha Reddy Y."
+  },
+  {
+   "id": "G1508",
+   "form": "Director joined",
+   "filed": "1998-01-27",
+   "financial_year": null,
+   "name": "Tara Patel J."
+  },
+  {
+   "id": "G1511",
+   "form": "Director left",
+   "filed": "1998-03-19",
+   "financial_year": null,
+   "name": "Joseph Shah X."
+  },
+  {
+   "id": "G1515",
+   "form": "Director joined",
+   "filed": "1998-03-19",
+   "financial_year": null,
+   "name": "Meena Khan H."
+  },
+  {
+   "id": "G1516",
+   "form": "Loan registered",
+   "filed": "1998-02-17",
+   "financial_year": null,
+   "lender": "Test Finance",
+   "amount_inr": 1703997
+  },
+  {
+   "id": "G1520",
+   "form": "Loan repaid",
+   "filed": "1999-05-15",
+   "financial_year": null,
+   "lender": "Test Finance",
+   "amount_inr": 1703997
+  },
+  {
+   "id": "G1523",
+   "form": "Share allotment",
+   "filed": "1998-03-20",
+   "financial_year": null,
+   "shares": 3000,
+   "raised_inr": 1800000
+  },
+  {
+   "id": "G1524",
+   "form": "Loan registered",
+   "filed": "1998-03-05",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 1705997
+  },
+  {
+   "id": "G1526",
+   "form": "Loan repaid",
+   "filed": "1999-05-15",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 1705997
+  },
+  {
+   "id": "G1529",
+   "form": "Director left",
+   "filed": "1998-02-02",
+   "financial_year": null,
+   "name": "Imran Reddy M."
+  },
+  {
+   "id": "G1533",
+   "form": "Director joined",
+   "filed": "1998-02-02",
+   "financial_year": null,
+   "name": "Farida Shah G."
+  },
+  {
+   "id": "G1535",
+   "form": "Accounts",
+   "filed": "1999-10-02",
+   "financial_year": "1998-99",
+   "unit": "lakhs",
+   "revenue": 354.5,
+   "profit": 16.3
+  },
+  {
+   "id": "G1538",
+   "form": "Loan registered",
+   "filed": "1999-03-06",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 801998
+  },
+  {
+   "id": "G1540",
+   "form": "Director left",
+   "filed": "1999-01-21",
+   "financial_year": null,
+   "name": "Tara Patel J."
+  },
+  {
+   "id": "G1542",
+   "form": "Director joined",
+   "filed": "1999-01-21",
+   "financial_year": null,
+   "name": "Leela Bose E."
+  },
+  {
+   "id": "G1543",
+   "form": "Loan registered",
+   "filed": "1999-03-10",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 3703998
+  },
+  {
+   "id": "G1544",
+   "form": "Loan registered",
+   "filed": "1999-02-08",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 5404998
+  },
+  {
+   "id": "G1548",
+   "form": "Loan repaid",
+   "filed": "2000-05-03",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 5404998
+  },
+  {
+   "id": "G1552",
+   "form": "Accounts",
+   "filed": "2000-10-05",
+   "financial_year": "1999-00",
+   "unit": "lakhs",
+   "revenue": 4.12,
+   "profit": 0.38
+  },
+  {
+   "id": "G1554",
+   "form": "Annual return",
+   "filed": "2000-11-06",
+   "financial_year": "1999-00",
+   "shareholders": 28
+  },
+  {
+   "id": "G1556",
+   "form": "Loan registered",
+   "filed": "2000-03-24",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 4701999
+  },
+  {
+   "id": "G1560",
+   "form": "Loan repaid",
+   "filed": "1999-06-28",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 4701999
+  },
+  {
+   "id": "G1564",
+   "form": "Loan registered",
+   "filed": "2000-02-08",
+   "financial_year": null,
+   "lender": "Test Finance",
+   "amount_inr": 6802999
+  },
+  {
+   "id": "G1568",
+   "form": "Loan repaid",
+   "filed": "2001-05-11",
+   "financial_year": null,
+   "lender": "Test Finance",
+   "amount_inr": 6802999
+  },
+  {
+   "id": "G1571",
+   "form": "Loan registered",
+   "filed": "2000-02-16",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 6903999
+  },
+  {
+   "id": "G1574",
+   "form": "Loan repaid",
+   "filed": "2001-05-22",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 6903999
+  },
+  {
+   "id": "G1576",
+   "form": "Loan registered",
+   "filed": "2000-02-03",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 3904999
+  },
+  {
+   "id": "G1579",
+   "form": "Loan repaid",
+   "filed": "2002-05-13",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 3904999
+  },
+  {
+   "id": "G1582",
+   "form": "Loan registered",
+   "filed": "2000-01-16",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 6005999
+  },
+  {
+   "id": "G1586",
+   "form": "Loan repaid",
+   "filed": "2001-05-22",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 6005999
+  },
+  {
+   "id": "G1590",
+   "form": "Loan registered",
+   "filed": "2000-01-04",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 2306999
+  },
+  {
+   "id": "G1591",
+   "form": "Loan registered",
+   "filed": "2000-03-28",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 1007999
+  },
+  {
+   "id": "G1592",
+   "form": "Loan repaid",
+   "filed": "2001-05-27",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 1007999
+  },
+  {
+   "id": "G1593",
+   "form": "Accounts",
+   "filed": "2001-10-27",
+   "financial_year": "2000-01",
+   "unit": "lakhs",
+   "revenue": 505.3,
+   "profit": 23.6
+  },
+  {
+   "id": "G1595",
+   "form": "Annual return",
+   "filed": "2001-11-14",
+   "financial_year": "2000-01",
+   "shareholders": 31
+  },
+  {
+   "id": "G1599",
+   "form": "Loan registered",
+   "filed": "2001-02-25",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 7902000
+  },
+  {
+   "id": "G1600",
+   "form": "Loan repaid",
+   "filed": "2002-05-20",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 7902000
+  },
+  {
+   "id": "G1602",
+   "form": "Director left",
+   "filed": "2001-02-08",
+   "financial_year": null,
+   "name": "Meena Khan H."
+  },
+  {
+   "id": "G1604",
+   "form": "Director joined",
+   "filed": "2001-02-08",
+   "financial_year": null,
+   "name": "Tara Thomas W."
+  },
+  {
+   "id": "G1607",
+   "form": "Share allotment",
+   "filed": "2001-02-18",
+   "financial_year": null,
+   "shares": 24000,
+   "raised_inr": 1300000
+  },
+  {
+   "id": "G1609",
+   "form": "Loan registered",
+   "filed": "2001-02-07",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 3105000
+  },
+  {
+   "id": "G1612",
+   "form": "Loan repaid",
+   "filed": "2002-05-06",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 3105000
+  },
+  {
+   "id": "G1615",
+   "form": "Accounts",
+   "filed": "2002-10-28",
+   "financial_year": "2001-02",
+   "unit": "lakhs",
+   "revenue": 610.4,
+   "profit": 66.7
+  },
+  {
+   "id": "G1619",
+   "form": "Annual return",
+   "filed": "2002-11-14",
+   "financial_year": "2001-02",
+   "shareholders": 31
+  },
+  {
+   "id": "G1623",
+   "form": "Loan registered",
+   "filed": "2002-01-27",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 9702001
+  },
+  {
+   "id": "G1624",
+   "form": "Loan repaid",
+   "filed": "2003-05-13",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 9702001
+  },
+  {
+   "id": "G1627",
+   "form": "Loan registered",
+   "filed": "2002-02-13",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 3603001
+  },
+  {
+   "id": "G1628",
+   "form": "Loan registered",
+   "filed": "2002-01-18",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 7604001
+  },
+  {
+   "id": "G1631",
+   "form": "Loan repaid",
+   "filed": "2003-05-13",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 7604001
+  },
+  {
+   "id": "G1634",
+   "form": "Share allotment",
+   "filed": "2002-03-12",
+   "financial_year": null,
+   "shares": 16000,
+   "raised_inr": 800000
+  },
+  {
+   "id": "G1636",
+   "form": "Loan registered",
+   "filed": "2002-02-14",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 4306001
+  },
+  {
+   "id": "G1640",
+   "form": "Loan repaid",
+   "filed": "2003-05-26",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 4306001
+  },
+  {
+   "id": "G1641",
+   "form": "Accounts",
+   "filed": "2003-10-07",
+   "financial_year": "2002-03",
+   "unit": "lakhs",
+   "revenue": 737.1,
+   "profit": 62.9
+  },
+  {
+   "id": "G1643",
+   "form": "Annual return",
+   "filed": "2003-11-12",
+   "financial_year": "2002-03",
+   "shareholders": 32
+  },
+  {
+   "id": "G1646",
+   "form": "Director left",
+   "filed": "2003-01-08",
+   "financial_year": null,
+   "name": "Tara Thomas W."
+  },
+  {
+   "id": "G1648",
+   "form": "Director joined",
+   "filed": "2003-01-08",
+   "financial_year": null,
+   "name": "Farida Bose S."
+  },
+  {
+   "id": "G1652",
+   "form": "Share allotment",
+   "filed": "2003-03-09",
+   "financial_year": null,
+   "shares": 37000,
+   "raised_inr": 3200000
+  },
+  {
+   "id": "G1653",
+   "form": "Director left",
+   "filed": "2003-02-13",
+   "financial_year": null,
+   "name": "Farida Shah G."
+  },
+  {
+   "id": "G1654",
+   "form": "Director joined",
+   "filed": "2003-02-13",
+   "financial_year": null,
+   "name": "Meena Reddy I."
+  },
+  {
+   "id": "G1655",
+   "form": "Loan registered",
+   "filed": "2003-03-01",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 6605002
+  },
+  {
+   "id": "G1659",
+   "form": "Loan repaid",
+   "filed": "2005-05-15",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 6605002
+  },
+  {
+   "id": "G1662",
+   "form": "Accounts",
+   "filed": "2004-10-05",
+   "financial_year": "2003-04",
+   "unit": "lakhs",
+   "revenue": 869.7,
+   "profit": 52.8
+  },
+  {
+   "id": "G1666",
+   "form": "Annual return",
+   "filed": "2004-11-04",
+   "financial_year": "2003-04",
+   "shareholders": 33
+  },
+  {
+   "id": "G1669",
+   "form": "Director left",
+   "filed": "2004-03-03",
+   "financial_year": null,
+   "name": "Farida Bose S."
+  },
+  {
+   "id": "G1671",
+   "form": "Director joined",
+   "filed": "2004-03-03",
+   "financial_year": null,
+   "name": "Kiran Reddy E."
+  },
+  {
+   "id": "G1673",
+   "form": "Loan registered",
+   "filed": "2004-03-19",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 5103003
+  },
+  {
+   "id": "G1677",
+   "form": "Loan repaid",
+   "filed": "2006-05-02",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 5103003
+  },
+  {
+   "id": "G1678",
+   "form": "Loan registered",
+   "filed": "2004-03-24",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 12004003
+  },
+  {
+   "id": "G1679",
+   "form": "Loan repaid",
+   "filed": "2005-05-13",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 12004003
+  },
+  {
+   "id": "G1682",
+   "form": "Director left",
+   "filed": "2004-03-09",
+   "financial_year": null,
+   "name": "Kiran Reddy E."
+  },
+  {
+   "id": "G1684",
+   "form": "Director joined",
+   "filed": "2004-03-09",
+   "financial_year": null,
+   "name": "Leela Nair F."
+  },
+  {
+   "id": "G1687",
+   "form": "Accounts",
+   "filed": "2005-10-25",
+   "financial_year": "2004-05",
+   "unit": "lakhs",
+   "revenue": 930.3,
+   "profit": 97.6
+  },
+  {
+   "id": "G1690",
+   "form": "Accounts",
+   "filed": "2005-12-28",
+   "financial_year": "2004-05",
+   "unit": "lakhs",
+   "revenue": 959.1,
+   "profit": 88.7,
+   "note": "Revised"
+  },
+  {
+   "id": "G1691",
+   "form": "Annual return",
+   "filed": "2005-11-01",
+   "financial_year": "2004-05",
+   "shareholders": 34
+  },
+  {
+   "id": "G1695",
+   "form": "Director left",
+   "filed": "2005-01-06",
+   "financial_year": null,
+   "name": "Leela Nair F."
+  },
+  {
+   "id": "G1699",
+   "form": "Director joined",
+   "filed": "2005-01-06",
+   "financial_year": null,
+   "name": "Nisha Das N."
+  },
+  {
+   "id": "G1702",
+   "form": "Share allotment",
+   "filed": "2005-02-24",
+   "financial_year": null,
+   "shares": 14000,
+   "raised_inr": 1200000
+  },
+  {
+   "id": "G1705",
+   "form": "Director left",
+   "filed": "2005-02-27",
+   "financial_year": null,
+   "name": "Nisha Das N."
+  },
+  {
+   "id": "G1706",
+   "form": "Director joined",
+   "filed": "2005-02-27",
+   "financial_year": null,
+   "name": "Joseph Reddy W."
+  },
+  {
+   "id": "G1708",
+   "form": "Loan registered",
+   "filed": "2005-01-12",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 9205004
+  },
+  {
+   "id": "G1712",
+   "form": "Loan repaid",
+   "filed": "2007-05-27",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 9205004
+  },
+  {
+   "id": "G1714",
+   "form": "Loan registered",
+   "filed": "2005-02-12",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 11606004
+  },
+  {
+   "id": "G1717",
+   "form": "Loan repaid",
+   "filed": "2006-05-28",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 11606004
+  },
+  {
+   "id": "G1720",
+   "form": "Loan registered",
+   "filed": "2005-03-07",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 11407004
+  },
+  {
+   "id": "G1722",
+   "form": "Loan repaid",
+   "filed": "2006-05-28",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 11407004
+  },
+  {
+   "id": "G1724",
+   "form": "Accounts",
+   "filed": "2006-10-13",
+   "financial_year": "2005-06",
+   "unit": "lakhs",
+   "revenue": 1072.5,
+   "profit": 115.5
+  },
+  {
+   "id": "G1726",
+   "form": "Loan registered",
+   "filed": "2006-01-20",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 4402005
+  },
+  {
+   "id": "G1730",
+   "form": "Loan repaid",
+   "filed": "2007-05-16",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 4402005
+  },
+  {
+   "id": "G1731",
+   "form": "Loan registered",
+   "filed": "2006-03-05",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 16403005
+  },
+  {
+   "id": "G1734",
+   "form": "Loan repaid",
+   "filed": "2007-05-04",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 16403005
+  },
+  {
+   "id": "G1735",
+   "form": "Director left",
+   "filed": "2006-03-03",
+   "financial_year": null,
+   "name": "Meena Reddy I."
+  },
+  {
+   "id": "G1736",
+   "form": "Director joined",
+   "filed": "2006-03-03",
+   "financial_year": null,
+   "name": "Anita Thomas M."
+  },
+  {
+   "id": "G1738",
+   "form": "Loan registered",
+   "filed": "2006-01-02",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 16605005
+  },
+  {
+   "id": "G1742",
+   "form": "Loan repaid",
+   "filed": "2008-05-18",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 16605005
+  },
+  {
+   "id": "G1746",
+   "form": "Accounts",
+   "filed": "2007-10-28",
+   "financial_year": "2006-07",
+   "unit": "lakhs",
+   "revenue": 1196.4,
+   "profit": 116.7
+  },
+  {
+   "id": "G1749",
+   "form": "Annual return",
+   "filed": "2007-11-07",
+   "financial_year": "2006-07",
+   "shareholders": 36
+  },
+  {
+   "id": "G1749",
+   "form": "Annual return",
+   "filed": "07/11/2007",
+   "financial_year": "2006-07",
+   "shareholders": 36
+  },
+  {
+   "id": "G1750",
+   "form": "Share allotment",
+   "filed": "2007-01-11",
+   "financial_year": null,
+   "shares": 18000,
+   "raised_inr": 2600000
+  },
+  {
+   "id": "G1752",
+   "form": "Share allotment",
+   "filed": "2007-03-09",
+   "financial_year": null,
+   "shares": 49000,
+   "raised_inr": 4700000
+  },
+  {
+   "id": "G1753",
+   "form": "Loan registered",
+   "filed": "2007-03-25",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 16104006
+  },
+  {
+   "id": "G1757",
+   "form": "Loan repaid",
+   "filed": "2009-05-28",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 16104006
+  },
+  {
+   "id": "G1761",
+   "form": "Loan registered",
+   "filed": "2007-01-15",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 4705006
+  },
+  {
+   "id": "G1763",
+   "form": "Loan repaid",
+   "filed": "2009-05-10",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 4705006
+  },
+  {
+   "id": "G1767",
+   "form": "Share allotment",
+   "filed": "2007-01-09",
+   "financial_year": null,
+   "shares": 7000,
+   "raised_inr": 6600000
+  },
+  {
+   "id": "G1768",
+   "form": "Director left",
+   "filed": "2007-01-20",
+   "financial_year": null,
+   "name": "Anita Thomas M."
+  },
+  {
+   "id": "G1769",
+   "form": "Director joined",
+   "filed": "2007-01-20",
+   "financial_year": null,
+   "name": "Suresh Khan S."
+  },
+  {
+   "id": "G1771",
+   "form": "Accounts",
+   "filed": "2008-10-06",
+   "financial_year": "2007-08",
+   "unit": "lakhs",
+   "revenue": 1372.4,
+   "profit": 85
+  },
+  {
+   "id": "G1775",
+   "form": "Annual return",
+   "filed": "2008-11-27",
+   "financial_year": "2007-08",
+   "shareholders": 36
+  },
+  {
+   "id": "G1776",
+   "form": "Director left",
+   "filed": "2008-03-26",
+   "financial_year": null,
+   "name": "Joseph Reddy W."
+  },
+  {
+   "id": "G1778",
+   "form": "Director joined",
+   "filed": "2008-03-26",
+   "financial_year": null,
+   "name": "Farida Khan Q."
+  },
+  {
+   "id": "G1780",
+   "form": "Loan registered",
+   "filed": "2008-01-16",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 16303007
+  },
+  {
+   "id": "G1784",
+   "form": "Loan repaid",
+   "filed": "2009-05-18",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 16303007
+  },
+  {
+   "id": "G1788",
+   "form": "Director left",
+   "filed": "2008-01-18",
+   "financial_year": null,
+   "name": "Farida Khan Q."
+  },
+  {
+   "id": "G1789",
+   "form": "Director joined",
+   "filed": "2008-01-18",
+   "financial_year": null,
+   "name": "Gopal Thomas U."
+  },
+  {
+   "id": "G1792",
+   "form": "Director left",
+   "filed": "2008-02-24",
+   "financial_year": null,
+   "name": "Suresh Khan S."
+  },
+  {
+   "id": "G1793",
+   "form": "Director joined",
+   "filed": "2008-02-24",
+   "financial_year": null,
+   "name": "Meena Patel P."
+  },
+  {
+   "id": "G1796",
+   "form": "Loan registered",
+   "filed": "2008-03-24",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 22006007
+  },
+  {
+   "id": "G1800",
+   "form": "Loan repaid",
+   "filed": "2009-05-16",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 22006007
+  },
+  {
+   "id": "G1804",
+   "form": "Annual return",
+   "filed": "2009-11-21",
+   "financial_year": "2008-09",
+   "shareholders": 37
+  },
+  {
+   "id": "G1806",
+   "form": "Director left",
+   "filed": "2009-01-01",
+   "financial_year": null,
+   "name": "Leela Bose E."
+  },
+  {
+   "id": "G1810",
+   "form": "Director joined",
+   "filed": "2009-01-01",
+   "financial_year": null,
+   "name": "Gopal Das P."
+  },
+  {
+   "id": "G1813",
+   "form": "Loan registered",
+   "filed": "2009-02-19",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 7103008
+  },
+  {
+   "id": "G1816",
+   "form": "Loan repaid",
+   "filed": "2011-05-03",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 7103008
+  },
+  {
+   "id": "G1817",
+   "form": "Loan registered",
+   "filed": "2009-02-06",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 3304008
+  },
+  {
+   "id": "G1818",
+   "form": "Loan repaid",
+   "filed": "2010-05-14",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 3304008
+  },
+  {
+   "id": "G1820",
+   "form": "Loan registered",
+   "filed": "2009-03-05",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 24905008
+  },
+  {
+   "id": "G1824",
+   "form": "Share allotment",
+   "filed": "2009-02-03",
+   "financial_year": null,
+   "shares": 19000,
+   "raised_inr": 6900000
+  },
+  {
+   "id": "G1828",
+   "form": "Loan registered",
+   "filed": "2009-02-17",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 20007008
+  },
+  {
+   "id": "G1831",
+   "form": "Loan repaid",
+   "filed": "2010-05-24",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 20007008
+  },
+  {
+   "id": "G1835",
+   "form": "Loan registered",
+   "filed": "2009-03-28",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 15908008
+  },
+  {
+   "id": "G1839",
+   "form": "Loan repaid",
+   "filed": "2011-05-07",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 15908008
+  },
+  {
+   "id": "G1840",
+   "form": "Accounts",
+   "filed": "2010-10-11",
+   "financial_year": "2009-10",
+   "unit": "lakhs",
+   "revenue": 1289.5,
+   "profit": -76.2
+  },
+  {
+   "id": "G1842",
+   "form": "Annual return",
+   "filed": "2010-11-01",
+   "financial_year": "2009-10",
+   "shareholders": 40
+  },
+  {
+   "id": "G1846",
+   "form": "Director left",
+   "filed": "2010-01-07",
+   "financial_year": null,
+   "name": "Gopal Das P."
+  },
+  {
+   "id": "G1848",
+   "form": "Director joined",
+   "filed": "2010-01-07",
+   "financial_year": null,
+   "name": "Anita Gill M."
+  },
+  {
+   "id": "G1852",
+   "form": "Share allotment",
+   "filed": "2010-02-14",
+   "financial_year": null,
+   "shares": 9000,
+   "raised_inr": 3200000
+  },
+  {
+   "id": "G1855",
+   "form": "Share allotment",
+   "filed": "2010-03-22",
+   "financial_year": null,
+   "shares": 5000,
+   "raised_inr": 4600000
+  },
+  {
+   "id": "G1859",
+   "form": "Loan registered",
+   "filed": "2010-02-21",
+   "financial_year": null,
+   "lender": "Sample Co-operative Bank",
+   "amount_inr": 6005009
+  },
+  {
+   "id": "G1863",
+   "form": "Loan repaid",
+   "filed": "2009-06-28",
+   "financial_year": null,
+   "lender": "Sample Co-operative Bank",
+   "amount_inr": 6005009
+  },
+  {
+   "id": "G1865",
+   "form": "Loan registered",
+   "filed": "2010-01-10",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 5806009
+  },
+  {
+   "id": "G1867",
+   "form": "Loan repaid",
+   "filed": "2012-05-09",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 5806009
+  },
+  {
+   "id": "G1869",
+   "form": "Director left",
+   "filed": "2010-02-12",
+   "financial_year": null,
+   "name": "Meena Patel P."
+  },
+  {
+   "id": "G1872",
+   "form": "Director joined",
+   "filed": "2010-02-12",
+   "financial_year": null,
+   "name": "Joseph Gill A."
+  },
+  {
+   "id": "G1874",
+   "form": "Accounts",
+   "filed": "2011-10-15",
+   "financial_year": "2010-11",
+   "unit": "lakhs",
+   "revenue": 1109,
+   "profit": -45.9
+  },
+  {
+   "id": "G1875",
+   "form": "Annual return",
+   "filed": "2011-11-08",
+   "financial_year": "2010-11",
+   "shareholders": 43
+  },
+  {
+   "id": "G1879",
+   "form": "Loan registered",
+   "filed": "2011-02-24",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 10802010
+  },
+  {
+   "id": "G1883",
+   "form": "Loan repaid",
+   "filed": "2013-05-08",
+   "financial_year": null,
+   "lender": "Demo Co-operative Bank",
+   "amount_inr": 10802010
+  },
+  {
+   "id": "G1886",
+   "form": "Share allotment",
+   "filed": "2011-03-22",
+   "financial_year": null,
+   "shares": 19000,
+   "raised_inr": 1500000
+  },
+  {
+   "id": "G1889",
+   "form": "Share allotment",
+   "filed": "2011-01-27",
+   "financial_year": null,
+   "shares": 21000,
+   "raised_inr": 2500000
+  },
+  {
+   "id": "G1893",
+   "form": "Loan registered",
+   "filed": "2011-01-15",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 15805010
+  },
+  {
+   "id": "G1894",
+   "form": "Loan repaid",
+   "filed": "2010-06-13",
+   "financial_year": null,
+   "lender": "Example Finance",
+   "amount_inr": 15805010
+  },
+  {
+   "id": "G1896",
+   "form": "Director left",
+   "filed": "2011-03-03",
+   "financial_year": null,
+   "name": "Joseph Gill A."
+  },
+  {
+   "id": "G1899",
+   "form": "Director joined",
+   "filed": "2011-03-03",
+   "financial_year": null,
+   "name": "Joseph Shah P."
+  },
+  {
+   "id": "G1900",
+   "form": "Accounts",
+   "filed": "2012-10-22",
+   "financial_year": "2011-12",
+   "unit": "lakhs",
+   "revenue": 1294.4,
+   "profit": 52.4
+  },
+  {
+   "id": "G1904",
+   "form": "Annual return",
+   "filed": "2012-11-13",
+   "financial_year": "2011-12",
+   "shareholders": 46
+  },
+  {
+   "id": "G1905",
+   "form": "Share allotment",
+   "filed": "2012-01-18",
+   "financial_year": null,
+   "shares": 33000,
+   "raised_inr": 6700000
+  },
+  {
+   "id": "G1908",
+   "form": "Director left",
+   "filed": "2012-02-11",
+   "financial_year": null,
+   "name": "Gopal Thomas U."
+  },
+  {
+   "id": "G1910",
+   "form": "Director joined",
+   "filed": "2012-02-11",
+   "financial_year": null,
+   "name": "Imran Shah H."
+  },
+  {
+   "id": "G1912",
+   "form": "Director left",
+   "filed": "2012-01-10",
+   "financial_year": null,
+   "name": "Joseph Shah P."
+  },
+  {
+   "id": "G1914",
+   "form": "Director joined",
+   "filed": "2012-01-10",
+   "financial_year": null,
+   "name": "Nisha Patel C."
+  },
+  {
+   "id": "G1915",
+   "form": "Loan registered",
+   "filed": "2012-01-05",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 13405011
+  },
+  {
+   "id": "G1917",
+   "form": "Loan repaid",
+   "filed": "2013-05-19",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 13405011
+  },
+  {
+   "id": "G1919",
+   "form": "Loan registered",
+   "filed": "2012-03-16",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 19906011
+  },
+  {
+   "id": "G1922",
+   "form": "Loan repaid",
+   "filed": "2014-05-28",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 19906011
+  },
+  {
+   "id": "G1923",
+   "form": "Loan registered",
+   "filed": "2012-03-19",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 5707011
+  },
+  {
+   "id": "G1926",
+   "form": "Loan repaid",
+   "filed": "2013-05-25",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 5707011
+  },
+  {
+   "id": "G1930",
+   "form": "Share allotment",
+   "filed": "2012-01-27",
+   "financial_year": null,
+   "shares": 44000,
+   "raised_inr": 3900000
+  },
+  {
+   "id": "G1934",
+   "form": "Accounts",
+   "filed": "2013-10-14",
+   "financial_year": "2012-13",
+   "unit": "lakhs",
+   "revenue": 1431,
+   "profit": 127.4
+  },
+  {
+   "id": "G1936",
+   "form": "Director left",
+   "filed": "2013-02-25",
+   "financial_year": null,
+   "name": "Imran Shah H."
+  },
+  {
+   "id": "G1938",
+   "form": "Director joined",
+   "filed": "2013-02-25",
+   "financial_year": null,
+   "name": "Kiran Gill U."
+  },
+  {
+   "id": "G1940",
+   "form": "Share allotment",
+   "filed": "2013-01-08",
+   "financial_year": null,
+   "shares": 30000,
+   "raised_inr": 7200000
+  },
+  {
+   "id": "G1943",
+   "form": "Loan registered",
+   "filed": "2013-03-07",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 11904012
+  },
+  {
+   "id": "G1946",
+   "form": "Loan repaid",
+   "filed": "2015-05-19",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 11904012
+  },
+  {
+   "id": "G1947",
+   "form": "Loan registered",
+   "filed": "2013-01-21",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 20105012
+  },
+  {
+   "id": "G1949",
+   "form": "Loan repaid",
+   "filed": "2015-05-20",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 20105012
+  },
+  {
+   "id": "G1953",
+   "form": "Share allotment",
+   "filed": "2013-03-05",
+   "financial_year": null,
+   "shares": 25000,
+   "raised_inr": 6800000
+  },
+  {
+   "id": "G1957",
+   "form": "Accounts",
+   "filed": "2014-10-02",
+   "financial_year": "2013-14",
+   "unit": "lakhs",
+   "revenue": 16.44,
+   "profit": 1.19
+  },
+  {
+   "id": "G1958",
+   "form": "Annual return",
+   "filed": "2014-11-22",
+   "financial_year": "2013-14",
+   "shareholders": 47
+  },
+  {
+   "id": "G1961",
+   "form": "Share allotment",
+   "filed": "2014-02-15",
+   "financial_year": null,
+   "shares": 36000,
+   "raised_inr": 9700000
+  },
+  {
+   "id": "G1962",
+   "form": "Director left",
+   "filed": "2014-03-03",
+   "financial_year": null,
+   "name": "Nisha Patel C."
+  },
+  {
+   "id": "G1965",
+   "form": "Director joined",
+   "filed": "2014-03-03",
+   "financial_year": null,
+   "name": "Nisha Reddy P."
+  },
+  {
+   "id": "G1967",
+   "form": "Director left",
+   "filed": "2014-01-20",
+   "financial_year": null,
+   "name": "Nisha Reddy P."
+  },
+  {
+   "id": "G1968",
+   "form": "Director joined",
+   "filed": "2014-01-20",
+   "financial_year": null,
+   "name": "Imran Reddy C."
+  },
+  {
+   "id": "G1971",
+   "form": "Share allotment",
+   "filed": "2014-03-07",
+   "financial_year": null,
+   "shares": 17000,
+   "raised_inr": 8400000
+  },
+  {
+   "id": "G1973",
+   "form": "Loan registered",
+   "filed": "2014-03-03",
+   "financial_year": null,
+   "lender": "Test Finance",
+   "amount_inr": 26906013
+  },
+  {
+   "id": "G1976",
+   "form": "Loan repaid",
+   "filed": "2016-05-07",
+   "financial_year": null,
+   "lender": "Test Finance",
+   "amount_inr": 26906013
+  },
+  {
+   "id": "G1978",
+   "form": "Accounts",
+   "filed": "2015-10-05",
+   "financial_year": "2014-15",
+   "unit": "lakhs",
+   "revenue": 1794.9,
+   "profit": 128.9
+  },
+  {
+   "id": "G1980",
+   "form": "Annual return",
+   "filed": "2015-11-09",
+   "financial_year": "2014-15",
+   "shareholders": 50
+  },
+  {
+   "id": "G1984",
+   "form": "Loan registered",
+   "filed": "2015-03-22",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 4402014
+  },
+  {
+   "id": "G1987",
+   "form": "Loan repaid",
+   "filed": "2016-05-13",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 4402014
+  },
+  {
+   "id": "G1990",
+   "form": "Director left",
+   "filed": "2015-02-17",
+   "financial_year": null,
+   "name": "Anita Gill M."
+  },
+  {
+   "id": "G1993",
+   "form": "Director joined",
+   "filed": "2015-02-17",
+   "financial_year": null,
+   "name": "Imran Gill A."
+  },
+  {
+   "id": "G1996",
+   "form": "Director left",
+   "filed": "2015-03-14",
+   "financial_year": null,
+   "name": "Imran Reddy C."
+  },
+  {
+   "id": "G1999",
+   "form": "Director joined",
+   "filed": "2015-03-14",
+   "financial_year": null,
+   "name": "Imran Bose J."
+  },
+  {
+   "id": "G2000",
+   "form": "Share allotment",
+   "filed": "2015-01-24",
+   "financial_year": null,
+   "shares": 12000,
+   "raised_inr": 6400000
+  },
+  {
+   "id": "G2004",
+   "form": "Share allotment",
+   "filed": "2015-03-24",
+   "financial_year": null,
+   "shares": 34000,
+   "raised_inr": 9800000
+  },
+  {
+   "id": "G2008",
+   "form": "Loan registered",
+   "filed": "2015-03-01",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 21007014
+  },
+  {
+   "id": "G2010",
+   "form": "Loan repaid",
+   "filed": "2017-05-27",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 21007014
+  },
+  {
+   "id": "G2012",
+   "form": "Accounts",
+   "filed": "2016-10-22",
+   "financial_year": "2015-16",
+   "unit": "lakhs",
+   "revenue": 1961.9,
+   "profit": 124.3
+  },
+  {
+   "id": "G2013",
+   "form": "Annual return",
+   "filed": "2016-11-12",
+   "financial_year": "2015-16",
+   "shareholders": 53
+  },
+  {
+   "id": "G2015",
+   "form": "Loan registered",
+   "filed": "2016-01-26",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 20402015
+  },
+  {
+   "id": "G2019",
+   "form": "Loan repaid",
+   "filed": "2015-06-06",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 20402015
+  },
+  {
+   "id": "G2020",
+   "form": "Loan registered",
+   "filed": "2016-01-13",
+   "financial_year": null,
+   "lender": "Test Finance",
+   "amount_inr": 11203015
+  },
+  {
+   "id": "G2023",
+   "form": "Loan repaid",
+   "filed": "2018-05-25",
+   "financial_year": null,
+   "lender": "Test Finance",
+   "amount_inr": 11203015
+  },
+  {
+   "id": "G2025",
+   "form": "Loan registered",
+   "filed": "2016-02-25",
+   "financial_year": null,
+   "lender": "Demo Finance",
+   "amount_inr": 31804015
+  },
+  {
+   "id": "G2026",
+   "form": "Director left",
+   "filed": "2016-02-14",
+   "financial_year": null,
+   "name": "Imran Gill A."
+  },
+  {
+   "id": "G2027",
+   "form": "Director joined",
+   "filed": "2016-02-14",
+   "financial_year": null,
+   "name": "Farida Iyer R."
+  },
+  {
+   "id": "G2030",
+   "form": "Loan registered",
+   "filed": "2016-02-06",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 32506015
+  },
+  {
+   "id": "G2031",
+   "form": "Loan repaid",
+   "filed": "2015-06-11",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 32506015
+  },
+  {
+   "id": "G2033",
+   "form": "Accounts",
+   "filed": "2017-10-19",
+   "financial_year": "2016-17",
+   "unit": "lakhs",
+   "revenue": 2162.4,
+   "profit": 113.5
+  },
+  {
+   "id": "G2034",
+   "form": "Annual return",
+   "filed": "2017-11-20",
+   "financial_year": "2016-17",
+   "shareholders": 54
+  },
+  {
+   "id": "G2038",
+   "form": "Director left",
+   "filed": "2017-03-18",
+   "financial_year": null,
+   "name": "Farida Iyer R."
+  },
+  {
+   "id": "G2041",
+   "form": "Director joined",
+   "filed": "2017-03-18",
+   "financial_year": null,
+   "name": "Meena Das P."
+  },
+  {
+   "id": "G2045",
+   "form": "Loan registered",
+   "filed": "2017-03-17",
+   "financial_year": null,
+   "lender": "Demo Bank",
+   "amount_inr": 30203016
+  },
+  {
+   "id": "G2048",
+   "form": "Share allotment",
+   "filed": "2017-01-08",
+   "financial_year": null,
+   "shares": 39000,
+   "raised_inr": 8600000
+  },
+  {
+   "id": "G2049",
+   "form": "Loan registered",
+   "filed": "2017-03-15",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 21105016
+  },
+  {
+   "id": "G2049",
+   "form": "Loan registered",
+   "filed": "15/03/2017",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 21105016
+  },
+  {
+   "id": "G2051",
+   "form": "Loan repaid",
+   "filed": "2018-05-19",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 21105016
+  },
+  {
+   "id": "G2053",
+   "form": "Loan registered",
+   "filed": "2017-03-17",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 5006016
+  },
+  {
+   "id": "G2054",
+   "form": "Loan repaid",
+   "filed": "2019-05-13",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 5006016
+  },
+  {
+   "id": "G2057",
+   "form": "Director left",
+   "filed": "2017-03-27",
+   "financial_year": null,
+   "name": "Imran Bose J."
+  },
+  {
+   "id": "G2058",
+   "form": "Director joined",
+   "filed": "2017-03-27",
+   "financial_year": null,
+   "name": "Imran Thomas Y."
+  },
+  {
+   "id": "G2060",
+   "form": "Accounts",
+   "filed": "2018-10-14",
+   "financial_year": "2017-18",
+   "unit": "lakhs",
+   "revenue": 2500,
+   "profit": 127.4
+  },
+  {
+   "id": "G2063",
+   "form": "Annual return",
+   "filed": "2018-11-18",
+   "financial_year": "2017-18",
+   "shareholders": 56
+  },
+  {
+   "id": "G2066",
+   "form": "Loan registered",
+   "filed": "2018-01-20",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 37502017
+  },
+  {
+   "id": "G2068",
+   "form": "Loan repaid",
+   "filed": "2019-05-18",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 37502017
+  },
+  {
+   "id": "G2070",
+   "form": "Director left",
+   "filed": "2018-01-24",
+   "financial_year": null,
+   "name": "Imran Thomas Y."
+  },
+  {
+   "id": "G2072",
+   "form": "Director joined",
+   "filed": "2018-01-24",
+   "financial_year": null,
+   "name": "Gopal Das P."
+  },
+  {
+   "id": "G2073",
+   "form": "Director left",
+   "filed": "2018-03-03",
+   "financial_year": null,
+   "name": "Gopal Das P."
+  },
+  {
+   "id": "G2074",
+   "form": "Director joined",
+   "filed": "2018-03-03",
+   "financial_year": null,
+   "name": "Joseph Shah L."
+  },
+  {
+   "id": "G2078",
+   "form": "Share allotment",
+   "filed": "2018-02-19",
+   "financial_year": null,
+   "shares": 2000,
+   "raised_inr": 8300000
+  },
+  {
+   "id": "G2079",
+   "form": "Loan registered",
+   "filed": "2018-03-17",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 27506017
+  },
+  {
+   "id": "G2080",
+   "form": "Loan repaid",
+   "filed": "2020-05-20",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 27506017
+  },
+  {
+   "id": "G2081",
+   "form": "Accounts",
+   "filed": "2019-10-13",
+   "financial_year": "2018-19",
+   "unit": "lakhs",
+   "revenue": 3051.6,
+   "profit": 251
+  },
+  {
+   "id": "G2084",
+   "form": "Annual return",
+   "filed": "2019-11-22",
+   "financial_year": "2018-19",
+   "shareholders": 56
+  },
+  {
+   "id": "G2087",
+   "form": "Director left",
+   "filed": "2019-03-28",
+   "financial_year": null,
+   "name": "Kiran Gill U."
+  },
+  {
+   "id": "G2090",
+   "form": "Director joined",
+   "filed": "2019-03-28",
+   "financial_year": null,
+   "name": "Meena Gill O."
+  },
+  {
+   "id": "G2094",
+   "form": "Director left",
+   "filed": "2019-03-11",
+   "financial_year": null,
+   "name": "Joseph Shah L."
+  },
+  {
+   "id": "G2096",
+   "form": "Director joined",
+   "filed": "2019-03-11",
+   "financial_year": null,
+   "name": "Anita Khan U."
+  },
+  {
+   "id": "G2100",
+   "form": "Director left",
+   "filed": "2019-02-20",
+   "financial_year": null,
+   "name": "Meena Das P."
+  },
+  {
+   "id": "G2101",
+   "form": "Director joined",
+   "filed": "2019-02-20",
+   "financial_year": null,
+   "name": "Imran Das N."
+  },
+  {
+   "id": "G2104",
+   "form": "Loan registered",
+   "filed": "2019-02-20",
+   "financial_year": null,
+   "lender": "Sample Co-operative Bank",
+   "amount_inr": 42805018
+  },
+  {
+   "id": "G2107",
+   "form": "Loan repaid",
+   "filed": "2020-05-12",
+   "financial_year": null,
+   "lender": "Sample Co-operative Bank",
+   "amount_inr": 42805018
+  },
+  {
+   "id": "G2109",
+   "form": "Accounts",
+   "filed": "2020-10-22",
+   "financial_year": "2019-20",
+   "unit": "lakhs",
+   "revenue": 3591.1,
+   "profit": 223.4
+  },
+  {
+   "id": "G2113",
+   "form": "Accounts",
+   "filed": "2020-12-16",
+   "financial_year": "2019-20",
+   "unit": "lakhs",
+   "revenue": 3702.2,
+   "profit": 203.1,
+   "note": "Revised"
+  },
+  {
+   "id": "G2116",
+   "form": "Loan registered",
+   "filed": "2020-02-27",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 25502019
+  },
+  {
+   "id": "G2117",
+   "form": "Loan repaid",
+   "filed": "2022-05-13",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 25502019
+  },
+  {
+   "id": "G2119",
+   "form": "Director left",
+   "filed": "2020-02-25",
+   "financial_year": null,
+   "name": "Meena Gill O."
+  },
+  {
+   "id": "G2123",
+   "form": "Director joined",
+   "filed": "2020-02-25",
+   "financial_year": null,
+   "name": "Tara Thomas P."
+  },
+  {
+   "id": "G2125",
+   "form": "Share allotment",
+   "filed": "2020-01-16",
+   "financial_year": null,
+   "shares": 38000,
+   "raised_inr": 8200000
+  },
+  {
+   "id": "G2127",
+   "form": "Director left",
+   "filed": "2020-01-24",
+   "financial_year": null,
+   "name": "Imran Das N."
+  },
+  {
+   "id": "G2129",
+   "form": "Director joined",
+   "filed": "2020-01-24",
+   "financial_year": null,
+   "name": "Suresh Shah B."
+  },
+  {
+   "id": "G2133",
+   "form": "Accounts",
+   "filed": "2021-10-25",
+   "financial_year": "2020-21",
+   "unit": "lakhs",
+   "revenue": 3183.9,
+   "profit": -252.6
+  },
+  {
+   "id": "G2135",
+   "form": "Annual return",
+   "filed": "2021-11-10",
+   "financial_year": "2020-21",
+   "shareholders": 58
+  },
+  {
+   "id": "G2138",
+   "form": "Director left",
+   "filed": "2021-01-07",
+   "financial_year": null,
+   "name": "Anita Khan U."
+  },
+  {
+   "id": "G2142",
+   "form": "Director joined",
+   "filed": "2021-01-07",
+   "financial_year": null,
+   "name": "Ravi Das I."
+  },
+  {
+   "id": "G2145",
+   "form": "Loan registered",
+   "filed": "2021-02-03",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 48803020
+  },
+  {
+   "id": "G2146",
+   "form": "Loan repaid",
+   "filed": "2023-05-07",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 48803020
+  },
+  {
+   "id": "G2147",
+   "form": "Share allotment",
+   "filed": "2021-01-01",
+   "financial_year": null,
+   "shares": 43000,
+   "raised_inr": 14000000
+  },
+  {
+   "id": "G2151",
+   "form": "Loan registered",
+   "filed": "2021-01-15",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 30205020
+  },
+  {
+   "id": "G2154",
+   "form": "Loan repaid",
+   "filed": "2022-05-03",
+   "financial_year": null,
+   "lender": "Test Bank",
+   "amount_inr": 30205020
+  },
+  {
+   "id": "G2158",
+   "form": "Director left",
+   "filed": "2021-03-10",
+   "financial_year": null,
+   "name": "Ravi Das I."
+  },
+  {
+   "id": "G2161",
+   "form": "Director joined",
+   "filed": "2021-03-10",
+   "financial_year": null,
+   "name": "Kiran Patel E."
+  },
+  {
+   "id": "G2163",
+   "form": "Share allotment",
+   "filed": "2021-01-13",
+   "financial_year": null,
+   "shares": 38000,
+   "raised_inr": 15400000
+  },
+  {
+   "id": "G2165",
+   "form": "Director left",
+   "filed": "2021-01-05",
+   "financial_year": null,
+   "name": "Suresh Shah B."
+  },
+  {
+   "id": "G2166",
+   "form": "Director joined",
+   "filed": "2021-01-05",
+   "financial_year": null,
+   "name": "Imran Nair E."
+  },
+  {
+   "id": "G2170",
+   "form": "Accounts",
+   "filed": "2022-10-14",
+   "financial_year": "2021-22",
+   "unit": "lakhs",
+   "revenue": 3681.9,
+   "profit": 239.7
+  },
+  {
+   "id": "G2172",
+   "form": "Annual return",
+   "filed": "2022-11-02",
+   "financial_year": "2021-22",
+   "shareholders": 59
+  },
+  {
+   "id": "G2174",
+   "form": "Loan registered",
+   "filed": "2022-02-08",
+   "financial_year": null,
+   "lender": "Sample Co-operative Bank",
+   "amount_inr": 21602021
+  },
+  {
+   "id": "G2176",
+   "form": "Director left",
+   "filed": "2022-01-08",
+   "financial_year": null,
+   "name": "Imran Nair E."
+  },
+  {
+   "id": "G2178",
+   "form": "Director joined",
+   "filed": "2022-01-08",
+   "financial_year": null,
+   "name": "Meena Nair Z."
+  },
+  {
+   "id": "G2181",
+   "form": "Director left",
+   "filed": "2022-03-12",
+   "financial_year": null,
+   "name": "Kiran Patel E."
+  },
+  {
+   "id": "G2185",
+   "form": "Director joined",
+   "filed": "2022-03-12",
+   "financial_year": null,
+   "name": "Anita Shah L."
+  },
+  {
+   "id": "G2187",
+   "form": "Director left",
+   "filed": "2022-02-03",
+   "financial_year": null,
+   "name": "Tara Thomas P."
+  },
+  {
+   "id": "G2188",
+   "form": "Director joined",
+   "filed": "2022-02-03",
+   "financial_year": null,
+   "name": "Joseph Iyer I."
+  },
+  {
+   "id": "G2190",
+   "form": "Loan registered",
+   "filed": "2022-03-21",
+   "financial_year": null,
+   "lender": "Test Co-operative Bank",
+   "amount_inr": 53006021
+  },
+  {
+   "id": "G2193",
+   "form": "Accounts",
+   "filed": "2023-10-17",
+   "financial_year": "2022-23",
+   "unit": "lakhs",
+   "revenue": 4236.8,
+   "profit": 191
+  },
+  {
+   "id": "G2196",
+   "form": "Annual return",
+   "filed": "2023-11-21",
+   "financial_year": "2022-23",
+   "shareholders": 60
+  },
+  {
+   "id": "G2197",
+   "form": "Share allotment",
+   "filed": "2023-02-10",
+   "financial_year": null,
+   "shares": 20000,
+   "raised_inr": 18900000
+  },
+  {
+   "id": "G2198",
+   "form": "Loan registered",
+   "filed": "2023-01-27",
+   "financial_year": null,
+   "lender": "Example Bank",
+   "amount_inr": 51603022
+  },
+  {
+   "id": "G2200",
+   "form": "Loan registered",
+   "filed": "2023-01-03",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 67504022
+  },
+  {
+   "id": "G2201",
+   "form": "Director left",
+   "filed": "2023-01-03",
+   "financial_year": null,
+   "name": "Meena Nair Z."
+  },
+  {
+   "id": "G2202",
+   "form": "Director joined",
+   "filed": "2023-01-03",
+   "financial_year": null,
+   "name": "Kiran Thomas D."
+  },
+  {
+   "id": "G2205",
+   "form": "Director left",
+   "filed": "2023-01-10",
+   "financial_year": null,
+   "name": "Anita Shah L."
+  },
+  {
+   "id": "G2208",
+   "form": "Director joined",
+   "filed": "2023-01-10",
+   "financial_year": null,
+   "name": "Suresh Das O."
+  },
+  {
+   "id": "G2209",
+   "form": "Loan registered",
+   "filed": "2023-03-13",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 28507022
+  },
+  {
+   "id": "G2212",
+   "form": "Accounts",
+   "filed": "2024-10-03",
+   "financial_year": "2023-24",
+   "unit": "lakhs",
+   "revenue": 5057.8,
+   "profit": 512.8
+  },
+  {
+   "id": "G2213",
+   "form": "Annual return",
+   "filed": "2024-11-12",
+   "financial_year": "2023-24",
+   "shareholders": 61
+  },
+  {
+   "id": "G2217",
+   "form": "Share allotment",
+   "filed": "2024-02-05",
+   "financial_year": null,
+   "shares": 18000,
+   "raised_inr": 21900000
+  },
+  {
+   "id": "G2219",
+   "form": "Loan registered",
+   "filed": "2024-02-16",
+   "financial_year": null,
+   "lender": "Sample Finance",
+   "amount_inr": 42703023
+  },
+  {
+   "id": "G2222",
+   "form": "Loan registered",
+   "filed": "2024-02-17",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 63304023
+  },
+  {
+   "id": "G2225",
+   "form": "Loan registered",
+   "filed": "2024-01-05",
+   "financial_year": null,
+   "lender": "Example Co-operative Bank",
+   "amount_inr": 82005023
+  },
+  {
+   "id": "G2227",
+   "form": "Loan registered",
+   "filed": "2024-01-26",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 77906023
+  }
+ ]
+}

@@ -41,7 +41,7 @@ test('all six problems and both gaps are listed', () => {
   assert.deepEqual(fixesMade(data).map((r) => r[0]).sort(), ['Impossible date', 'Listed twice', 'Missing accounts', 'Missing annual returns', 'Mixed dates', 'Mixed units', 'Two versions', 'Wrong unit']);
 });
 
-for (const name of ['empty', 'wrong', 'long']) {
+for (const name of ['empty', 'wrong', 'long', 'small-company', 'large-company']) {
   test(`the ${name} sample builds without broken text`, () => {
     const d = load(`./samples/${name}.json`);
     const steps = buildStory(d);
@@ -50,3 +50,21 @@ for (const name of ['empty', 'wrong', 'long']) {
     assert.doesNotMatch(all, /undefined|NaN|Infinity|null|<script/);
   });
 }
+
+test('a small company gets a full verdict and an exact headline', () => {
+  const d = load('./samples/small-company.json');
+  assert.match(strip(buildStory(d)[0].html), /from ₹9.5 lakh to ₹31 lakh/);
+  assert.deepEqual(verdict(d).good.map((g) => g[0]), ['Sales grew 228% in its latest year', 'It made a profit in its latest accounts']);
+});
+
+test('a 500-record file is cleaned correctly and its many loans are summed up', () => {
+  const d = load('./samples/large-company.json');
+  assert.deepEqual([d.rawCount, d.filings.length, d.duplicates.length, d.skipped.length], [500, 494, 4, 2]);
+  assert.deepEqual(d.missingAccounts, ['1991-92', '1992-93', '2008-09']);
+  assert.deepEqual(d.years.filter((y) => y.accounts?.corrected).map((y) => y.label), ['1999-00', '2013-14']);
+  assert.deepEqual(d.years.filter((y) => y.accounts?.replaced).map((y) => y.label), ['1988-89', '2004-05', '2019-20']);
+  const worry = verdict(d).worry.map((w) => w[0]);
+  assert.ok(worry.includes('10 loans may still be owed') && worry.includes('20 loans are still open'));
+  assert.ok(fixesMade(d).length <= 14);
+  assert.ok(fixesMade(d).some((f) => f[0] === 'Mixed dates'));
+});
