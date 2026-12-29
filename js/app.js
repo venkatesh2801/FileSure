@@ -45,7 +45,21 @@ function openFiling(original) {
     row.append(dt, dd);
     return row;
   }));
-  openAtTop($('doc'));
+  // Previous and Next step through every filing, oldest year first.
+  const { order } = current;
+  const at = order.findIndex((f) => f.id === String(original.id));
+  $('doc-count').textContent = `${at + 1} of ${order.length}`;
+  $('doc-back').disabled = at <= 0;
+  $('doc-next').disabled = at === order.length - 1;
+  $('doc-back').onclick = () => openFiling(order[at - 1].original);
+  $('doc-next').onclick = () => openFiling(order[at + 1].original);
+  if (!$('doc').open) openAtTop($('doc'));
+}
+
+/** A row of large cards under the sorted papers: swipe along it and tap one to read it. */
+function drawShelf(data, order) {
+  const cards = order.map((f) => `<button type="button" data-open="${esc(f.id)}"><span>${f.year}</span><b>${esc(f.form)}</b></button>`);
+  $('shelf').innerHTML = `<p>Tap ${cards.length === 1 ? 'it' : 'any of them'} to read it.</p><div class="shelf" role="group" aria-label="All filings">${cards.join('')}</div>`;
 }
 /* ---------- One year, in full ---------- */
 function openYear(i) {
@@ -166,8 +180,9 @@ async function show(raw) {
   drawFilings(data);
   $('state').hidden = true;
   $('page').hidden = false;
-  current = { data, steps, els: [...document.querySelectorAll('.step')], tops: [], line: 0, metric: 0 };
+  current = { data, steps, els: [...document.querySelectorAll('.step')], tops: [], line: 0, metric: 0, order: [...data.filings].sort((a, b) => a.year.localeCompare(b.year) || a.filed.localeCompare(b.filed)) };
   scrollTo({ top: 0, behavior: 'instant' });
+  drawShelf(data, current.order);
   measure();
   chooseMetric(0);
 
@@ -200,6 +215,7 @@ $('steps').onclick = (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.m) chooseMetric(Number(b.dataset.m));
+  if (b.dataset.open) openFiling(current.order.find((f) => f.id === b.dataset.open).original);
   if (b.dataset.year) openYear(Number(b.dataset.year));
   if ('next' in b.dataset) goToStep(1);
 };
