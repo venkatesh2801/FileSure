@@ -1,0 +1,22 @@
+/* Colours and shapes, taken from the look of filesure.in. Change the page's look here. */
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --quiet: #fafafa;
+  --peach: #fff6ed;
+  --ink: #192839;
+  --soft: #545b66;
+  --line: #e5e7eb;
+  --main: #a861b9;
+  --deep: #864d94; /* purple for small text */
+  --tint: #f6eff8;
+  --press: #9a52ab; /* buttons: dark enough for white text */
+  --gain: #15803d;
+  --loss: #dc2626;
+  --loan: #e09a2b;
+  --shares: #3f5f8a;
+  --note: #864606;
+  --foot: #0a0d12;
+  --font: Geist, "Noto Sans", system-ui, sans-serif;
+  --round: 8px;
+}

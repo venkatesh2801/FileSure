@@ -1,0 +1,235 @@
+// Loads the filings, fills in the page and keeps the text and 3D view in step.
+import { clean, showDate, FileProblem } from './clean.js';
+import { buildStory, verdict, fixesMade, yearDetails, KINDS, esc } from './story.js';
+
+const $ = (id) => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isPhone = () => innerWidth <= 820;
+const HEADER = () => document.querySelector('.top').offsetHeight;
+
+let view = null; // the 3D scene, when it can run
+let current = null; // { data, steps, els, tops, metric }
+
+/* ---------- Messages when there is no story to tell ---------- */
+function showState(title, text, { items = [], retry } = {}) {
+  view?.destroy();
+  view = null;
+  current = null;
+  $('page').hidden = true;
+  $('rail').replaceChildren();
+  $('state').hidden = false;
+  $('state').innerHTML = `<h1>${esc(title)}</h1><p>${esc(text)}</p>${items.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${retry ? '<button type="button" id="retry">Try again</button>' : ''}`;
+  $('retry')?.addEventListener('click', retry);
+  scrollTo({ top: 0, behavior: 'instant' });
+}
+
+/* ---------- One filing, exactly as filed ---------- */
+const NAMES = { id: 'Number', form: 'Form', filed: 'Filed', financial_year: 'Year', directors: 'Directors', capital_inr: 'Capital (₹)', unit: 'Unit', revenue: 'Revenue', profit: 'Profit', shareholders: 'Shareholders', shares: 'Shares', raised_inr: 'Raised (₹)', lender: 'Lender', amount_inr: 'Amount (₹)', name: 'Name', note: 'Note' };
+const fields = (f) => Object.entries(f)
+  .filter(([k, v]) => v !== null && k !== 'form')
+  .map(([k, v]) => [NAMES[k] ?? k, Array.isArray(v) ? v.join(', ') : typeof v === 'object' ? JSON.stringify(v) : String(v)]);
+
+function openFiling(original) {
+  $('doc-title').textContent = `${original.form}, exactly as filed`;
+  $('doc-fields').replaceChildren(...fields(original).map(([name, value]) => {
+    const [row, dt, dd] = ['div', 'dt', 'dd'].map((t) => document.createElement(t));
+    dt.textContent = name;
+    dd.textContent = value;
+    row.append(dt, dd);
+    return row;
+  }));
+  $('doc').showModal();
+}
+/* ---------- One year, in full ---------- */
+function openYear(i) {
+  const { data } = current;
+  const y = data.years[i];
+  $('year-title').textContent = y.label;
+  $('year-dates').textContent = `${showDate(y.from)} to ${showDate(y.to)}`;
+  $('year-body').innerHTML = yearDetails(data, i);
+  const papers = data.filings.filter((f) => f.year === y.label);
+  $('year-papers').innerHTML = papers.length ? `<h4>Filings</h4>${papers.map((f) => `<button type="button" data-doc="${data.filings.indexOf(f)}">${esc(f.form)}</button>`).join('')}` : '';
+  $('year').showModal();
+}
+for (const d of document.querySelectorAll('dialog')) {
+  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+}
+
+/* ---------- Scrolling ---------- */
+/** The screen height at which a step counts as reached. */
+const readingLine = () => (isPhone() ? $('stage').getBoundingClientRect().height + HEADER() + 2 : (innerHeight + HEADER()) / 2);
+function measure() {
+  if (!current) return;
+  current.tops = current.els.map((e) => {
+    const r = e.getBoundingClientRect();
+    return r.top + scrollY + (isPhone() ? 0 : r.height / 2);
+  });
+  current.line = readingLine();
+  follow();
+}
+function goal() {
+  const { tops, line } = current;
+  const y = scrollY + line;
+  let i = 0;
+  while (i < tops.length - 1 && tops[i + 1] <= y) i++;
+  if (i === tops.length - 1 || y <= tops[0]) return i;
+  // Settle a little around each step, but never stop dead between them.
+  const t = (y - tops[i]) / (tops[i + 1] - tops[i]);
+  const eased = t * t * (3 - 2 * t);
+  return i + eased * eased * (3 - 2 * eased) * 0.7 + eased * 0.3;
+}
+let shownStep = -1;
+function follow() {
+  if (!current) return;
+  const g = goal();
+  const step = Math.round(g);
+  if (step === shownStep) return;
+  shownStep = step;
+  current.els.forEach((e, i) => e.classList.toggle('on', i === step));
+  const { kind, focus, years } = current.steps[step];
+  const [from, to] = kind === 'years' ? years ?? focus : [-1, -1];
+  [...$('rail').children].forEach((b, i) => {
+    if (i < from || i > to) return b.removeAttribute('aria-current');
+    b.setAttribute('aria-current', 'true');
+    if (i === from) $('rail').scrollTo({ left: b.offsetLeft - $('rail').clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'instant' : 'smooth' });
+  });
+}
+function goToStep(step) {
+  scrollTo({ top: current.tops[step] - current.line + 2, behavior: calm ? 'instant' : 'smooth' });
+}
+addEventListener('scroll', follow, { passive: true });
+addEventListener('resize', measure);
+new ResizeObserver(measure).observe($('steps'));
+
+/* ---------- The page ---------- */
+function chooseMetric(metric) {
+  current.metric = metric;
+  document.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.m) === metric)));
+  if (!$('scale')) return;
+  const n = view?.taller ?? 1;
+  $('scale').textContent = metric
+    ? `${n > 1 ? `Profit is drawn ${n.toLocaleString('en-IN')} times taller than sales here, so you can see it. ` : ''}Losses go below the floor.`
+    : 'The green top is the part it kept as profit. A red top is a loss.';
+  view?.set({ metric });
+}
+
+function drawVerdict(data) {
+  const { good, worry, ask } = verdict(data);
+  const column = (title, cls, items) => (items.length ? `<div class="${cls}"><h3>${title}</h3><ul>${items.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>` : '');
+  $('verdict').innerHTML = column('What looks good', 'good', good) + column('What to worry about', 'worry', worry) + column('What to ask for', 'ask', ask);
+}
+
+function drawFilings(data) {
+  const kinds = new Map();
+  for (const f of data.filings) kinds.set(f.form, [...(kinds.get(f.form) ?? []), f]);
+  const order = [...Object.keys(KINDS), ...kinds.keys()];
+  const groups = [...new Set(order)].filter((k) => kinds.has(k));
+  const gist = (f) => {
+    if (f.form === 'Accounts') return `${f.year}: ${f.revenue} sales, ${Math.abs(f.profit)} ${f.profit < 0 ? 'loss' : 'profit'}, in ${f.unit}`;
+    if (f.form === 'Annual return') return `${f.year}: ${f.shareholders} ${f.shareholders === 1 ? 'owner' : 'owners'}`;
+    return f.name ?? f.lender ?? f.directors?.join(', ') ?? (f.shares ? `${f.shares.toLocaleString('en-IN')} shares` : f.id);
+  };
+  $('kinds').innerHTML = groups.map((k) => `<details class="kind"><summary><b>${esc(k)}</b><span>${KINDS[k] ?? 'We don’t know this form, so it’s listed here but not used in the story.'}</span><i>${kinds.get(k).length}</i></summary><ul>${
+    kinds.get(k).map((f) => `<li><button type="button" data-doc="${data.filings.indexOf(f)}"><span>${showDate(f.filed)}</span><span>${esc(gist(f))}${f.dateDoubtful ? ' (this date can’t be right)' : ''}</span><u>Read it</u></button></li>`).join('')
+  }</ul></details>`).join('');
+}
+
+async function show(raw) {
+  const data = clean(raw);
+  document.title = `${data.company}, from filings to story`;
+  $('name').textContent = data.company;
+  $('name').title = data.company;
+  if (!data.rawCount) return showState('No filings yet', `${data.company} hasn’t filed anything in this file. Its story starts with its first form.`);
+  if (!data.filings.length) {
+    const some = data.skipped.slice(0, 8).map((s) => `${s.id}: ${s.why}`);
+    if (data.skipped.length > 8) some.push(`And ${data.skipped.length - 8} more`);
+    return showState('None of these filings could be read', 'Every record in the file has a problem. Fix these and open it again.', { items: some });
+  }
+
+  view?.destroy();
+  view = null;
+  shownStep = -1;
+  const steps = buildStory(data);
+  $('steps').innerHTML = steps.map((s) => `<article class="step"><div class="card">${s.html}</div></article>`).join('');
+  $('rail').innerHTML = data.years.map((y) => `<button type="button"><span class="cc">${y.label.slice(0, 2)}</span>${y.label.slice(2)}</button>`).join('');
+  drawVerdict(data);
+  const fixes = fixesMade(data);
+  $('fixed').hidden = !fixes.length;
+  $('fixes').innerHTML = fixes.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td data-l="In the file">${esc(b)}</td><td data-l="What we did">${esc(c)}</td></tr>`).join('');
+  drawFilings(data);
+  $('state').hidden = true;
+  $('page').hidden = false;
+  current = { data, steps, els: [...document.querySelectorAll('.step')], tops: [], line: 0, metric: 0 };
+  scrollTo({ top: 0, behavior: 'instant' });
+  measure();
+  chooseMetric(0);
+
+  const mine = current;
+  try {
+    const { createScene } = await import('./scene.js');
+    const made = await createScene({
+      stage: $('stage'), data, steps, fields, goal: () => (current === mine ? goal() : 0), isPhone, calm,
+      onPaper: openFiling,
+      onYear: openYear,
+    });
+    if (current !== mine) return made.destroy();
+    view = made;
+    view.set({ metric: mine.metric });
+  } catch (error) {
+    console.error(error);
+    if (current === mine) $('stage').innerHTML = '<p class="no3d">The 3D view can’t run on this device. The story still has every fact.</p>';
+  }
+}
+
+$('rail').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const i = [...$('rail').children].indexOf(b);
+  // The later step of a chapter only covers the year whose unit was corrected, and those after it.
+  const wrong = current.steps.findIndex((s) => s.wrong !== undefined && i > s.wrong && i <= s.years[1]);
+  goToStep(wrong >= 0 ? wrong + 1 : current.steps.findIndex((s) => s.kind === 'years' && i >= s.years[0] && i <= s.years[1]));
+};
+$('steps').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.m) chooseMetric(Number(b.dataset.m));
+  if (b.dataset.year) openYear(Number(b.dataset.year));
+  if ('next' in b.dataset) goToStep(1);
+};
+for (const id of ['kinds', 'year-papers']) $(id).onclick = (e) => { const b = e.target.closest('[data-doc]'); if (b) openFiling(current.data.filings[b.dataset.doc].original); };
+
+/* ---------- Loading ---------- */
+async function open(text) {
+  let raw;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return showState('We can’t read this file', 'It isn’t a valid JSON file. It may be damaged, or a different kind of file.');
+  }
+  try {
+    await show(raw);
+  } catch (error) {
+    if (!(error instanceof FileProblem)) console.error(error);
+    showState('We can’t read this file', error instanceof FileProblem ? error.message : 'Something in it is laid out in a way we don’t expect.');
+  }
+}
+async function start() {
+  let text;
+  try {
+    const response = await fetch(new URL('../data/filings.json', import.meta.url));
+    if (!response.ok) throw new Error(`filings.json returned ${response.status}`);
+    text = await response.text();
+  } catch (error) {
+    console.error(error);
+    return showState('The filings didn’t load', 'Check your connection and try again.', { retry: start });
+  }
+  await open(text);
+}
+$('file').onchange = async (e) => {
+  const [file] = e.target.files;
+  e.target.value = '';
+  if (!file) return;
+  if (file.size > 5e6) return showState('This file is too big', 'Filings files are usually tiny. This page opens files up to 5 MB.');
+  await open(await file.text());
+};
+start();
