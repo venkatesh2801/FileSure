@@ -1,7 +1,7 @@
 // The 3D view: filings as sheets of paper that sort into years, then a column per year.
 // `goal()` says how far through the story the reader is; everything here follows it.
 import * as T from './vendor/three.module.min.js';
-import { num, money } from './story.js';
+import { num, money, roundDown, MOST_PAPERS } from './story.js';
 import { clamp, mix, ease, ramp, stagger, Glide, curve, swap } from './motion.js';
 
 /** `like` is the final figure: it sets how many decimals to show while counting. */
@@ -9,7 +9,6 @@ const short = (n, like) => (Math.abs(like) >= 10000 ? `${num(n / 100, 0)} cr` : 
 
 const GAP = 2.1; // distance between years
 const TALL = 6.3; // height of the tallest column
-const MOST_PAPERS = 80;
 
 export async function createScene({ stage, data, steps, fields, goal, isPhone, calm, onPaper, onYear }) {
   await Promise.all([document.fonts.load('700 40px Geist'), document.fonts.load('400 40px Geist', '₹a')]).catch(() => {});
@@ -37,17 +36,22 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
   const X = (i) => (i - (N - 1) / 2) * GAP;
 
   // One scale for sales, loans and share money. Profit gets its own, a round number of times taller.
-  const side = years.flatMap((y, i) => y.events
-    .filter((f) => f.form === 'Loan registered' || f.form === 'Share allotment')
-    .map((f) => (f.form === 'Share allotment'
-      ? { i, v: f.raised_inr / 1e5, color: 'shares', text: `Shares ${money(f.raised_inr / 1e5)}` }
-      : { i, v: f.amount_inr / 1e5, color: 'loan', text: `Loan ${money(f.amount_inr / 1e5)}` })));
+  // Loans and share money are added up per year, and only drawn where there is room to label them.
+  const side = years.flatMap((y, i) => [['Loan registered', 'amount_inr', 'loan', 'Loan'], ['Share allotment', 'raised_inr', 'shares', 'Shares']].flatMap(([form, key, color, word]) => {
+    const list = y.events.filter((f) => f.form === form);
+    const step = steps[riseOf[i]];
+    if (!list.length || step.years[1] - step.years[0] > 4) return [];
+    const v = list.reduce((sum, f) => sum + f[key], 0) / 1e5;
+    return [{ i, v, color, text: `${list.length > 1 && word === 'Loan' ? `${list.length} loans` : word} ${money(v)}` }];
+  }));
   const known = years.filter((y) => y.accounts);
   const unit = TALL / Math.max(1e-6, ...known.map((y) => y.accounts.revenue), ...side.map((s) => s.v));
   const room = TALL / (unit * Math.max(1e-6, ...known.map((y) => Math.abs(y.accounts.profit))));
-  const power = 10 ** Math.floor(Math.log10(Math.max(1, Math.min(room, 1e6))));
-  const taller = Math.max(1, [5, 2, 1].map((n) => n * power).find((n) => n <= room) ?? 1);
+  const taller = roundDown(Math.min(room, 1e6));
   const H = (v) => v * unit;
+  // Long histories make a very wide view, so stretch every column by the same amount.
+  const stretch = Math.max(1, (width * 0.3) / TALL);
+  const zooms = steps.map((s) => (s.kind === 'years' ? s.zoom ?? 1 : stretch));
 
   /* Light and floor */
   R.shadowMap.enabled = true;
@@ -61,7 +65,7 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.radius = 6;
   sun.shadow.bias = -0.0006;
-  Object.assign(sun.shadow.camera, { left: -width / 2 - 6, right: width / 2 + 6, top: 14, bottom: -12, near: -width / 2, far: 60 + width / 2 });
+  Object.assign(sun.shadow.camera, { left: -width / 2 - 6, right: width / 2 + 6, top: 14 + width * 0.3, bottom: -12 - width * 0.3, near: -width / 2, far: 60 + width / 2 });
   scene.add(sun);
   const floor = new T.Mesh(new T.PlaneGeometry(width * 3 + 60, 60), new T.ShadowMaterial({ opacity: 0.13 }));
   floor.position.y = -0.004;
@@ -121,7 +125,13 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
   const yearAt = new Map(years.map((y, i) => [y.label, i]));
   const byOriginal = new Map(data.filings.map((f) => [f.original, f]));
   const twins = new Map(data.duplicates.map((d) => [d.original, data.filings.find((f) => f.id === d.id)]));
-  const papers = data.source.filter((o) => byOriginal.has(o) || twins.has(o)).slice(0, MOST_PAPERS).map((original) => {
+  // With a very large file, show an even spread, always keeping the papers the story holds up.
+  const needed = new Set(steps.flatMap((s) => s.papers.map((e) => e.id)));
+  const usable = data.source.filter((o) => byOriginal.has(o) || twins.has(o));
+  const others = usable.filter((o) => !needed.has(String(o.id)));
+  const spare = Math.max(1, MOST_PAPERS - (usable.length - others.length));
+  const picked = new Set(others.length <= spare ? others : Array.from({ length: spare }, (_, k) => others[Math.floor((k * others.length) / spare)]));
+  const papers = usable.filter((o) => needed.has(String(o.id)) || picked.has(o)).map((original) => {
     const f = byOriginal.get(original) ?? twins.get(original);
     const twin = seen.has(f.id);
     seen.add(f.id);
@@ -180,6 +190,14 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
   let seed = 7;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5;
   const turn = (x, y, z) => new T.Quaternion().setFromEuler(new T.Euler(x, y, z));
+  // Sorted papers sit in one row of years, or in several shorter rows for a long history.
+  const perLane = N > 12 ? 12 : N;
+  const lanes = Math.ceil(N / perLane);
+  const most = Math.max(1, ...Object.values(rows).map((r) => r.length));
+  const paperStep = lanes > 1 ? 0.5 : 1.72;
+  const laneDeep = 2.6 + (most - 1) * paperStep;
+  const laneX = (i) => (lanes > 1 ? ((i % perLane) - (perLane - 1) / 2) * GAP : X(i));
+  const laneZ = (i) => Math.floor(i / perLane) * laneDeep;
   const across = Math.max(1, Math.round(Math.sqrt(papers.length * 1.3)));
   const down = Math.ceil(papers.length / across);
   const sheet = new T.BoxGeometry(1.2, 1.6, 0.02);
@@ -194,34 +212,36 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     const r = Math.floor(n / across);
     p.loose = new T.Vector3((c - (across - 1) / 2) * 2.05 + (down > 1 ? (r % 2 ? 0.5 : -0.3) : 0) + random() * 0.6, 0.9 + (down - 1 - r) * 1.75 + random() * 0.5, random() * 3.4);
     p.looseTurn = turn(random() * 0.6, random() * 0.9, random() * 0.6);
-    p.sorted = new T.Vector3(X(p.y), p.f.dateDoubtful ? 0.75 : 0.34, 2.15 + p.row * 1.72);
+    p.sorted = new T.Vector3(laneX(p.y), (p.f.dateDoubtful && lanes === 1 ? 0.75 : 0.34) + (lanes > 1 ? p.row * 0.06 : 0), 2.15 + laneZ(p.y) + p.row * paperStep);
     p.home = new T.Vector3(X(p.y), 0.5, 0);
-    p.sortedTurn = p.f.dateDoubtful ? turn(-0.95, 0, 0.16) : turn(-Math.PI / 2 + 0.42, 0, 0);
+    p.sortedTurn = p.f.dateDoubtful && lanes === 1 ? turn(-0.95, 0, 0.16) : turn(-Math.PI / 2 + 0.42, 0, 0);
   });
-  const deepest = Math.max(1, ...Object.values(rows).map((r) => r.length));
 
   /* Papers held up as evidence, above the year they belong to */
   const flat = turn(0, 0, 0);
-  const evidence = steps.flatMap((s, step) => s.papers.map((e) => {
+  const tallest = (a, b) => Math.max(0, ...years.slice(a, b + 1).map((y) => (y.accounts ? H(y.accounts.revenue) : 0)));
+  const evidence = steps.flatMap((s, step) => s.papers.map((e, n) => {
     const p = papers.find((q) => q.f.id === e.id && !q.twin);
     const a = years[e.year]?.accounts;
-    const top = a ? H(s.wrong === e.year ? a.asFiled.revenue : a.revenue) : 0;
-    return p && { p, step, at: new T.Vector3(X(Math.min(e.year, N - 1)) + (e.year > N - 1 ? 2 : 0), Math.max(top + 1.75, 1.75), 0.3), size: 1.3 };
+    const top = a ? H(s.wrong === e.year ? a.asFiled.revenue : a.revenue) * zooms[step] : 0;
+    const size = 1.3 * Math.max(1, (s.focus[1] - s.focus[0]) / 5);
+    const x = size > 1.3 ? clamp(X(s.papers[0].year) + n * size * 1.35, X(s.focus[0]), X(s.focus[1])) : X(Math.min(e.year, N - 1)) + (e.year > N - 1 ? 2 : 0);
+    return p && { p, step, at: new T.Vector3(x, Math.max(top, size > 1.3 && s.wrong === undefined ? tallest(...s.focus) * zooms[step] : 0) + 0.71 + 0.8 * size, 0.3), size, high: 0.8 * size };
   })).filter(Boolean);
   const heldFor = new Map(evidence.map((e) => [e.p, e]));
 
   /* Where the camera looks at each step: x, y, z, width, height, turn, tilt */
   const cloudHigh = 0.9 + (down - 1) * 0.875;
-  const front = (a, b, high) => {
-    const h = Math.max(3, high) * 1.2 + 1.1;
-    return [(X(a) + X(b)) / 2 + 0.1, h / 2 - 0.95, 0, (b - a) * GAP + (b - a > 6 ? 3 : 3.8), h, 0, 0.09];
+  const front = (a, b, high, deep = 0) => {
+    const h = Math.max(3, high + deep) * 1.2 + 1.1;
+    return [(X(a) + X(b)) / 2 + 0.1, h / 2 - 0.95 - deep * 1.1, 0, (b - a) * GAP + (b - a > 6 ? 3 + (b - a) * 0.12 : 3.8), h, 0, 0.09];
   };
-  const tallest = (a, b) => Math.max(0, ...years.slice(a, b + 1).map((y) => (y.accounts ? H(y.accounts.revenue) : 0)));
+  const deepestLoss = Math.max(0, ...known.map((y) => -H(y.accounts.profit) * taller));
   const shots = steps.map((s, i) => {
     if (s.kind === 'pile') return [0, Math.max(1.2, cloudHigh - 0.1), 0, across * 2.05 + 1.3, down * 1.75 + 1.4, 0, 0.02];
-    if (s.kind === 'sort') return [0, 0, 1.3 + deepest * 0.6, width + 0.5, 3 + deepest * 1.7, 0, 1.05];
-    const held = Math.max(0, ...evidence.filter((e) => e.step === i).map((e) => e.at.y + 1));
-    return front(...s.focus, Math.max(tallest(...s.focus), held));
+    if (s.kind === 'sort') return lanes > 1 ? [0, 0, 0.6 + (lanes * laneDeep) / 2, perLane * GAP + 0.5, lanes * laneDeep + 1, 0, 1.2] : [0, 0, 1.3 + most * 0.6, width + 0.5, 3 + most * 1.7, 0, 1.05];
+    const held = Math.max(0, ...evidence.filter((e) => e.step === i).map((e) => e.at.y + e.high));
+    return front(...s.focus, Math.max(tallest(...s.focus) * zooms[i], held), s.kind === 'whole' ? deepestLoss * zooms[i] : 0);
   });
 
   const story = new Glide(0, 0.42);
@@ -240,8 +260,6 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     R.setPixelRatio(Math.min(devicePixelRatio, 2));
     R.setSize(vw, vh, false);
     cam.aspect = vw / vh;
-    const tight = N <= 12 && (vw * (isPhone() ? 1 : 0.58)) / N < 64;
-    columns.forEach((c) => { c.name.textContent = tight ? c.y.label.slice(2) : c.y.label; });
     cam.setViewOffset(vw, vh, isPhone() ? 0 : -vw * 0.2, 0, vw, vh);
     dirty = true;
   };
@@ -312,8 +330,11 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     movePapers(at, now);
     const i = Math.min(Math.floor(at), LAST);
     const [A, B, f] = [steps[i].focus, steps[Math.min(i + 1, LAST)].focus, at - i];
+    const zoom = zooms[i] * (zooms[Math.min(i + 1, LAST)] / zooms[i]) ** ease(f);
     const wide = mix(A[1] - A[0], B[1] - B[0], f) + 1;
-    const every = Math.ceil((wide * (wide > 12 ? 66 : 38)) / (vw * (isPhone() ? 1 : 0.58)));
+    const inLanes = lanes > 1 && at < SORT + 0.45 && at > PILE;
+    const every = inLanes ? 1 : Math.ceil((wide * (wide > 12 ? 66 : 38)) / (vw * (isPhone() ? 1 : 0.58)));
+    const tight = !inLanes && (vw * (isPhone() ? 1 : 0.58)) / (wide / every) < 64;
     const opening = 1 - ramp(0.12, 0.62, at);
     const papersOut = ramp(0.35, 0.8, at) * (1 - ramp(SORT + 0.3, SORT + 0.7, at));
     const sorted = ramp(PILE + 0.5, PILE + 0.95, at);
@@ -321,18 +342,22 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     columns.forEach((c) => {
       const x = X(c.i);
       const a = c.y.accounts;
+      const text = tight ? c.y.label.slice(2) : c.y.label;
+      if (c.name.textContent !== text) c.name.textContent = text;
       const inside = mix(c.i >= A[0] && c.i <= A[1] ? 1 : 0, c.i >= B[0] && c.i <= B[1] ? 1 : 0, ease(f));
       const step = steps[riseOf[c.i]];
       const [first, final] = step.years;
       const rising = ease(stagger(clamp((at - riseOf[c.i] + 0.6) / 0.56), c.i - first, final - first + 1, 0.8));
       // Years outside the chapter sink out of the way, then come back for the whole picture.
       const grown = Math.max(ease(stagger(opened, c.i, N, 0.9)) * opening, rising) * inside;
-      const shown = (N - 1 - c.i) % every === 0 ? 1 : 0;
-      const nameIn = Math.max(grown, sorted * inside) * (1 - papersOut * (1 - sorted)) * shown;
+      // In rows of papers, name every fourth year; otherwise as many as fit.
+      const shown = (inLanes ? (c.i % perLane) % 4 === 0 : (N - 1 - c.i) % every === 0) ? 1 : 0;
+      const nameIn = Math.max(grown, sorted * inside * (lanes > 1 ? 1 - ramp(SORT + 0.12, SORT + 0.42, at) : 1)) * (1 - papersOut * (1 - sorted)) * shown;
+      const [nameX, nameZ] = inLanes ? [laneX(c.i), 1.05 + laneZ(c.i)] : [x, 0.7];
       if (!a) {
-        c.gap.material.opacity = Math.max(grown, sorted * (at < SORT + 0.5 ? 1 : inside));
+        c.gap.material.opacity = Math.max(grown, (lanes > 1 ? 0 : 1) * sorted * (at < SORT + 0.5 ? 1 : inside));
         c.value.textContent = wide < 5.5 ? 'No accounts' : '?';
-        place(c.name, x, 0, 0.7, nameIn, 14);
+        place(c.name, nameX, 0, nameZ, nameIn, inLanes ? 0 : 14, 20);
         place(c.value, x, 0.1, 0, grown * shown, -12);
         return;
       }
@@ -342,9 +367,9 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
       const revenue = mix(a.asFiled?.revenue ?? a.revenue, a.revenue, fixed);
       const earned = mix(a.asFiled?.profit ?? a.profit, a.profit, fixed);
       const loss = a.profit < 0;
-      const own = H(Math.abs(a.profit)) * taller;
-      const sales = H(revenue) * grown * view.sales;
-      const part = H(Math.abs(earned)) * grown * view.sales;
+      const own = H(Math.abs(a.profit)) * taller * zoom;
+      const sales = H(revenue) * zoom * grown * view.sales;
+      const part = H(Math.abs(earned)) * zoom * grown * view.sales;
       // Sales: the cap is the part kept, or the overspend on top. Profit: the cap stands alone,
       // rising from the floor, or hanging below it for a loss.
       const base = loss ? sales : Math.max(0, sales - part);
@@ -360,16 +385,16 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
       const top = alone ? (loss ? 0 : high) : base + part;
       const solid = Math.max(ramp(0, 0.35, alone ? view.profit : view.sales), 0) * ramp(0.02, 0.4, grown);
       place(c.value, x, top, 0, solid * shown, -18, 28);
-      place(c.name, x, alone && loss ? -high : 0, 0.7, nameIn, 14);
+      place(c.name, nameX, alone && loss ? -high : 0, nameZ, nameIn, inLanes ? 0 : 14, 20);
     });
 
     side.forEach((s) => {
       const inside = mix(s.i >= A[0] && s.i <= A[1] ? 1 : 0, s.i >= B[0] && s.i <= B[1] ? 1 : 0, ease(f));
       const k = riseOf[s.i];
       const grown = ramp(k - 0.35, k, at) * (1 - ramp(LAST - 0.75, LAST - 0.25, at)) * inside;
-      s.block.scale.y = Math.max(0.001, H(s.v) * grown);
-      s.block.visible = H(s.v) * grown > 0.01;
-      place(s.name, s.block.position.x, H(s.v) * grown, s.block.position.z, grown * (1 - ramp(0.25, 0.6, Math.abs(at - k))), -16, 66);
+      s.block.scale.y = Math.max(0.001, H(s.v) * zoom * grown);
+      s.block.visible = H(s.v) * zoom * grown > 0.01;
+      place(s.name, s.block.position.x, H(s.v) * zoom * grown, s.block.position.z, grown * (1 - ramp(0.25, 0.6, Math.abs(at - k))), -16, 66);
     });
     R.render(scene, cam);
   }
@@ -381,10 +406,12 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     if (!visible) return;
     const g = goal();
     let moving = dirty || Boolean(drag);
-    if (calm) { moving ||= story.value !== g || switched !== metric; story.jump(g); switched = metric; } else {
+    // Profit belongs to the last step only: chapters always show sales.
+    const wanted = g > LAST - 0.5 ? metric : 0;
+    if (calm) { moving ||= story.value !== g || switched !== wanted; story.jump(g); switched = wanted; } else {
       moving = story.step(g, dt) || moving;
       if (opened < 1) { opened = Math.min(1, opened + dt / 1.7); moving = true; }
-      if (switched !== metric) { switched = clamp(switched + (Math.sign(metric - switched) * dt) / 1.5); moving = true; }
+      if (switched !== wanted) { switched = clamp(switched + (Math.sign(wanted - switched) * dt) / 1.5); moving = true; }
     }
     if (!drag && g < LAST) yaw = pitch = 0;
     moving = turning.yaw.step(yaw, dt) || moving;

@@ -23,6 +23,13 @@ function showState(title, text, { items = [], retry } = {}) {
   scrollTo({ top: 0, behavior: 'instant' });
 }
 
+/** Browsers jump to the first button in a pop-up; start at its title instead. */
+function openAtTop(dialog) {
+  dialog.showModal();
+  dialog.querySelector('h3').focus();
+  dialog.scrollTop = 0;
+}
+
 /* ---------- One filing, exactly as filed ---------- */
 const NAMES = { id: 'Number', form: 'Form', filed: 'Filed', financial_year: 'Year', directors: 'Directors', capital_inr: 'Capital (₹)', unit: 'Unit', revenue: 'Revenue', profit: 'Profit', shareholders: 'Shareholders', shares: 'Shares', raised_inr: 'Raised (₹)', lender: 'Lender', amount_inr: 'Amount (₹)', name: 'Name', note: 'Note' };
 const fields = (f) => Object.entries(f)
@@ -38,7 +45,7 @@ function openFiling(original) {
     row.append(dt, dd);
     return row;
   }));
-  $('doc').showModal();
+  openAtTop($('doc'));
 }
 /* ---------- One year, in full ---------- */
 function openYear(i) {
@@ -49,7 +56,7 @@ function openYear(i) {
   $('year-body').innerHTML = yearDetails(data, i);
   const papers = data.filings.filter((f) => f.year === y.label);
   $('year-papers').innerHTML = papers.length ? `<h4>Filings</h4>${papers.map((f) => `<button type="button" data-doc="${data.filings.indexOf(f)}">${esc(f.form)}</button>`).join('')}` : '';
-  $('year').showModal();
+  openAtTop($('year'));
 }
 for (const d of document.querySelectorAll('dialog')) {
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });

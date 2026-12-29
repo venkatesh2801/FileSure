@@ -18,8 +18,8 @@ summary{cursor:pointer}
 
 /* Header */
 .top{position:sticky;top:0;z-index:5;display:flex;gap:24px;align-items:center;justify-content:space-between;height:60px;padding:0 clamp(16px,4vw,56px);background:var(--panel);border-bottom:1px solid var(--line)}
-.top strong{font-weight:600;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rail{display:flex;gap:2px;height:100%;align-items:center;overflow-x:auto;scrollbar-width:none;min-width:min(60%,680px);justify-content:safe flex-end;position:relative}
+.top strong{flex:1 0 min(34%,360px);font-weight:600;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rail{display:flex;gap:2px;height:100%;align-items:center;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;justify-content:safe flex-end;position:relative}
 .rail button{flex:none;border:0;background:none;padding:0 9px;height:34px;border-radius:17px;font-size:14px;color:var(--soft);transition:background .3s,color .3s}
 .rail button:hover{color:var(--ink);background:var(--quiet)}
 .rail [aria-current]{background:var(--tint);color:var(--deep);font-weight:600}
@@ -36,6 +36,7 @@ summary{cursor:pointer}
 .stage canvas:active{cursor:grabbing}
 .tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .tags span{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.2;opacity:0;will-change:transform}
+.tags .v,.tags .yr{text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
 .tags .yr{font-size:14px;color:var(--soft)}
 .tags .v{font-size:18px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tags .side{font-size:14px;font-weight:500;background:var(--panel);padding:4px 9px;border-radius:14px;border:1px solid var(--line)}
@@ -57,7 +58,7 @@ summary{cursor:pointer}
 .go:hover{background:var(--deep)}
 .years{width:100%;border-bottom:1px solid var(--line)}
 .years button{display:grid;grid-template-columns:74px minmax(0,1fr) 10px;gap:12px;align-items:center;width:100%;min-height:48px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;line-height:1.4}
-.years b{color:var(--deep);font-weight:600}
+.years b{white-space:nowrap;color:var(--deep);font-weight:600}
 .years button::after{content:"";width:7px;height:7px;border:solid var(--main);border-width:1.5px 1.5px 0 0;rotate:45deg}
 .years button:hover span{color:var(--deep)}
 .more{padding:10px 0;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
@@ -102,7 +103,7 @@ thead th{font-size:15px;font-weight:500;color:var(--soft)}
 /* Pop-ups */
 dialog{width:min(480px,calc(100vw - 32px));max-height:85svh;overflow:auto;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 24px 70px #19283933}
 dialog::backdrop{background:#19283980}
-dialog h3{font-size:26px}
+dialog h3{font-size:26px;outline:0}
 dialog h4{width:100%;font-size:15px;font-weight:500;color:var(--soft)}
 #year-body{display:grid;gap:14px;margin:16px 0}
 .stats{display:flex;flex-wrap:wrap;gap:8px 36px}
