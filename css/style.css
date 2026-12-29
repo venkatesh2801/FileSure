@@ -40,6 +40,9 @@ summary{cursor:pointer}
 .tags .yr{font-size:14px;color:var(--soft)}
 .tags .v{font-size:18px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tags .side{font-size:14px;font-weight:500;background:var(--panel);padding:4px 9px;border-radius:14px;border:1px solid var(--line)}
+.legend{position:absolute;top:20px;left:43%;display:flex;gap:18px;align-items:center;font-size:15px;color:var(--soft);pointer-events:none}
+.legend b{font-weight:600;color:var(--ink)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .no3d{position:absolute;inset:auto 24px 24px;color:var(--soft);text-align:right}
 .steps{grid-area:1/1;z-index:1;pointer-events:none}
 .step{min-height:112svh;display:flex;align-items:center;padding:0 clamp(16px,4vw,56px)}
@@ -142,6 +145,8 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;gap:18px 32px;align-
   .rail button{flex:1 0 auto;min-width:36px;padding:0 3px;font-size:12.5px;letter-spacing:-.03em}
   .cc{display:none}
   .story{display:block}
+  .legend{top:8px;left:16px;gap:11px;font-size:13px}
+  .legend i{width:10px;height:10px;margin-right:4px}
   .stage{top:78px;height:calc(50svh - 78px);z-index:2;border-bottom:1px solid var(--line)}
   .step,.step:first-child{min-height:72svh;align-items:flex-start;padding:22px 16px 40px;background:var(--bg)}
   .step:last-child{min-height:50svh}
