@@ -20,7 +20,13 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
   tags.className = 'tags';
   tags.setAttribute('aria-hidden', 'true');
   const R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  stage.replaceChildren(canvas, tags);
+  // Says what the columns are, whenever columns are on screen.
+  const legend = document.createElement('p');
+  legend.className = 'legend';
+  const legends = [['main', 'Sales'], ['gain', 'Profit'], ['loss', 'Loss']].map(([color, word]) => `<span><i style="background:var(--${color})"></i>${word}</span>`);
+  legend.innerHTML = `<b>In ₹ lakh</b>${legends.join('')}`;
+  legend.hidden = !data.years.some((y) => y.accounts);
+  stage.replaceChildren(canvas, tags, legend);
   const stop = new AbortController();
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal: stop.signal });
 
@@ -337,6 +343,7 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     const tight = !inLanes && (vw * (isPhone() ? 1 : 0.58)) / (wide / every) < 64;
     const opening = 1 - ramp(0.12, 0.62, at);
     const papersOut = ramp(0.35, 0.8, at) * (1 - ramp(SORT + 0.3, SORT + 0.7, at));
+    legend.style.opacity = Math.max(opening, ramp(SORT + 0.5, SORT + 0.9, at));
     const sorted = ramp(PILE + 0.5, PILE + 0.95, at);
 
     columns.forEach((c) => {
