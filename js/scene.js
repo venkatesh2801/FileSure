@@ -435,17 +435,44 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     const r = canvas.getBoundingClientRect();
     ray.setFromCamera(new T.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), cam);
     const things = [...papers.map((p) => p.mesh), ...columns.flatMap((c) => c.hits)].filter((m) => m.visible);
-    return ray.intersectObjects(things, false)[0]?.object.userData;
+    const hit = ray.intersectObjects(things, false)[0]?.object.userData;
+    return hit ?? (e.pointerType === 'touch' ? nearest(e.clientX - r.left, e.clientY - r.top) : undefined);
   };
+  /** A finger is wider than most papers, so a near miss opens the closest thing. */
+  const FINGER = 34;
+  const toScreen = (x, y, z) => { v3.set(x, y, z).project(cam); return [((v3.x + 1) / 2) * vw, ((1 - v3.y) / 2) * vh]; };
+  function nearest(px, py) {
+    let best = FINGER;
+    let found;
+    for (const p of papers) {
+      if (!p.mesh.visible) continue;
+      const { x, y, z } = p.mesh.position;
+      const [sx, sy] = toScreen(x, y, z);
+      const half = Math.abs(toScreen(x, y + p.mesh.scale.x * 0.5, z)[1] - sy);
+      const d = Math.max(0, Math.hypot(px - sx, py - sy) - half);
+      if (d < best) { best = d; found = p.mesh.userData; }
+    }
+    if (found) return found;
+    for (const c of columns) {
+      const height = c.body ? c.body.scale.y * c.body.visible + c.cap.scale.y : 0.3;
+      if (c.body && !c.cap.visible) continue;
+      const [sx, floorY] = toScreen(X(c.i), 0, 0);
+      const topY = toScreen(X(c.i), height, 0)[1];
+      const d = Math.hypot(px - sx, Math.max(0, topY - 24 - py, py - floorY - 30));
+      if (d < best) { best = d; found = c.hits[0].userData; }
+    }
+    return found;
+  }
   on(canvas, 'pointerdown', (e) => {
-    drag = { x: e.clientX, y: e.clientY, yaw, pitch, far: 0 };
+    // Fingers slide a little when they tap; a mouse doesn't.
+    drag = { x: e.clientX, y: e.clientY, yaw, pitch, far: 0, slack: e.pointerType === 'touch' ? 16 : 5 };
     if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId);
   });
   on(canvas, 'pointermove', (e) => {
     if (drag) {
       const [dx, dy] = [e.clientX - drag.x, e.clientY - drag.y];
       drag.far = Math.max(drag.far, Math.hypot(dx, dy));
-      if (drag.far > 5) {
+      if (drag.far > drag.slack) {
         yaw = clamp(drag.yaw - dx * 0.005, -1.3, 1.3);
         if (e.pointerType === 'mouse') pitch = clamp(drag.pitch + dy * 0.004, -0.5, 0.9);
       }
@@ -458,7 +485,7 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
   on(canvas, 'pointerup', (e) => {
     const d = drag;
     drag = null;
-    if (!d || d.far > 5) return;
+    if (!d || d.far > d.slack) return;
     const u = under(e);
     if (u?.paper) onPaper(u.paper.original);
     else if (u?.year !== undefined) onYear(u.year);

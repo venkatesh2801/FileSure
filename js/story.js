@@ -87,7 +87,7 @@ export function yearDetails(data, i) {
   return out.join('');
 }
 const signed = (n) => (n < 0 ? `a loss of ${money(-n)}` : money(n));
-const note = (title, text) => `<div class="fix"><b>${title}</b><p>${text}</p></div>`;
+const note = (title, text, filings = []) => `<div class="fix"><b>${title}</b><p>${text}</p>${filings.length ? `<div class="read">${filings.map((f) => `<button type="button" data-open="${esc(f.id)}">Read the ${f.what}</button>`).join('')}</div>` : ''}</div>`;
 
 /* ---------- Splitting the years into chapters ---------- */
 /** Good stretches and hard ones. Early losses belong to starting up. */
@@ -144,7 +144,7 @@ function chapters(data) {
     const zoomNote = zoom > 1 ? `<p class="small">These columns are drawn ${zoom.toLocaleString('en-IN')} times taller, so you can see them.</p>` : '';
     const odd = data.loans.filter((l) => l.doubtful && all.some((i) => data.years[i].label === l.registered.year));
     const loan = odd[0];
-    const loanNote = odd.length > 1 ? note('Were these loans repaid?', `${odd.length} loans were repaid, on paper, before they were even registered. We can’t be sure they are cleared.`) : loan ? note('Was the loan repaid?', `The filing says so, on ${showDate(loan.repaid.filed)}. But the loan was only registered on ${showDate(loan.registered.filed)}, so we can’t be sure.`) : '';
+    const loanNote = odd.length > 1 ? note('Were these loans repaid?', `${odd.length} loans were repaid, on paper, before they were even registered. We can’t be sure they are cleared.`) : loan ? note('Was the loan repaid?', `The filing says so, on ${showDate(loan.repaid.filed)}. But the loan was only registered on ${showDate(loan.registered.filed)}, so we can’t be sure.`, [{ id: loan.registered.id, what: 'loan' }, { id: loan.repaid.id, what: 'repayment' }]) : '';
     const loanPapers = loan ? [loan.registered, loan.repaid].map((f, n) => ({ id: f.id, year: data.years.findIndex((y) => y.label === loan.registered.year) + n })) : [];
     const wrong = all.find((i) => data.years[i].accounts?.corrected);
     if (wrong === undefined) return [{ years: [p.from, p.to], focus, zoom, papers: loanPapers, html: `<h2>${title}</h2>${rows(data, all)}${loanNote}${zoomNote}` }];
@@ -152,7 +152,7 @@ function chapters(data) {
     const fall = Math.round((1 - asFiled.revenue / knownBefore(data, wrong).at(-1).accounts.revenue) * 100);
     const [before, after] = [all.filter((i) => i < wrong), all.filter((i) => i >= wrong)];
     return [
-      { years: [p.from, p.to], focus, zoom, wrong, papers: [{ id: data.years[wrong].accounts.id, year: wrong }], html: `<h2>${title}</h2>${before.length ? rows(data, before) : ''}${note(`Then a ${fall}% collapse?`, `The ${data.years[wrong].label} filing says sales were only ${asFiled.revenue} lakh.`)}${zoomNote}` },
+      { years: [p.from, p.to], focus, zoom, wrong, papers: [{ id: data.years[wrong].accounts.id, year: wrong }], html: `<h2>${title}</h2>${before.length ? rows(data, before) : ''}${note(`Then a ${fall}% collapse?`, `The ${data.years[wrong].label} filing says sales were only ${asFiled.revenue} lakh.`, [{ id: data.years[wrong].accounts.id, what: 'filing' }])}${zoomNote}` },
       { years: [p.from, p.to], focus, zoom, papers: [], html: `<h2>It was the unit, not the sales</h2><p>Read as ${asFiled.revenue} crore, it fits the years around it. This is our correction, not the company’s.</p>${rows(data, after)}${loanNote}${zoomNote}` },
     ];
   });
@@ -224,7 +224,7 @@ export function buildStory(data) {
   return [
     { kind: 'answer', focus: everyone, papers: [], html: `<h1>${headline(data)}</h1>${checks.length ? `<p class="lead">Before you trust it with money, check:</p><ul class="checks">${checks.map(([t]) => `<li>${t}</li>`).join('')}</ul>` : ''}<button type="button" class="go" data-next>See how it got here</button>${data.note ? `<p class="small">${esc(data.note)}</p>` : ''}${bad ? `<p class="small">${plural(bad, 'record')} couldn’t be used. <a href="#fixed">See why</a></p>` : ''}` },
     { kind: 'pile', focus: everyone, papers: [], html: `<h2>It all comes from ${plural(n, 'filing')}</h2><p>Companies send forms like these to the government. On their own, they are hard to read.</p>${n > MOST_PAPERS ? `<p class="small">You are seeing ${MOST_PAPERS} of them here. The story uses them all.</p>` : ''}` },
-    { kind: 'sort', focus: everyone, papers: [], html: `<h2>So we sorted them by year</h2><p>${extra ? `${extra === 1 ? 'One paper was' : `${extra} papers were`} in the pile twice, so there are really ${n - extra}. ` : ''}${bad ? `${bad} couldn’t be used. ` : ''}Tap any paper to read it.</p>` },
+    { kind: 'sort', focus: everyone, papers: [], html: `<h2>So we sorted them by year</h2><p>${extra ? `${extra === 1 ? 'One paper was' : `${extra} papers were`} in the pile twice, so there are really ${n - extra}. ` : ''}${bad ? `${bad} couldn’t be used. ` : ''}</p><div id="shelf"></div>` },
     ...chapters(data).map((c) => ({ kind: 'years', ...c })),
     { kind: 'whole', focus: everyone, papers: [], html: any
       ? '<h2>The whole picture</h2><div class="seg" role="group" aria-label="What the columns show"><button type="button" data-m="0" aria-pressed="true">Sales</button><button type="button" data-m="1" aria-pressed="false">Profit</button></div><p id="scale" aria-live="polite"></p><p>Tap a column for that year’s details.</p>'

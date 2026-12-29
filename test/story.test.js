@@ -8,7 +8,7 @@ const load = (p) => clean(JSON.parse(readFileSync(new URL(p, import.meta.url))))
 const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const data = load('../data/filings.json');
 const story = buildStory(data);
-const text = story.map((s) => strip(s.html));
+const text = story.map((s) => strip(s.html.replace(/<div class="read">.*?<\/div>/g, '')));
 
 test('the answer comes first, with what to check', () => {
   assert.match(text[0], /Sales grew from ₹18 lakh to ₹11 crore a year, and it makes a profit/);
@@ -67,4 +67,9 @@ test('a 500-record file is cleaned correctly and its many loans are summed up', 
   assert.ok(worry.includes('10 loans may still be owed') && worry.includes('20 loans are still open'));
   assert.ok(fixesMade(d).length <= 14);
   assert.ok(fixesMade(d).some((f) => f[0] === 'Mixed dates'));
+});
+
+test('the papers the story talks about can be opened from the text', () => {
+  const html = story.map((s) => s.html).join('');
+  for (const id of ['S1102', 'S1190', 'S1239']) assert.ok(html.includes(`data-open="${id}"`), id);
 });
