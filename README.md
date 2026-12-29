@@ -1,6 +1,6 @@
 # FileSure: a company's filings as a story
 
-One page that turns a made-up company's filings into a 3D story a business owner can follow as they scroll. The 19 filings start as a loose pile of paper, sort themselves into years, and a column of sales and profit rises for each year. Problems in the data are fixed in view.
+One page that turns a made-up company's filings into a short 3D story for a business owner. It opens with the answer: how sales changed, whether the company makes a profit, and what to check. Then the 19 filings fly out, sort themselves into years and become columns of sales and profit. It ends with what looks good, what to worry about and what to ask for.
 
 The company and every figure are made up.
 
@@ -27,7 +27,9 @@ npm test
 | Two sets of accounts for 2021-22 | S1166, S1171 | Used the revised one |
 | Loan repaid before it was registered | S1102, S1190 | Repayment date shown as unknown |
 
-Also missing: accounts for 2020-21, and annual returns for 6 of 9 years. These are shown as gaps, never estimated. The original record of every filing can be opened on the page, exactly as filed.
+Tap any year to see its details, and any filing to read the original record exactly as filed.
+
+Also missing: accounts for 2020-21, and annual returns for 6 of 9 years. These are shown as gaps, never estimated.
 
 ## Empty, wrong or very long input
 
@@ -44,8 +46,9 @@ A damaged file, a failed download, or a device that can't show 3D each get their
 - `data/filings.json`: the original file, unchanged
 - `js/clean.js`: all the cleaning rules
 - `js/story.js`: writes the story from the cleaned data
-- `js/scene.js`: the 3D view
+- `js/scene.js`: draws the 3D papers and columns
+- `js/motion.js`: how everything moves
 - `js/app.js`: loads the file and connects the parts
-- `css/theme.css`: all the page's colours, in one place
+- `css/theme.css`: all the page's colours, in one place. They follow the look of filesure.in
 - `js/vendor/`: three.js 0.170.0 (MIT)
-- `fonts/`: Anek Latin (SIL Open Font License)
+- `fonts/`: Geist (SIL Open Font License)

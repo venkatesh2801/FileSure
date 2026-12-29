@@ -1,6 +1,6 @@
 // Loads the filings, fills in the page and keeps the text and 3D view in step.
 import { clean, showDate, FileProblem } from './clean.js';
-import { buildStory, questions, fixesMade, yearPanel, KINDS, esc } from './story.js';
+import { buildStory, verdict, fixesMade, yearDetails, KINDS, esc } from './story.js';
 
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8,7 +8,7 @@ const isPhone = () => innerWidth <= 820;
 const HEADER = () => document.querySelector('.top').offsetHeight;
 
 let view = null; // the 3D scene, when it can run
-let current = null; // { data, steps, els, tops, chosen, metric }
+let current = null; // { data, steps, els, tops, metric }
 
 /* ---------- Messages when there is no story to tell ---------- */
 function showState(title, text, { items = [], retry } = {}) {
@@ -40,8 +40,20 @@ function openFiling(original) {
   }));
   $('doc').showModal();
 }
-$('doc-close').onclick = () => $('doc').close();
-$('doc').onclick = (e) => { if (e.target === $('doc')) $('doc').close(); };
+/* ---------- One year, in full ---------- */
+function openYear(i) {
+  const { data } = current;
+  const y = data.years[i];
+  $('year-title').textContent = y.label;
+  $('year-dates').textContent = `${showDate(y.from)} to ${showDate(y.to)}`;
+  $('year-body').innerHTML = yearDetails(data, i);
+  const papers = data.filings.filter((f) => f.year === y.label);
+  $('year-papers').innerHTML = papers.length ? `<h4>Filings</h4>${papers.map((f) => `<button type="button" data-doc="${data.filings.indexOf(f)}">${esc(f.form)}</button>`).join('')}` : '';
+  $('year').showModal();
+}
+for (const d of document.querySelectorAll('dialog')) {
+  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+}
 
 /* ---------- Scrolling ---------- */
 /** The screen height at which a step counts as reached. */
@@ -61,8 +73,10 @@ function goal() {
   let i = 0;
   while (i < tops.length - 1 && tops[i + 1] <= y) i++;
   if (i === tops.length - 1 || y <= tops[0]) return i;
-  const t = Math.min(1, Math.max(0, ((y - tops[i]) / (tops[i + 1] - tops[i]) - 0.25) / 0.6));
-  return i + t * t * (3 - 2 * t);
+  // Settle a little around each step, but never stop dead between them.
+  const t = (y - tops[i]) / (tops[i + 1] - tops[i]);
+  const eased = t * t * (3 - 2 * t);
+  return i + eased * eased * (3 - 2 * eased) * 0.7 + eased * 0.3;
 }
 let shownStep = -1;
 function follow() {
@@ -72,15 +86,15 @@ function follow() {
   if (step === shownStep) return;
   shownStep = step;
   current.els.forEach((e, i) => e.classList.toggle('on', i === step));
-  const year = current.steps[step].y;
+  const { kind, focus, years } = current.steps[step];
+  const [from, to] = kind === 'years' ? years ?? focus : [-1, -1];
   [...$('rail').children].forEach((b, i) => {
-    if (i !== year) return b.removeAttribute('aria-current');
+    if (i < from || i > to) return b.removeAttribute('aria-current');
     b.setAttribute('aria-current', 'true');
-    $('rail').scrollTo({ left: b.offsetLeft - $('rail').clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'instant' : 'smooth' });
+    if (i === from) $('rail').scrollTo({ left: b.offsetLeft - $('rail').clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'instant' : 'smooth' });
   });
 }
-function goToYear(i) {
-  const step = current.steps.findLastIndex((s) => s.y === i);
+function goToStep(step) {
   scrollTo({ top: current.tops[step] - current.line + 2, behavior: calm ? 'instant' : 'smooth' });
 }
 addEventListener('scroll', follow, { passive: true });
@@ -88,12 +102,6 @@ addEventListener('resize', measure);
 new ResizeObserver(measure).observe($('steps'));
 
 /* ---------- The page ---------- */
-function choose(i) {
-  current.chosen = i;
-  if (!$('pick')) return;
-  $('pick').innerHTML = yearPanel(current.data.years[i]);
-  view?.set({ chosen: i });
-}
 function chooseMetric(metric) {
   current.metric = metric;
   document.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.m) === metric)));
@@ -103,6 +111,12 @@ function chooseMetric(metric) {
     ? `${n > 1 ? `Profit is drawn ${n.toLocaleString('en-IN')} times taller than sales here, so you can see it. ` : ''}Losses go below the floor.`
     : 'The green top is the part it kept as profit. A red top is a loss.';
   view?.set({ metric });
+}
+
+function drawVerdict(data) {
+  const { good, worry, ask } = verdict(data);
+  const column = (title, cls, items) => (items.length ? `<div class="${cls}"><h3>${title}</h3><ul>${items.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>` : '');
+  $('verdict').innerHTML = column('What looks good', 'good', good) + column('What to worry about', 'worry', worry) + column('What to ask for', 'ask', ask);
 }
 
 function drawFilings(data) {
@@ -138,17 +152,16 @@ async function show(raw) {
   const steps = buildStory(data);
   $('steps').innerHTML = steps.map((s) => `<article class="step"><div class="card">${s.html}</div></article>`).join('');
   $('rail').innerHTML = data.years.map((y) => `<button type="button"><span class="cc">${y.label.slice(0, 2)}</span>${y.label.slice(2)}</button>`).join('');
-  $('asks').innerHTML = `<h2>What to ask before you invest</h2>${questions(data).map(([q, why]) => `<div><h3>${q}</h3><p>${why}</p></div>`).join('')}`;
+  drawVerdict(data);
   const fixes = fixesMade(data);
   $('fixed').hidden = !fixes.length;
   $('fixes').innerHTML = fixes.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td data-l="In the file">${esc(b)}</td><td data-l="What we did">${esc(c)}</td></tr>`).join('');
   drawFilings(data);
   $('state').hidden = true;
   $('page').hidden = false;
-  current = { data, steps, els: [...document.querySelectorAll('.step')], tops: [], line: 0, chosen: 0, metric: 0 };
+  current = { data, steps, els: [...document.querySelectorAll('.step')], tops: [], line: 0, metric: 0 };
   scrollTo({ top: 0, behavior: 'instant' });
   measure();
-  choose(data.years.findLastIndex((y) => y.accounts) >= 0 ? data.years.findLastIndex((y) => y.accounts) : data.years.length - 1);
   chooseMetric(0);
 
   const mine = current;
@@ -157,20 +170,33 @@ async function show(raw) {
     const made = await createScene({
       stage: $('stage'), data, steps, fields, goal: () => (current === mine ? goal() : 0), isPhone, calm,
       onPaper: openFiling,
-      onYear: (i, atEnd) => (atEnd ? choose(i) : goToYear(i)),
+      onYear: openYear,
     });
     if (current !== mine) return made.destroy();
     view = made;
-    view.set({ chosen: mine.chosen, metric: mine.metric });
+    view.set({ metric: mine.metric });
   } catch (error) {
     console.error(error);
     if (current === mine) $('stage').innerHTML = '<p class="no3d">The 3D view can’t run on this device. The story still has every fact.</p>';
   }
 }
 
-$('rail').onclick = (e) => { const b = e.target.closest('button'); if (b) goToYear([...$('rail').children].indexOf(b)); };
-$('steps').onclick = (e) => { const b = e.target.closest('[data-m]'); if (b) chooseMetric(Number(b.dataset.m)); };
-$('kinds').onclick = (e) => { const b = e.target.closest('[data-doc]'); if (b) openFiling(current.data.filings[b.dataset.doc].original); };
+$('rail').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const i = [...$('rail').children].indexOf(b);
+  // The later step of a chapter only covers the year whose unit was corrected, and those after it.
+  const wrong = current.steps.findIndex((s) => s.wrong !== undefined && i > s.wrong && i <= s.years[1]);
+  goToStep(wrong >= 0 ? wrong + 1 : current.steps.findIndex((s) => s.kind === 'years' && i >= s.years[0] && i <= s.years[1]));
+};
+$('steps').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.m) chooseMetric(Number(b.dataset.m));
+  if (b.dataset.year) openYear(Number(b.dataset.year));
+  if ('next' in b.dataset) goToStep(1);
+};
+for (const id of ['kinds', 'year-papers']) $(id).onclick = (e) => { const b = e.target.closest('[data-doc]'); if (b) openFiling(current.data.filings[b.dataset.doc].original); };
 
 /* ---------- Loading ---------- */
 async function open(text) {

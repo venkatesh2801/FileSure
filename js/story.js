@@ -6,145 +6,222 @@ export const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt
 export const num = (n, d = 1) => Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
 /** Lakh, moving to crore once the lakh figure is too long to read. */
 export const money = (n) => (Math.abs(n) >= 10000 ? `₹${num(n / 100, 0)} crore` : `₹${num(n, Number.isInteger(n) ? 0 : 1)} lakh`);
+/** For headlines: ₹18 lakh, ₹11 crore. */
+const about = (n) => (Math.abs(n) >= 100 ? `₹${num(n / 100, Math.abs(n) < 1000 && Math.round(n / 10) % 10 ? 1 : 0)} crore` : `₹${num(n, 0)} lakh`);
 const rupees = (n) => money(Math.round(n / 1000) / 100);
 const list = (names) => (names.length > 3 ? `${names.slice(0, 2).join(', ')} and ${names.length - 2} others` : names.join(', ').replace(/, ([^,]*)$/, ' and $1'));
-const times = (n) => (n >= 10 ? Math.round(n) : n.toFixed(1).replace('.0', ''));
+const kept = (a) => Math.round((a.profit / a.revenue) * 100);
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const span = (years) => (years.length === 1 ? years[0].label : `${years[0].label} to ${years.at(-1).label}`);
 
-const stats = (y) => {
-  const { revenue, profit } = y.accounts;
-  return `<dl class="stats"><div><dt><i style="--c:var(--main)"></i>Sales</dt><dd>${money(revenue)}</dd></div><div><dt><i style="--c:var(--${profit < 0 ? 'loss' : 'gain'})"></i>${profit < 0 ? 'Loss' : 'Profit'}</dt><dd>${money(Math.abs(profit))}</dd></div></dl>`;
-};
-const fix = (title, text) => `<div class="fix"><b>${title}</b><p>${text}</p></div>`;
-export const yearPanel = (y) => `<p class="when"><b>${y.label}</b></p>${y.accounts ? stats(y) : '<p>No accounts in the file</p>'}`;
+const knownBefore = (data, i) => data.years.slice(0, i).filter((y) => y.accounts);
 
-function happened(y) {
-  const of = (form) => y.events.filter((f) => f.form === form);
-  const out = [];
-  for (const f of of('Incorporation')) out.push(`${esc(list(f.directors))} registered the company with ${rupees(f.capital_inr)}.`);
-  for (const f of of('Share allotment')) out.push(`It sold ${f.shares.toLocaleString('en-IN')} new shares for ${rupees(f.raised_inr)}. That is owners’ money, so it isn’t repaid like a loan.`);
-  for (const f of of('Loan registered')) out.push(`It borrowed ${rupees(f.amount_inr)} from ${esc(f.lender)}.`);
-  for (const f of of('Loan repaid')) out.push(`It repaid ${rupees(f.amount_inr)} to ${esc(f.lender)}.`);
-  const [left, joined] = [of('Director left'), of('Director joined')].map((l) => l.map((f) => f.name));
-  if (left.length && joined.length) out.push(`${esc(list(left))} left as director and ${esc(list(joined))} joined.`);
-  else if (left.length) out.push(`${esc(list(left))} left as director.`);
-  else if (joined.length) out.push(`${esc(list(joined))} joined as director.`);
-  return out;
+/** Sales growth on the year before, in percent. Null when that year can't be seen. */
+function growth(data, i) {
+  const [now, before] = [data.years[i]?.accounts, data.years[i - 1]?.accounts];
+  return now && before?.revenue ? Math.round((now.revenue / before.revenue - 1) * 100) : null;
 }
 
-function chapter(data, i) {
+/* ---------- One line about one year ---------- */
+function yearLine(data, i) {
   const y = data.years[i];
   const a = y.accounts;
-  const when = `<p class="when">${showDate(y.from)} to ${showDate(y.to)}</p>`;
-  const events = happened(y);
-  const has = (form) => y.events.some((f) => f.form === form);
+  const of = (form) => y.events.filter((f) => f.form === form);
+  const bits = [];
+  if (!a) bits.push('No accounts in the file');
+  else {
+    const before = knownBefore(data, i);
+    const g = growth(data, i);
+    const best = before.length > 1 && before.every((v) => v.accounts.revenue < a.revenue);
+    if (a.profit < 0) bits.push(`${y.partYear ? 'A short first year, with a' : 'A'} loss of ${money(-a.profit)}`);
+    else if (before.length && !before.some((v) => v.accounts.profit > 0)) bits.push(`First profit: ${money(a.profit)}`);
+    else if (before.length && before.at(-1).accounts.profit < 0) bits.push(`Back in profit: ${money(a.profit)}`);
+    else if (g >= 100) bits.push('Sales more than doubled');
+    else if (best && i === data.years.length - 1) bits.push(`Best year yet: ${money(a.revenue)} in sales`);
+    else if (g) bits.push(`Sales ${g > 0 ? 'up' : 'down'} ${Math.abs(g)}%`);
+    else bits.push(`${money(a.revenue)} in sales`);
+  }
+  for (const f of of('Share allotment')) bits.push(`New shares brought in ${rupees(f.raised_inr)}`);
+  for (const f of of('Loan registered')) bits.push(`Borrowed ${rupees(f.amount_inr)}`);
+  for (const f of of('Loan repaid')) bits.push(`Repaid ${rupees(f.amount_inr)}`);
+  const [left, joined] = [of('Director left').length, of('Director joined').length];
+  if (left && joined) bits.push(left + joined === 2 ? 'One director left, another joined' : 'Directors changed');
+  else if (left) bits.push(`${plural(left, 'director')} left`);
+  else if (joined) bits.push(`${plural(joined, 'director')} joined`);
   const owners = y.annualReturn?.shareholders;
-  const before = data.years.slice(0, i).filter((v) => v.annualReturn).at(-1);
-  if (owners != null && before && before.annualReturn.shareholders !== owners) {
-    events.push(`The yearly return lists ${owners} ${owners === 1 ? 'owner' : 'owners'}. In ${before.label} there ${before.annualReturn.shareholders === 1 ? 'was' : 'were'} ${before.annualReturn.shareholders}.`);
-  }
-  const loan = data.loans.find((l) => l.doubtful && l.registered.year === y.label);
-  const loanNote = loan ? fix('Repaid before it was borrowed?', `A filing says this loan was repaid on ${showDate(loan.repaid.filed)}. It was only registered on ${showDate(loan.registered.filed)}. We show the repayment date as unknown.`) : '';
+  const before = data.years.slice(0, i).findLast((v) => v.annualReturn);
+  if (owners != null && before && before.annualReturn.shareholders !== owners) bits.push(`${plural(owners, 'owner')}, ${owners > before.annualReturn.shareholders ? 'up' : 'down'} from ${before.annualReturn.shareholders} in ${before.label}`);
+  return `${bits.slice(0, 3).join('. ')}.`;
+}
 
-  if (!a) {
-    return [{ y: i, html: `<h2>A year we can’t see</h2>${when}<p>No accounts for this year are in the file. We leave the space empty and don’t guess.</p>${events.length ? `<p>${events.join(' ')}</p>` : ''}${loanNote}` }];
-  }
-
-  const known = data.years.slice(0, i).filter((v) => v.accounts);
-  const last = known.at(-1);
-  const next = data.years.slice(i + 1).find((v) => v.accounts);
-  const gap = last && data.years[i - 1] !== last;
-  const ratio = last?.accounts.revenue ? a.revenue / last.accounts.revenue : null;
-  const pct = ratio === null ? null : Math.round(Math.abs(ratio - 1) * 100);
+/* ---------- Everything about one year, for its pop-up ---------- */
+export function yearDetails(data, i) {
+  const y = data.years[i];
+  const a = y.accounts;
+  const out = [];
+  if (a) {
+    out.push(`<dl class="stats"><div><dt>Sales</dt><dd>${money(a.revenue)}</dd></div><div><dt>${a.profit < 0 ? 'Loss' : 'Profit'}</dt><dd>${money(Math.abs(a.profit))}</dd></div></dl>`);
+    if (a.revenue) out.push(`<p>It ${a.profit < 0 ? 'lost' : 'kept'} about ₹${Math.abs(kept(a))} for every ₹100 it sold.</p>`);
+  } else out.push('<p>No accounts for this year are in the file, so we leave a gap.</p>');
   const says = [];
+  for (const f of y.events) {
+    if (f.form === 'Incorporation') says.push(`${esc(list(f.directors))} registered the company with ${rupees(f.capital_inr)}.`);
+    if (f.form === 'Share allotment') says.push(`It sold ${f.shares.toLocaleString('en-IN')} new shares for ${rupees(f.raised_inr)}. That is owners’ money, so it isn’t repaid like a loan.`);
+    if (f.form === 'Loan registered') says.push(`It borrowed ${rupees(f.amount_inr)} from ${esc(f.lender)}.`);
+    if (f.form === 'Loan repaid') says.push(`It repaid ${rupees(f.amount_inr)} to ${esc(f.lender)}.`);
+    if (f.form === 'Director left') says.push(`${esc(f.name)} left as director.`);
+    if (f.form === 'Director joined') says.push(`${esc(f.name)} joined as director.`);
+  }
+  if (y.annualReturn) says.push(`The yearly return lists ${plural(y.annualReturn.shareholders, 'owner')}.`);
+  if (says.length) out.push(`<ul class="plain">${says.map((s) => `<li>${s}</li>`).join('')}</ul>`);
+  if (a?.corrected) out.push(note('Our correction', `The filing says ${a.asFiled.revenue} lakhs. We read it as ${a.asFiled.revenue} crores.`));
+  if (a?.replaced) out.push(note('Filed twice', `We use the ${a.revised ? 'version marked “Revised”' : 'later version'}. Sales went from ${money(a.replaced.revenue)} to ${money(a.revenue)}, and profit from ${signed(a.replaced.profit)} to ${signed(a.profit)}.`));
+  if (a && a.unit !== 'lakhs') out.push(note(`Filed in ${a.unit}`, `The filing says ${a.original.revenue} ${a.unit}, which is ${money(a.revenue)}.`));
+  return out.join('');
+}
+const signed = (n) => (n < 0 ? `a loss of ${money(-n)}` : money(n));
+const note = (title, text) => `<div class="fix"><b>${title}</b><p>${text}</p></div>`;
 
-  if (a.corrected) {
-    const fall = Math.round((1 - a.asFiled.revenue / last.accounts.revenue) * 100);
+/* ---------- Splitting the years into chapters ---------- */
+/** Good stretches and hard ones. Early losses belong to starting up. */
+function phases(data) {
+  const out = [];
+  let earned = false;
+  data.years.forEach((y, i) => {
+    const hard = earned && (!y.accounts || y.accounts.profit < 0);
+    if (y.accounts?.profit > 0) earned = true;
+    if (!out.length || out.at(-1).hard !== hard) out.push({ hard, from: i, to: i });
+    else out.at(-1).to = i;
+  });
+  if (out.length <= 5) return out;
+  // Too many ups and downs to give each a chapter: use five equal stretches.
+  const n = data.years.length;
+  return Array.from({ length: 5 }, (_, k) => ({ even: true, from: Math.floor((k * n) / 5), to: Math.floor(((k + 1) * n) / 5) - 1 }));
+}
+
+function phaseTitle(data, p, k) {
+  const years = data.years.slice(p.from, p.to + 1);
+  if (p.even) return span(years);
+  if (p.hard) return years.every((y) => !y.accounts) ? (years.length === 1 ? 'A year we can’t see' : 'Years we can’t see') : years.length === 1 ? 'A hard year' : 'The hard years';
+  if (k === 0) return data.start ? 'Starting up' : 'The early years';
+  const peak = Math.max(...knownBefore(data, p.from).map((y) => y.accounts.revenue));
+  return years.some((y) => y.accounts?.revenue > peak) ? 'The comeback' : 'Back in profit';
+}
+
+const row = (data, i) => `<li><button type="button" data-year="${i}"><b>${data.years[i].label}</b><span>${yearLine(data, i)}</span></button></li>`;
+function rows(data, indexes) {
+  const shown = indexes.length > 4 ? [...indexes.slice(0, 2), ...indexes.slice(-2)] : indexes;
+  const html = shown.map((i) => row(data, i));
+  if (shown.length < indexes.length) html.splice(2, 0, `<li class="more">${indexes.length - 4} more years between. Tap a column to see one.</li>`);
+  return `<ul class="years">${html.join('')}</ul>`;
+}
+
+function chapters(data) {
+  return phases(data).flatMap((p, k) => {
+    const all = Array.from({ length: p.to - p.from + 1 }, (_, n) => p.from + n);
+    const title = phaseTitle(data, p, k);
+    const focus = [p.hard && p.from ? p.from - 1 : p.from, p.to];
+    const loan = data.loans.find((l) => l.doubtful && all.some((i) => data.years[i].label === l.registered.year));
+    const loanNote = loan ? note('Was the loan repaid?', `The filing says so, on ${showDate(loan.repaid.filed)}. But the loan was only registered on ${showDate(loan.registered.filed)}, so we can’t be sure.`) : '';
+    const loanPapers = loan ? [loan.registered, loan.repaid].map((f, n) => ({ id: f.id, year: data.years.findIndex((y) => y.label === loan.registered.year) + n })) : [];
+    const wrong = all.find((i) => data.years[i].accounts?.corrected);
+    if (wrong === undefined) return [{ years: [p.from, p.to], focus, papers: loanPapers, html: `<h2>${title}</h2>${rows(data, all)}${loanNote}` }];
+    const { asFiled } = data.years[wrong].accounts;
+    const fall = Math.round((1 - asFiled.revenue / knownBefore(data, wrong).at(-1).accounts.revenue) * 100);
+    const [before, after] = [all.filter((i) => i < wrong), all.filter((i) => i >= wrong)];
     return [
-      { y: i, filed: true, html: `<h2>Did sales really collapse?</h2>${when}<p>The filing says sales were ${a.asFiled.revenue} lakh. That would be a ${fall}% fall, followed by a jump to ${money(next.accounts.revenue)}.</p>` },
-      { y: i, html: `<h2>No. The unit looks wrong</h2>${when}${stats(y)}${events.length ? `<p>${events.join(' ')}</p>` : ''}${fix('Our correction, not the company’s', `We read ${a.asFiled.revenue} “lakhs” as ${a.asFiled.revenue} crores. The years on both sides support it, but only the original accounts can prove it.`)}${loanNote}` },
+      { years: [p.from, p.to], focus, wrong, papers: [{ id: data.years[wrong].accounts.id, year: wrong }], html: `<h2>${title}</h2>${before.length ? rows(data, before) : ''}${note(`Then a ${fall}% collapse?`, `The ${data.years[wrong].label} filing says sales were only ${asFiled.revenue} lakh.`)}` },
+      { years: [p.from, p.to], focus, papers: [], html: `<h2>It was the unit, not the sales</h2><p>Read as ${asFiled.revenue} crore, it fits the years around it. This is our correction, not the company’s.</p>${rows(data, after)}${loanNote}` },
     ];
+  });
+}
+
+/* ---------- The short answer ---------- */
+function headline(data) {
+  const known = data.years.filter((y) => y.accounts);
+  if (!known.length) return `${plural(data.rawCount, 'filing')}, but no accounts yet`;
+  const [first, last] = [known[0].accounts, known.at(-1).accounts];
+  if (known.length === 1) return `It sold ${about(last.revenue)} in ${known[0].label}`;
+  const [a, b] = [about(first.revenue), about(last.revenue)];
+  const now = last.profit < 0 ? 'but it is losing money' : 'and it makes a profit';
+  return a === b ? `Sales are steady at ${b}, ${now}` : `Sales ${last.revenue > first.revenue ? 'grew' : 'fell'} from ${a} to ${b} a year, ${now}`;
+}
+
+function worries(data) {
+  const out = [];
+  for (const l of data.loans) {
+    if (l.doubtful) out.push([`The ${rupees(l.registered.amount_inr)} loan may still be owed`, 'Its repayment is dated before the loan began.']);
+    else if (!l.repaid) out.push([`A ${rupees(l.registered.amount_inr)} loan looks unpaid`, `No filing shows it was repaid to ${esc(l.registered.lender)}.`]);
   }
+  const m = data.missingAccounts;
+  if (m.length) out.push([m.length === 1 ? `The ${m[0]} accounts are missing` : `Accounts for ${m.length} years are missing`, 'Nothing in the file shows how it did then.']);
+  for (const y of data.years.filter((y) => y.accounts?.corrected)) out.push([`The ${y.label} figures rely on our correction`, 'Only the original accounts can confirm the unit.']);
+  const last = data.years.length - 1;
+  if (data.years[last]?.accounts?.profit < 0) out.unshift(['It lost money in its latest year', `The loss was ${money(-data.years[last].accounts.profit)}.`]);
+  const g = [last - 2, last - 1, last].map((i) => growth(data, i));
+  if (g.every((v) => v !== null) && g[0] > g[1] && g[1] > g[2]) out.push([g[2] > 0 ? 'Growth is slowing' : 'Sales have stopped growing', `Sales changed by ${g.join('%, ').replace(/, ([^,]*)$/, ' and then $1')}% over the last three years.`]);
+  return out.slice(0, 5);
+}
 
-  const best = i === data.years.length - 1 && known.length > 1 && known.every((v) => v.accounts.revenue < a.revenue);
-  let title;
-  if (!last) title = a.profit < 0 ? 'It starts with a small loss' : 'The first accounts';
-  else if (a.profit < 0) title = 'A loss';
-  else if (best) title = 'Its biggest year so far';
-  else if (last.accounts.profit < 0) title = known.some((v) => v.accounts.profit > 0) ? 'Back in profit' : 'The first profit';
-  else if (ratio >= 2) title = 'Sales more than double';
-  else if (ratio !== null && pct >= 10) title = `Sales ${ratio > 1 ? 'grow' : 'fall'} ${pct}%`;
-  else title = 'A steady year';
-  if (!last && a.profit < 0 && -a.profit > a.revenue) title = 'It starts with a loss';
-  if (has('Loan registered')) title += a.profit < 0 ? ', and a new loan' : ', and it borrows';
-  else if (has('Share allotment')) title += ', and new money comes in';
-
-  if (y.partYear) says.push('This first year was a short one.');
-  if (ratio !== null) {
-    if (gap) says.push(`Sales were ${times(ratio)} times those of ${last.label}, the last year we can see.`);
-    else if (ratio >= 2) says.push(`Sales were ${times(ratio)} times the year before.`);
-    else if (pct && !title.includes('%')) says.push(`Sales ${ratio > 1 ? 'grew' : 'fell'} ${pct}%.`);
+export function verdict(data) {
+  const good = [];
+  const last = data.years.length - 1;
+  let from = last;
+  while (from > 0 && growth(data, from) > 0) from--;
+  if (last - from >= 2) good.push([`Sales have grown ${last - from} years in a row`, `From ${money(data.years[from].accounts.revenue)} to ${money(data.years[last].accounts.revenue)}.`]);
+  const known = data.years.filter((y) => y.accounts);
+  let p = known.length;
+  while (p > 0 && known[p - 1].accounts.profit > 0) p--;
+  const run = known.slice(p);
+  if (run.length >= 2) {
+    good.push(['It keeps making a profit', `Every set of accounts since ${run[0].label} shows one.`]);
+    const [a, b] = [kept(run[0].accounts), kept(run.at(-1).accounts)];
+    if (b > a) good.push(['It keeps more of each sale', `About ₹${b} of every ₹100 now, up from ₹${a} in ${run[0].label}.`]);
   }
-  if (a.profit < 0) says.push('It spent more than it earned.');
-  if (best && a.profit > 0) says.push(`It kept about ₹${Math.round((a.profit / a.revenue) * 100)} of every ₹100 it sold.`);
-
-  let notes = '';
-  if (a.replaced) notes += fix('Filed twice', `We use the ${a.revised ? 'version marked “Revised”' : 'later version'}. Sales moved from ${money(a.replaced.revenue)} to ${money(a.revenue)}, and profit from ${a.replaced.profit < 0 ? '−' : ''}${money(a.replaced.profit)} to ${a.profit < 0 ? '−' : ''}${money(a.profit)}.`);
-  else if (a.unit !== 'lakhs') notes += fix(`Filed in ${a.unit}`, `The filing says ${a.original.revenue} ${a.unit}. We show ${money(a.revenue)}, so every year can be compared.`);
-  return [{ y: i, html: `<h2>${title}</h2>${when}${stats(y)}<p>${[...says, ...events].join(' ')}</p>${notes}${loanNote}` }];
+  const ask = [];
+  if (data.loans.some((l) => l.doubtful || !l.repaid)) ask.push(['Proof from the bank', 'Is the loan fully repaid?']);
+  if (data.missingAccounts.length) ask.push(['The missing accounts', data.missingAccounts.length > 3 ? `For ${data.missingAccounts.length} years.` : `For ${list(data.missingAccounts)}.`]);
+  if (known.some((y) => y.accounts.corrected)) ask.push(['The original accounts', `For ${list(known.filter((y) => y.accounts.corrected).map((y) => y.label))}, to confirm the unit.`]);
+  ask.push(['Cash, debts and assets today', 'These filings don’t show them.']);
+  ask.push(['What it sells, and to whom', 'No filing describes its products or customers.']);
+  return { good, worry: worries(data), ask };
 }
 
 export function buildStory(data) {
   const n = data.rawCount;
   const extra = data.duplicates.length;
-  const sorted = [];
-  if (extra) sorted.push(`${extra === 1 ? 'One was' : `${extra} were`} in the pile twice, so ${n} papers are really ${n - extra} filings.`);
   const bad = data.skipped.length;
-  const steps = [
-    { html: `<h1>${n} ${n === 1 ? 'filing' : 'filings'}. One company’s story.</h1><p class="lead">Every company sends the government forms like these. On their own, they are hard to read.</p><p>Scroll to put them in order. ${esc(data.note)}</p>${bad ? `<p class="fix">${bad} ${bad === 1 ? 'record' : 'records'} couldn’t be used, so ${bad === 1 ? 'it is' : 'they are'} left out. <a href="#fixed">See why</a></p>` : ''}` },
-    { html: `<h2>First, we sort them by year</h2><p>${sorted.join(' ')} Tap any paper to read it.</p><p class="when">Accounts sit with the year they describe, not the year they were sent.</p>` },
-    ...data.years.flatMap((_, i) => chapter(data, i)),
-  ];
+  const checks = worries(data).slice(0, 3);
+  const everyone = [0, data.years.length - 1];
   const any = data.years.some((y) => y.accounts);
-  steps.push({
-    end: true,
-    html: any
-      ? '<h2>The whole picture</h2><div class="seg" role="group" aria-label="What the columns show"><button type="button" data-m="0" aria-pressed="true">Sales</button><button type="button" data-m="1" aria-pressed="false">Profit</button></div><div id="pick" aria-live="polite"></div><p id="scale"></p><p>Tap a column for its figures. Drag to look around.</p>'
-      : '<h2>No sales to show yet</h2><p>This file has no accounts we can use, so there is nothing to chart.</p>',
-  });
-  return steps;
-}
-
-export function questions(data) {
-  const q = [];
-  for (const l of data.loans) {
-    if (l.doubtful) q.push(['Is the loan cleared?', `The repayment date for ${esc(l.registered.lender)}’s ${rupees(l.registered.amount_inr)} loan can’t be right. Ask the bank for proof.`]);
-    else if (!l.repaid) q.push(['Is the loan still owed?', `No filing shows that ${esc(l.registered.lender)}’s ${rupees(l.registered.amount_inr)} loan was repaid.`]);
-  }
-  const m = data.missingAccounts;
-  if (m.length) q.push([`What happened in ${m.length > 2 ? `${m.length} missing years` : m.join(' and ')}?`, m.length > 1 ? 'The accounts for those years aren’t in the file.' : 'That year’s accounts aren’t in the file.']);
-  for (const y of data.years.filter((y) => y.accounts?.corrected)) q.push([`Was ${y.label} really in crore?`, 'We think so. The original accounts would settle it.']);
-  q.push(['What does it sell, and to whom?', 'No filing describes its products or customers.']);
-  q.push(['How much cash does it have?', 'These filings don’t show cash, total debts or assets.']);
-  return q.slice(0, 8);
+  return [
+    { kind: 'answer', focus: everyone, papers: [], html: `<h1>${headline(data)}</h1>${checks.length ? `<p class="lead">Before you trust it with money, check:</p><ul class="checks">${checks.map(([t]) => `<li>${t}</li>`).join('')}</ul>` : ''}<button type="button" class="go" data-next>See how it got here</button>${data.note ? `<p class="small">${esc(data.note)}</p>` : ''}${bad ? `<p class="small">${plural(bad, 'record')} couldn’t be used. <a href="#fixed">See why</a></p>` : ''}` },
+    { kind: 'pile', focus: everyone, papers: [], html: `<h2>It all comes from ${plural(n, 'filing')}</h2><p>Companies send forms like these to the government. On their own, they are hard to read.</p>` },
+    { kind: 'sort', focus: everyone, papers: [], html: `<h2>So we sorted them by year</h2><p>${extra ? `${extra === 1 ? 'One paper was' : `${extra} papers were`} in the pile twice, so there are really ${n - extra - bad}. ` : ''}Tap any paper to read it.</p>` },
+    ...chapters(data).map((c) => ({ kind: 'years', ...c })),
+    { kind: 'whole', focus: everyone, papers: [], html: any
+      ? '<h2>The whole picture</h2><div class="seg" role="group" aria-label="What the columns show"><button type="button" data-m="0" aria-pressed="true">Sales</button><button type="button" data-m="1" aria-pressed="false">Profit</button></div><p id="scale" aria-live="polite"></p><p>Tap a column for that year’s details.</p>'
+      : '<h2>No sales to show yet</h2><p>This file has no accounts we can use, so there is nothing to chart.</p>' },
+  ];
 }
 
 export function fixesMade(data) {
-  const rows = [];
-  for (const d of data.duplicates) rows.push(['Listed twice', `${d.id} appears two times`, 'Counted once']);
+  const out = [];
+  for (const d of data.duplicates) out.push(['Listed twice', `${d.id} appears two times`, 'Counted once']);
   const mixed = data.duplicates.find((d) => d.dates[0] !== d.dates[1]);
   const slashes = data.filings.find((f) => String(f.original.filed).includes('/'));
-  if (slashes && data.filings.some((f) => !String(f.original.filed).includes('/'))) rows.push(['Mixed dates', mixed ? mixed.dates.join(' and ') : `Some like ${slashes.original.filed}, some not`, 'Shown as day/month/year']);
+  if (slashes && data.filings.some((f) => !String(f.original.filed).includes('/'))) out.push(['Mixed dates', mixed ? mixed.dates.join(' and ') : `Some like ${slashes.original.filed}, some not`, 'Shown as day/month/year']);
   const units = [...new Set(data.filings.filter((f) => f.form === 'Accounts').map((f) => f.unit))];
-  if (units.length > 1) rows.push(['Mixed units', `Money in ${list(units)}`, 'Everything in ₹ lakh']);
+  if (units.length > 1) out.push(['Mixed units', `Money in ${list(units)}`, 'Everything in ₹ lakh']);
   for (const y of data.years) {
-    if (y.accounts?.corrected) rows.push(['Wrong unit', `${y.label} sales: ${y.accounts.asFiled.revenue} lakhs`, `Read as ${y.accounts.asFiled.revenue} crores. This is our judgement`]);
-    if (y.accounts?.replaced) rows.push(['Two versions', `${y.label} accounts filed twice`, y.accounts.revised ? 'Used the revised one' : 'Used the later one']);
+    if (y.accounts?.corrected) out.push(['Wrong unit', `${y.label} sales: ${y.accounts.asFiled.revenue} lakhs`, `Read as ${y.accounts.asFiled.revenue} crores. This is our judgement`]);
+    if (y.accounts?.replaced) out.push(['Two versions', `${y.label} accounts filed twice`, y.accounts.revised ? 'Used the revised one' : 'Used the later one']);
   }
-  for (const l of data.loans.filter((l) => l.doubtful)) rows.push(['Impossible date', `Loan repaid ${showDate(l.repaid.filed)}, registered ${showDate(l.registered.filed)}`, 'Repayment date shown as unknown']);
-  if (data.missingAccounts.length) rows.push(['Missing accounts', data.missingAccounts.join(', '), 'Left as a gap']);
-  if (data.missingReturns.length) rows.push(['Missing annual returns', data.missingReturns.join(', '), 'We don’t say who owned it in those years']);
-  for (const s of data.skipped) rows.push(['Couldn’t be used', `${s.id}${s.form ? `, ${s.form}` : ''}: ${s.why}`, 'Left out of the story']);
-  return rows;
+  for (const l of data.loans.filter((l) => l.doubtful)) out.push(['Impossible date', `Loan repaid ${showDate(l.repaid.filed)}, registered ${showDate(l.registered.filed)}`, 'Repayment date shown as unknown']);
+  if (data.missingAccounts.length) out.push(['Missing accounts', data.missingAccounts.join(', '), 'Left as a gap']);
+  if (data.missingReturns.length) out.push(['Missing annual returns', data.missingReturns.join(', '), 'We don’t say who owned it in those years']);
+  for (const s of data.skipped) out.push(['Couldn’t be used', `${s.id}${s.form ? `, ${s.form}` : ''}: ${s.why}`, 'Left out of the story']);
+  return out;
 }
 
 export const KINDS = {

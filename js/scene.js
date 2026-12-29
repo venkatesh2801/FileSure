@@ -1,20 +1,18 @@
 // The 3D view: filings as sheets of paper that sort into years, then a column per year.
-// `goal()` says how far through the story the reader is; the camera follows it.
+// `goal()` says how far through the story the reader is; everything here follows it.
 import * as T from './vendor/three.module.min.js';
 import { num, money } from './story.js';
+import { clamp, mix, ease, ramp, stagger, Glide, curve, swap } from './motion.js';
 
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const mix = (a, b, t) => a + (b - a) * t;
-/** 0 before a, 1 after b, smooth in between. */
-const ramp = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-const short = (n) => (Math.abs(n) >= 10000 ? `${num(n / 100, 0)} cr` : Math.abs(n) < 10 && n % 1 ? String(Math.abs(n)) : num(n));
+/** `like` is the final figure: it sets how many decimals to show while counting. */
+const short = (n, like) => (Math.abs(like) >= 10000 ? `${num(n / 100, 0)} cr` : num(n, Math.abs(like) < 10 && like * 10 % 1 ? 2 : 1));
 
 const GAP = 2.1; // distance between years
 const TALL = 6.3; // height of the tallest column
 const MOST_PAPERS = 80;
 
 export async function createScene({ stage, data, steps, fields, goal, isPhone, calm, onPaper, onYear }) {
-  await Promise.all([document.fonts.load('700 40px Anek'), document.fonts.load('400 40px Anek', '₹a')]).catch(() => {});
+  await Promise.all([document.fonts.load('700 40px Geist'), document.fonts.load('400 40px Geist', '₹a')]).catch(() => {});
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--${n}`).trim();
   const canvas = document.createElement('canvas');
   canvas.setAttribute('role', 'img');
@@ -30,7 +28,11 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
   const years = data.years;
   const N = years.length;
   const LAST = steps.length - 1;
-  const stepOf = years.map((_, i) => steps.findLastIndex((s) => s.y === i));
+  const PILE = 1;
+  const SORT = 2;
+  // The step in which each year's column rises, and the one that shows it as wrongly filed.
+  const riseOf = years.map((_, i) => steps.findIndex((s) => s.kind === 'years' && i >= s.years[0] && i <= s.years[1]));
+  const wrongOf = years.map((_, i) => steps.findIndex((s) => s.wrong === i));
   const width = N * GAP;
   const X = (i) => (i - (N - 1) / 2) * GAP;
 
@@ -51,7 +53,7 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
   R.shadowMap.enabled = true;
   R.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene();
-  const cam = new T.PerspectiveCamera(32, 1, 0.1, 600);
+  const cam = new T.PerspectiveCamera(24, 1, 0.1, 600);
   scene.add(new T.HemisphereLight(0xffffff, 0xdfe5f2, 2.3));
   const sun = new T.DirectionalLight(0xffffff, 2.2);
   sun.position.set(-9, 16, 12);
@@ -62,6 +64,7 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
   Object.assign(sun.shadow.camera, { left: -width / 2 - 6, right: width / 2 + 6, top: 14, bottom: -12, near: -width / 2, far: 60 + width / 2 });
   scene.add(sun);
   const floor = new T.Mesh(new T.PlaneGeometry(width * 3 + 60, 60), new T.ShadowMaterial({ opacity: 0.13 }));
+  floor.position.y = -0.004;
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
@@ -78,8 +81,6 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     scene.add(b);
     return b;
   };
-  const main = new T.Color(css('main'));
-  const pale = main.clone().lerp(new T.Color('#fff'), 0.62);
   const label = (text, cls) => {
     const s = document.createElement('span');
     s.className = cls;
@@ -129,7 +130,6 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     if (!rows[y].includes(f.id)) rows[y].push(f.id);
     return { original, f, twin, y, row: rows[y].indexOf(f.id) };
   });
-  const replaced = new Set(years.map((y) => y.accounts?.replaced?.id).filter(Boolean));
   const big = papers.length <= 40 ? 1 : 0.6;
 
   function face(p) {
@@ -150,19 +150,22 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     };
     g.fillStyle = '#fff';
     g.fillRect(0, 0, 420, 560);
+    g.strokeStyle = '#d8cfe0';
+    g.lineWidth = 6;
+    g.strokeRect(0, 0, 420, 560);
     g.fillStyle = css(p.f.dateDoubtful ? 'loan' : 'main');
     g.fillRect(0, 0, 420, 14);
     g.fillStyle = css('ink');
-    g.font = '700 42px Anek, sans-serif';
+    g.font = '700 42px Geist, sans-serif';
     write(p.f.form, 30, 78, 360);
     let y = 126;
     for (const [name, value] of fields(p.original)) {
       if (y > 530) break;
       g.fillStyle = css('soft');
-      g.font = '400 23px Anek, sans-serif';
+      g.font = '400 23px Geist, sans-serif';
       write(name, 30, y, 130);
       g.fillStyle = css('ink');
-      g.font = '600 27px Anek, sans-serif';
+      g.font = '600 27px Geist, sans-serif';
       for (const part of value.split(', ').slice(0, 4)) { write(part, 390, y, 225, true); y += 34; }
       g.fillStyle = '#e4e8f0';
       g.fillRect(30, y - 18, 360, 2);
@@ -181,8 +184,8 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
   const down = Math.ceil(papers.length / across);
   const sheet = new T.BoxGeometry(1.2, 1.6, 0.02);
   papers.forEach((p, n) => {
-    const front = new T.MeshStandardMaterial({ map: face(p), roughness: 0.8, transparent: true });
-    const edge = new T.MeshStandardMaterial({ color: 0xf1f3f8, transparent: true });
+    const front = new T.MeshStandardMaterial({ map: face(p), roughness: 0.8 });
+    const edge = new T.MeshStandardMaterial({ color: 0xf1f3f8 });
     p.mesh = new T.Mesh(sheet, [edge, edge, edge, edge, front, edge]);
     p.mesh.castShadow = true;
     p.mesh.userData.paper = p;
@@ -192,28 +195,44 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     p.loose = new T.Vector3((c - (across - 1) / 2) * 2.05 + (down > 1 ? (r % 2 ? 0.5 : -0.3) : 0) + random() * 0.6, 0.9 + (down - 1 - r) * 1.75 + random() * 0.5, random() * 3.4);
     p.looseTurn = turn(random() * 0.6, random() * 0.9, random() * 0.6);
     p.sorted = new T.Vector3(X(p.y), p.f.dateDoubtful ? 0.75 : 0.34, 2.15 + p.row * 1.72);
+    p.home = new T.Vector3(X(p.y), 0.5, 0);
     p.sortedTurn = p.f.dateDoubtful ? turn(-0.95, 0, 0.16) : turn(-Math.PI / 2 + 0.42, 0, 0);
   });
   const deepest = Math.max(1, ...Object.values(rows).map((r) => r.length));
 
-  /* Where the camera looks at each step: target, size to fit, angles */
+  /* Papers held up as evidence, above the year they belong to */
+  const flat = turn(0, 0, 0);
+  const evidence = steps.flatMap((s, step) => s.papers.map((e) => {
+    const p = papers.find((q) => q.f.id === e.id && !q.twin);
+    const a = years[e.year]?.accounts;
+    const top = a ? H(s.wrong === e.year ? a.asFiled.revenue : a.revenue) : 0;
+    return p && { p, step, at: new T.Vector3(X(Math.min(e.year, N - 1)) + (e.year > N - 1 ? 2 : 0), Math.max(top + 1.75, 1.75), 0.3), size: 1.3 };
+  })).filter(Boolean);
+  const heldFor = new Map(evidence.map((e) => [e.p, e]));
+
+  /* Where the camera looks at each step: x, y, z, width, height, turn, tilt */
   const cloudHigh = 0.9 + (down - 1) * 0.875;
+  const front = (a, b, high) => {
+    const h = Math.max(3, high) * 1.2 + 1.1;
+    return [(X(a) + X(b)) / 2 + 0.1, h / 2 - 0.95, 0, (b - a) * GAP + (b - a > 6 ? 3 : 3.8), h, 0, 0.09];
+  };
+  const tallest = (a, b) => Math.max(0, ...years.slice(a, b + 1).map((y) => (y.accounts ? H(y.accounts.revenue) : 0)));
   const shots = steps.map((s, i) => {
-    if (i === 0) return { t: [0, Math.max(1.2, cloudHigh - 0.1), 0], w: across * 2.05 + 1.3, h: down * 1.75 + 1.4, yaw: 0, pitch: 0.02 };
-    if (i === 1) return { t: [0, 0, 1.3 + deepest * 0.6], w: width + 0.5, h: 3 + deepest * 1.7, yaw: N > 12 ? 0 : -0.1, pitch: 1 };
-    if (i === LAST) return { t: [0, 2.5, 0.4], w: width + 1.6, h: 8.4, yaw: N > 12 ? -0.12 : -0.3, pitch: 0.24 };
-    const a = years[s.y].accounts;
-    const h = a ? H(a.revenue) : 0.5;
-    return { t: [X(s.y) + 0.2, h * 0.42, h < 2 ? 1.9 : 1.2], w: 6.4, h: Math.max(4.4, h * 1.32 + 1.5), yaw: h > 4 ? 0.42 : -0.38, pitch: 0.36 };
+    if (s.kind === 'pile') return [0, Math.max(1.2, cloudHigh - 0.1), 0, across * 2.05 + 1.3, down * 1.75 + 1.4, 0, 0.02];
+    if (s.kind === 'sort') return [0, 0, 1.3 + deepest * 0.6, width + 0.5, 3 + deepest * 1.7, 0, 1.05];
+    const held = Math.max(0, ...evidence.filter((e) => e.step === i).map((e) => e.at.y + 1));
+    return front(...s.focus, Math.max(tallest(...s.focus), held));
   });
 
-  let at = 0, tall = 0, metric = 0, chosen = 0, yaw = 0, pitch = 0, drag = null, dirty = true, visible = true, vw = 1, vh = 1;
+  const story = new Glide(0, 0.42);
+  const turning = { yaw: new Glide(0, 0.3), pitch: new Glide(0, 0.3) };
+  let opened = calm ? 1 : 0, switched = 0, metric = 0, yaw = 0, pitch = 0, drag = null, dirty = true, visible = true, vw = 1, vh = 1;
   const v3 = new T.Vector3();
-  const place = (el, x, y, z, opacity, dy = 0) => {
+  const place = (el, x, y, z, opacity, dy = 0, edge = 0) => {
     if (opacity < 0.02) { el.style.opacity = 0; return; }
     v3.set(x, y, z).project(cam);
     el.style.opacity = opacity;
-    el.style.transform = `translate(${((v3.x + 1) / 2) * vw}px,${((1 - v3.y) / 2) * vh + dy}px) translate(-50%,-50%)`;
+    el.style.transform = `translate(${clamp(((v3.x + 1) / 2) * vw, edge, vw - edge)}px,${((1 - v3.y) / 2) * vh + dy}px) translate(-50%,-50%)`;
   };
   const resize = () => {
     vw = stage.clientWidth || 1;
@@ -221,6 +240,8 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     R.setPixelRatio(Math.min(devicePixelRatio, 2));
     R.setSize(vw, vh, false);
     cam.aspect = vw / vh;
+    const tight = N <= 12 && (vw * (isPhone() ? 1 : 0.58)) / N < 64;
+    columns.forEach((c) => { c.name.textContent = tight ? c.y.label.slice(2) : c.y.label; });
     cam.setViewOffset(vw, vh, isPhone() ? 0 : -vw * 0.2, 0, vw, vh);
     dirty = true;
   };
@@ -229,111 +250,149 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
   const watchView = new IntersectionObserver((e) => { visible = e.at(-1).isIntersecting; dirty = true; });
   watchView.observe(stage);
 
-  function moveCamera() {
-    const i = Math.min(Math.floor(at), LAST);
-    const [A, B, f] = [shots[i], shots[Math.min(i + 1, LAST)], at - i];
-    const [x, y, z] = [0, 1, 2].map((k) => mix(A.t[k], B.t[k], f));
+  function moveCamera(at) {
+    const [x, y, z, w, h, turned, tilt] = curve(shots, at);
     const tan = Math.tan((cam.fov * Math.PI) / 360);
     const phone = isPhone();
-    const far = Math.max(mix(A.h, B.h, f) / (2 * tan * (phone ? 0.8 : 0.86)), mix(A.w, B.w, f) / (2 * tan * cam.aspect * (phone ? 1 : 0.58)));
-    const a = mix(A.yaw, B.yaw, f) + yaw;
-    const b = clamp(mix(A.pitch, B.pitch, f) + pitch, 0.02, 1.4);
+    const far = Math.max(h / (2 * tan * (phone ? 0.94 : 0.9)), w / (2 * tan * cam.aspect * (phone ? 1 : 0.58)));
+    const a = turned + turning.yaw.value;
+    const b = clamp(tilt + turning.pitch.value, 0.02, 1.4);
     cam.position.set(x + Math.sin(a) * Math.cos(b) * far, y + Math.sin(b) * far, z + Math.cos(a) * Math.cos(b) * far);
     cam.lookAt(x, y, z);
     cam.updateMatrixWorld();
   }
 
-  function draw(now) {
-    moveCamera();
-    const profit = tall * ramp(LAST - 0.6, LAST, at);
-    const wide = at < 1.9 || at > LAST - 0.9;
-    const every = wide ? Math.ceil((N * (N > 12 ? 66 : 38)) / (vw * (isPhone() ? 1 : 0.58))) : 1;
-
+  const goingUp = new T.Vector3();
+  function movePapers(at, now) {
+    const count = papers.length;
     papers.forEach((p, n) => {
       const m = p.mesh;
-      const s = ramp(0.05 + (n / papers.length) * 0.4, 0.5 + (n / papers.length) * 0.45, at);
-      m.position.lerpVectors(p.loose, p.sorted, s);
-      m.position.y += Math.sin(s * Math.PI) * 0.9;
-      m.quaternion.slerpQuaternions(p.looseTurn, p.sortedTurn, s);
-      if (!calm && s < 1) {
-        m.position.y += Math.sin(now / 1400 + n) * 0.09 * (1 - s);
-        m.rotateY(Math.sin(now / 1900 + n * 2) * 0.07 * (1 - s));
+      const out = stagger(clamp((at - 0.1) / 0.85), n, count, 0.6); // column to pile
+      const sort = stagger(clamp((at - PILE - 0.12) / 0.82), p.y * 3 + p.row, N * 3, 0.7); // pile to year
+      const back = stagger(clamp((at - SORT - 0.1) / 0.6), n, count, 0.4); // year to column
+      const [o, s, b] = [ease(out), ease(sort), ease(back)];
+      let size = mix(0.05, 1, ease(out * 1.6)) * (1 - ease(b * 1.05));
+      if (s <= 0) {
+        m.position.lerpVectors(p.home, p.loose, o);
+        m.position.z += Math.sin(o * Math.PI) * 2.2;
+        m.quaternion.slerpQuaternions(flat, p.looseTurn, o);
+      } else {
+        m.position.lerpVectors(p.loose, p.sorted, s);
+        m.position.y += Math.sin(s * Math.PI) * 1.5;
+        m.position.z += Math.sin(s * Math.PI) * 0.8;
+        m.quaternion.slerpQuaternions(p.looseTurn, p.sortedTurn, s);
       }
-      let seenBy = 1 - profit;
-      if (p.twin) seenBy *= 1 - ramp(0.9, 1, at);
-      if (replaced.has(p.f.id)) seenBy *= 1 - 0.65 * ramp(stepOf[p.y] - 0.4, stepOf[p.y], at);
-      m.visible = seenBy > 0.01;
-      m.material.forEach((x) => { x.opacity = seenBy; });
+      if (b > 0) {
+        m.position.lerpVectors(p.sorted, p.home, b);
+        m.position.y += Math.sin(b * Math.PI) * 0.8;
+      }
+      const drift = o * (1 - s);
+      if (!calm && drift > 0) {
+        m.position.y += Math.sin(now / 1500 + n) * 0.1 * drift;
+        m.position.x += Math.cos(now / 2100 + n * 1.7) * 0.06 * drift;
+        m.rotateY(Math.sin(now / 2000 + n * 2) * 0.08 * drift);
+      }
+      const e = heldFor.get(p);
+      const held = e ? ramp(e.step - 0.55, e.step - 0.08, at) * (1 - ramp(e.step + 0.2, e.step + 0.65, at)) : 0;
+      if (held > 0) {
+        goingUp.copy(p.home);
+        m.position.lerpVectors(goingUp, e.at, held);
+        m.position.z += Math.sin(held * Math.PI) * 1.2;
+        m.quaternion.copy(flat);
+        if (!calm) m.rotateY(Math.sin(now / 1800) * 0.06 + (1 - held) * 0.9);
+        size = held * e.size;
+      }
+      m.scale.setScalar(Math.max(0.001, size));
+      m.visible = size > 0.03 && !(p.twin && s >= 1);
     });
+  }
 
-    const named = ramp(0.6, 1, at);
-    const faded = (k) => ramp(1.2, 1.9, at) * (1 - ramp(LAST - 1, LAST - 0.1, at)) * ramp(0.35, 0.9, Math.abs(at - k));
+  function draw(at, now) {
+    moveCamera(at);
+    movePapers(at, now);
+    const i = Math.min(Math.floor(at), LAST);
+    const [A, B, f] = [steps[i].focus, steps[Math.min(i + 1, LAST)].focus, at - i];
+    const wide = mix(A[1] - A[0], B[1] - B[0], f) + 1;
+    const every = Math.ceil((wide * (wide > 12 ? 66 : 38)) / (vw * (isPhone() ? 1 : 0.58)));
+    const opening = 1 - ramp(0.12, 0.62, at);
+    const papersOut = ramp(0.35, 0.8, at) * (1 - ramp(SORT + 0.3, SORT + 0.7, at));
+    const sorted = ramp(PILE + 0.5, PILE + 0.95, at);
+
     columns.forEach((c) => {
-      const k = stepOf[c.i];
       const x = X(c.i);
       const a = c.y.accounts;
-      const dim = a?.corrected ? Math.min(faded(k), faded(k - 1)) : faded(k);
+      const inside = mix(c.i >= A[0] && c.i <= A[1] ? 1 : 0, c.i >= B[0] && c.i <= B[1] ? 1 : 0, ease(f));
+      const step = steps[riseOf[c.i]];
+      const [first, final] = step.years;
+      const rising = ease(stagger(clamp((at - riseOf[c.i] + 0.6) / 0.56), c.i - first, final - first + 1, 0.8));
+      // Years outside the chapter sink out of the way, then come back for the whole picture.
+      const grown = Math.max(ease(stagger(opened, c.i, N, 0.9)) * opening, rising) * inside;
       const shown = (N - 1 - c.i) % every === 0 ? 1 : 0;
+      const nameIn = Math.max(grown, sorted * inside) * (1 - papersOut * (1 - sorted)) * shown;
       if (!a) {
-        const s = ramp(k - 0.8, k - 0.1, at);
-        c.gap.material.opacity = Math.max(s, named * 0.6);
-        c.value.textContent = s * (1 - dim) > 0.5 && at < LAST - 0.5 ? 'No accounts' : '?';
-        place(c.name, x, 0, 0.86, named * shown);
-        place(c.value, x, 0.3, 0, s * (1 - dim * 0.6) * shown, -8);
+        c.gap.material.opacity = Math.max(grown, sorted * (at < SORT + 0.5 ? 1 : inside));
+        c.value.textContent = wide < 5.5 ? 'No accounts' : '?';
+        place(c.name, x, 0, 0.7, nameIn, 14);
+        place(c.value, x, 0.1, 0, grown * shown, -12);
         return;
       }
-      const grown = a.corrected ? ramp(k - 1.8, k - 1.05, at) : ramp(k - 0.8, k - 0.05, at);
-      const fixing = a.corrected ? ramp(k - 0.75, k - 0.05, at) : 1;
-      const revenue = a.corrected ? mix(a.asFiled.revenue, a.revenue, fixing) : a.revenue;
-      const earned = a.corrected ? mix(a.asFiled.profit, a.profit, fixing) : a.profit;
+      const view = switched > 0 ? swap(switched, c.i, N) : { sales: 1, profit: 0 };
+      const w = wrongOf[c.i];
+      const fixed = w < 0 || at < w - 0.9 ? 1 : ramp(w + 0.25, w + 0.9, at);
+      const revenue = mix(a.asFiled?.revenue ?? a.revenue, a.revenue, fixed);
+      const earned = mix(a.asFiled?.profit ?? a.profit, a.profit, fixed);
       const loss = a.profit < 0;
-      const sales = H(revenue) * grown;
-      const kept = H(Math.abs(earned)) * grown;
-      const own = H(a.profit) * taller;
-      // Sales view: the cap is the part kept, or the overspend. Profit view: profit alone.
-      const base = loss ? sales : Math.max(0, sales - kept);
-      const capHigh = mix(kept, Math.abs(own), profit);
-      c.body.scale.y = Math.max(0.001, mix(base, 0, profit));
-      c.body.visible = grown > 0.001 && profit < 0.99;
-      c.cap.position.y = mix(base, loss ? own : 0, profit);
-      c.cap.scale.y = Math.max(0.001, capHigh);
-      c.cap.visible = grown > 0.001;
-      const ending = at > LAST - 0.5;
-      const isChosen = ending && c.i === chosen;
-      c.body.material.color.copy(main).lerp(pale, ending && !isChosen ? Math.max(dim, 0.45 * ramp(LAST - 0.5, LAST, at)) : dim);
-      c.hits.forEach((m) => m.material.emissive.set(c.hover ? 0x222222 : 0));
-      c.value.textContent = profit > 0.5 ? (loss ? '−' : '') + short(a.profit) : fixing < 0.05 ? short(a.asFiled?.revenue ?? revenue) : short(fixing < 0.99 ? Math.round(revenue) : revenue);
-      const top = mix(base + capHigh, loss ? 0 : own, profit);
-      place(c.value, x, top, 0, grown * (1 - dim * 0.55) * (shown || isChosen ? 1 : 0), -16);
-      place(c.name, x, 0, 0.86, named * (1 - dim * 0.5) * shown, loss ? 26 * profit : 0);
+      const own = H(Math.abs(a.profit)) * taller;
+      const sales = H(revenue) * grown * view.sales;
+      const part = H(Math.abs(earned)) * grown * view.sales;
+      // Sales: the cap is the part kept, or the overspend on top. Profit: the cap stands alone,
+      // rising from the floor, or hanging below it for a loss.
+      const base = loss ? sales : Math.max(0, sales - part);
+      const alone = view.profit > 0;
+      const high = alone ? own * view.profit : part;
+      c.body.scale.y = Math.max(0.001, base);
+      c.body.visible = base > 0.004;
+      c.cap.position.y = alone ? (loss ? -high : 0) : base;
+      c.cap.scale.y = Math.max(0.001, high);
+      c.cap.visible = high > 0.004;
+      c.hits.forEach((m) => m.material.emissive.set(c.hover ? 0x1c1c1c : 0));
+      c.value.textContent = alone ? `${loss ? '−' : ''}${short(a.profit * view.profit, a.profit)}` : short(revenue * grown * view.sales, fixed < 0.02 ? a.asFiled?.revenue : a.revenue);
+      const top = alone ? (loss ? 0 : high) : base + part;
+      const solid = Math.max(ramp(0, 0.35, alone ? view.profit : view.sales), 0) * ramp(0.02, 0.4, grown);
+      place(c.value, x, top, 0, solid * shown, -18, 28);
+      place(c.name, x, alone && loss ? -high : 0, 0.7, nameIn, 14);
     });
 
     side.forEach((s) => {
-      const k = stepOf[s.i];
-      const grown = ramp(k - 0.4, k, at) * (1 - profit);
+      const inside = mix(s.i >= A[0] && s.i <= A[1] ? 1 : 0, s.i >= B[0] && s.i <= B[1] ? 1 : 0, ease(f));
+      const k = riseOf[s.i];
+      const grown = ramp(k - 0.35, k, at) * (1 - ramp(LAST - 0.75, LAST - 0.25, at)) * inside;
       s.block.scale.y = Math.max(0.001, H(s.v) * grown);
-      s.block.visible = H(s.v) * grown > 0.02;
-      place(s.name, s.block.position.x + 0.1, H(s.v) * grown, s.block.position.z, grown * (1 - ramp(0.25, 0.7, Math.abs(at - k))), -18);
+      s.block.visible = H(s.v) * grown > 0.01;
+      place(s.name, s.block.position.x, H(s.v) * grown, s.block.position.z, grown * (1 - ramp(0.25, 0.6, Math.abs(at - k))), -16, 66);
     });
     R.render(scene, cam);
   }
 
   let last = 0;
   R.setAnimationLoop((now) => {
-    if (!visible) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    if (!visible) return;
     const g = goal();
-    const k = calm ? 1 : 1 - Math.exp(-dt * 7);
-    const moving = Math.abs(g - at) > 0.0004 || Math.abs(metric - tall) > 0.002;
-    at = moving ? mix(at, g, k) : g;
-    tall = moving ? mix(tall, metric, k) : metric;
-    if (!drag && g < LAST && (yaw || pitch)) {
-      yaw = Math.abs(yaw) < 0.002 ? 0 : yaw * (1 - k * 0.4);
-      pitch = Math.abs(pitch) < 0.002 ? 0 : pitch * (1 - k * 0.4);
-      dirty = true;
+    let moving = dirty || Boolean(drag);
+    if (calm) { moving ||= story.value !== g || switched !== metric; story.jump(g); switched = metric; } else {
+      moving = story.step(g, dt) || moving;
+      if (opened < 1) { opened = Math.min(1, opened + dt / 1.7); moving = true; }
+      if (switched !== metric) { switched = clamp(switched + (Math.sign(metric - switched) * dt) / 1.5); moving = true; }
     }
-    if (moving || dirty || drag || (!calm && at < 1)) { dirty = false; draw(now); }
+    if (!drag && g < LAST) yaw = pitch = 0;
+    moving = turning.yaw.step(yaw, dt) || moving;
+    moving = turning.pitch.step(pitch, dt) || moving;
+    // Loose or held-up papers drift gently, so keep drawing while any are in view.
+    const at = story.value;
+    const drifting = !calm && ((at > 0.05 && at < SORT) || evidence.some((e) => Math.abs(at - e.step) < 0.65));
+    if (moving || drifting) { dirty = false; draw(at, now); }
   });
 
   /* Pointing, tapping and dragging */
@@ -368,13 +427,13 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     if (!d || d.far > 5) return;
     const u = under(e);
     if (u?.paper) onPaper(u.paper.original);
-    else if (u?.year !== undefined) onYear(u.year, at > LAST - 0.5);
+    else if (u?.year !== undefined) onYear(u.year);
   });
   on(canvas, 'pointercancel', () => { drag = null; });
 
   return {
     taller,
-    set(next) { ({ metric = metric, chosen = chosen } = next); dirty = true; },
+    set(next) { if (next.metric !== undefined) metric = next.metric; dirty = true; },
     destroy() {
       R.setAnimationLoop(null);
       stop.abort();
