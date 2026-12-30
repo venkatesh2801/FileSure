@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clean } from '../js/clean.js';
-import { buildStory, verdict, fixesMade, yearDetails } from '../js/story.js';
+import { buildStory, verdict, fixesMade, yearDetails, filingName, howUsed } from '../js/story.js';
 
 const load = (p) => clean(JSON.parse(readFileSync(new URL(p, import.meta.url))));
 const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -72,4 +72,20 @@ test('a 500-record file is cleaned correctly and its many loans are summed up', 
 test('the papers the story talks about can be opened from the text', () => {
   const html = story.map((s) => s.html).join('');
   for (const id of ['S1102', 'S1190', 'S1239']) assert.ok(html.includes(`data-open="${id}"`), id);
+});
+
+test('each filing says how the story used it', () => {
+  const used = (id) => howUsed(data, data.filings.find((f) => f.id === id));
+  assert.match(used('S1239').text, /read the unit as crores, giving sales of ₹891 lakh and a profit of ₹77 lakh. This is our correction/);
+  assert.match(used('S1014').text, /Converted to sales of ₹18.4 lakh and a loss of ₹3.1 lakh/);
+  assert.match(used('S1166').text, /^Not used.*S1171/);
+  assert.match(used('S1171').text, /in place of S1166/);
+  assert.match(used('S1190').text, /don’t use this date/);
+  assert.match(used('S1081').text, /twice, dated 29\/10\/2019 and 2019-10-29/);
+  const plain = data.filings.filter((f) => !howUsed(data, f).changed).map((f) => f.id);
+  assert.equal(plain.length, 11);
+});
+
+test('two versions of one year can be told apart', () => {
+  assert.deepEqual(data.filings.filter((f) => f.year === '2021-22').map((f) => filingName(data, f)), ['Accounts (first version)', 'Accounts (revised)']);
 });

@@ -218,7 +218,7 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     const r = Math.floor(n / across);
     p.loose = new T.Vector3((c - (across - 1) / 2) * 2.05 + (down > 1 ? (r % 2 ? 0.5 : -0.3) : 0) + random() * 0.6, 0.9 + (down - 1 - r) * 1.75 + random() * 0.5, random() * 3.4);
     p.looseTurn = turn(random() * 0.6, random() * 0.9, random() * 0.6);
-    p.sorted = new T.Vector3(laneX(p.y), (p.f.dateDoubtful && lanes === 1 ? 0.75 : 0.34) + (lanes > 1 ? p.row * 0.06 : 0), 2.15 + laneZ(p.y) + p.row * paperStep);
+    p.sorted = new T.Vector3(laneX(p.y), (p.f.dateDoubtful && lanes === 1 ? 0.75 : 0.34) + (lanes > 1 ? p.row * 0.06 : 0), (lanes > 1 ? 2.15 : 2.65) + laneZ(p.y) + p.row * paperStep);
     p.home = new T.Vector3(X(p.y), 0.5, 0);
     p.sortedTurn = p.f.dateDoubtful && lanes === 1 ? turn(-0.95, 0, 0.16) : turn(-Math.PI / 2 + 0.42, 0, 0);
   });
@@ -245,7 +245,7 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
   const deepestLoss = Math.max(0, ...known.map((y) => -H(y.accounts.profit) * taller));
   const shots = steps.map((s, i) => {
     if (s.kind === 'pile') return [0, Math.max(1.2, cloudHigh - 0.1), 0, across * 2.05 + 1.3, down * 1.75 + 1.4, 0, 0.02];
-    if (s.kind === 'sort') return lanes > 1 ? [0, 0, 0.6 + (lanes * laneDeep) / 2, perLane * GAP + 0.5, lanes * laneDeep + 1, 0, 1.2] : [0, 0, 1.3 + most * 0.6, width + 0.5, 3 + most * 1.7, 0, 1.05];
+    if (s.kind === 'sort') return lanes > 1 ? [0, 0, 0.6 + (lanes * laneDeep) / 2, perLane * GAP + 0.5, lanes * laneDeep + 1, 0, 1.2] : [0, 0, 1.6 + most * 0.6, width + 0.5, 3 + most * 1.7, 0, 1.05];
     const held = Math.max(0, ...evidence.filter((e) => e.step === i).map((e) => e.at.y + e.high));
     return front(...s.focus, Math.max(tallest(...s.focus) * zooms[i], held), s.kind === 'whole' ? deepestLoss * zooms[i] : 0);
   });
@@ -363,9 +363,10 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
       const [nameX, nameZ] = inLanes ? [laneX(c.i), 1.05 + laneZ(c.i)] : [x, 0.7];
       if (!a) {
         c.gap.material.opacity = Math.max(grown, (lanes > 1 ? 0 : 1) * sorted * (at < SORT + 0.5 ? 1 : inside));
-        c.value.textContent = wide < 5.5 ? 'No accounts' : '?';
+        const sorting = lanes === 1 && at > PILE && at < SORT + 0.5;
+        c.value.textContent = wide < 5.5 || (sorting && !isPhone()) ? 'No accounts' : '?';
         place(c.name, nameX, 0, nameZ, nameIn, inLanes ? 0 : 14, 20);
-        place(c.value, x, 0.1, 0, grown * shown, -12);
+        place(c.value, x, 0.1, 0, Math.max(grown * shown, sorting ? sorted * (1 - ramp(SORT + 0.2, SORT + 0.45, at)) : 0), sorting ? (isPhone() ? 0 : -26) : -12);
         return;
       }
       const view = switched > 0 ? swap(switched, c.i, N) : { sales: 1, profit: 0 };
@@ -377,22 +378,22 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
       const own = H(Math.abs(a.profit)) * taller * zoom;
       const sales = H(revenue) * zoom * grown * view.sales;
       const part = H(Math.abs(earned)) * zoom * grown * view.sales;
-      // Sales: the cap is the part kept, or the overspend on top. Profit: the cap stands alone,
-      // rising from the floor, or hanging below it for a loss.
+      // Column height is always sales alone. The green cap is the part of it that was kept;
+      // a loss hangs below the floor, so it never makes sales look bigger than they were.
       const base = loss ? sales : Math.max(0, sales - part);
       const alone = view.profit > 0;
-      const high = alone ? own * view.profit : part;
+      const high = alone ? own * view.profit : loss ? Math.max(part, 0.05 * grown * view.sales) : part; // a tiny loss still shows as a thin line
       c.body.scale.y = Math.max(0.001, base);
       c.body.visible = base > 0.004;
-      c.cap.position.y = alone ? (loss ? -high : 0) : base;
+      c.cap.position.y = loss ? -high : alone ? 0 : base;
       c.cap.scale.y = Math.max(0.001, high);
       c.cap.visible = high > 0.004;
       c.hits.forEach((m) => m.material.emissive.set(c.hover ? 0x1c1c1c : 0));
       c.value.textContent = alone ? `${loss ? '−' : ''}${short(a.profit * view.profit, a.profit)}` : short(revenue * grown * view.sales, fixed < 0.02 ? a.asFiled?.revenue : a.revenue);
-      const top = alone ? (loss ? 0 : high) : base + part;
+      const top = loss ? (alone ? 0 : base) : alone ? high : base + part;
       const solid = Math.max(ramp(0, 0.35, alone ? view.profit : view.sales), 0) * ramp(0.02, 0.4, grown);
       place(c.value, x, top, 0, solid * shown, -18, 28);
-      place(c.name, nameX, alone && loss ? -high : 0, nameZ, nameIn, inLanes ? 0 : 14, 20);
+      place(c.name, nameX, loss ? -high : 0, nameZ, nameIn, inLanes ? 0 : 14, 20);
     });
 
     side.forEach((s) => {
@@ -405,6 +406,8 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     });
     R.render(scene, cam);
   }
+
+  const at = () => story.value;
 
   let last = 0;
   R.setAnimationLoop((now) => {
@@ -424,9 +427,9 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     moving = turning.yaw.step(yaw, dt) || moving;
     moving = turning.pitch.step(pitch, dt) || moving;
     // Loose or held-up papers drift gently, so keep drawing while any are in view.
-    const at = story.value;
-    const drifting = !calm && ((at > 0.05 && at < SORT) || evidence.some((e) => Math.abs(at - e.step) < 0.65));
-    if (moving || drifting) { dirty = false; draw(at, now); }
+    const now_ = at();
+    const drifting = !calm && ((now_ > 0.05 && now_ < SORT) || evidence.some((e) => Math.abs(now_ - e.step) < 0.65));
+    if (moving || drifting) { dirty = false; draw(now_, now); }
   });
 
   /* Pointing, tapping and dragging */
@@ -454,7 +457,7 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     }
     if (found) return found;
     for (const c of columns) {
-      const height = c.body ? c.body.scale.y * c.body.visible + c.cap.scale.y : 0.3;
+      const height = c.body ? c.body.scale.y * c.body.visible + (c.y.accounts.profit < 0 ? 0 : c.cap.scale.y) : 0.3;
       if (c.body && !c.cap.visible) continue;
       const [sx, floorY] = toScreen(X(c.i), 0, 0);
       const topY = toScreen(X(c.i), height, 0)[1];
@@ -487,7 +490,11 @@ export async function createScene({ stage, data, steps, fields, goal, isPhone, c
     drag = null;
     if (!d || d.far > d.slack) return;
     const u = under(e);
-    if (u?.paper) onPaper(u.paper.original);
+    if (u?.paper) {
+      // A paper held up beside a note belongs with the others about that note.
+      const e = heldFor.get(u.paper);
+      onPaper(u.paper.f.id, e && Math.abs(at() - e.step) < 0.6 ? steps[e.step].papers.map((x) => x.id) : null);
+    }
     else if (u?.year !== undefined) onYear(u.year);
   });
   on(canvas, 'pointercancel', () => { drag = null; });

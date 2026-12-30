@@ -1,6 +1,6 @@
 // Loads the filings, fills in the page and keeps the text and 3D view in step.
 import { clean, showDate, FileProblem } from './clean.js';
-import { buildStory, verdict, fixesMade, yearDetails, KINDS, esc } from './story.js';
+import { buildStory, verdict, fixesMade, yearDetails, filingName, howUsed, KINDS, esc } from './story.js';
 
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,36 +30,72 @@ function openAtTop(dialog) {
   dialog.scrollTop = 0;
 }
 
-/* ---------- One filing, exactly as filed ---------- */
+/* ---------- One filing ---------- */
 const NAMES = { id: 'Number', form: 'Form', filed: 'Filed', financial_year: 'Year', directors: 'Directors', capital_inr: 'Capital (₹)', unit: 'Unit', revenue: 'Revenue', profit: 'Profit', shareholders: 'Shareholders', shares: 'Shares', raised_inr: 'Raised (₹)', lender: 'Lender', amount_inr: 'Amount (₹)', name: 'Name', note: 'Note' };
 const fields = (f) => Object.entries(f)
   .filter(([k, v]) => v !== null && k !== 'form')
   .map(([k, v]) => [NAMES[k] ?? k, Array.isArray(v) ? v.join(', ') : typeof v === 'object' ? JSON.stringify(v) : String(v)]);
 
-function openFiling(original) {
-  $('doc-title').textContent = `${original.form}, exactly as filed`;
-  $('doc-fields').replaceChildren(...fields(original).map(([name, value]) => {
+/**
+ * Shows the original record, then how the story used it.
+ * `group` is what the reader was looking at: Previous and Next stay inside it.
+ */
+function openFiling(id, group) {
+  const { data } = current;
+  const at = group.ids.indexOf(id);
+  const f = data.filings.find((x) => x.id === id);
+  $('doc-title').textContent = filingName(data, f);
+  $('doc-fields').replaceChildren(...fields(f.original).map(([name, value]) => {
     const [row, dt, dd] = ['div', 'dt', 'dd'].map((t) => document.createElement(t));
     dt.textContent = name;
     dd.textContent = value;
     row.append(dt, dd);
     return row;
   }));
-  // Previous and Next step through every filing, oldest year first.
-  const { order } = current;
-  const at = order.findIndex((f) => f.id === String(original.id));
-  $('doc-count').textContent = `${at + 1} of ${order.length}`;
-  $('doc-back').disabled = at <= 0;
-  $('doc-next').disabled = at === order.length - 1;
-  $('doc-back').onclick = () => openFiling(order[at - 1].original);
-  $('doc-next').onclick = () => openFiling(order[at + 1].original);
+  const use = howUsed(data, f);
+  $('doc-use').className = use.changed ? 'fix' : 'plainly';
+  $('doc-use').innerHTML = `<b>In our story</b><p>${use.text}</p>`;
+  $('doc-turn').hidden = group.ids.length < 2;
+  $('doc-count').textContent = `${at + 1} of ${group.ids.length} ${group.name}`;
+  $('doc-back').disabled = at === 0;
+  $('doc-next').disabled = at === group.ids.length - 1;
+  $('doc-back').onclick = () => openFiling(group.ids[at - 1], group);
+  $('doc-next').onclick = () => openFiling(group.ids[at + 1], group);
   if (!$('doc').open) openAtTop($('doc'));
 }
+const everyFiling = () => ({ name: 'filings', ids: current.order.map((f) => f.id) });
+const yearFilings = (label) => ({ name: `in ${label}`, ids: current.order.filter((f) => f.year === label).map((f) => f.id) });
+const kindFilings = (form) => ({ name: 'of this kind', ids: current.order.filter((f) => f.form === form).map((f) => f.id) });
+const noteFilings = (ids) => ({ name: '', ids });
 
-/** A row of large cards under the sorted papers: swipe along it and tap one to read it. */
+/** A row of large cards under the sorted papers: swipe, drag or use the arrows, and tap one to read it. */
 function drawShelf(data, order) {
-  const cards = order.map((f) => `<button type="button" data-open="${esc(f.id)}"><span>${f.year}</span><b>${esc(f.form)}</b></button>`);
-  $('shelf').innerHTML = `<p>Tap ${cards.length === 1 ? 'it' : 'any of them'} to read it.</p><div class="shelf" role="group" aria-label="All filings">${cards.join('')}</div>`;
+  const cards = order.map((f) => `<button type="button" data-open="${esc(f.id)}"><span>${f.year}</span><b>${esc(filingName(data, f))}</b></button>`);
+  $('shelf').innerHTML = `<div class="shelf-top"><p>Tap ${cards.length === 1 ? 'it' : 'any of them'} to read it.</p><span><button type="button" class="arrow" data-slide="-1" aria-label="Earlier filings"></button><button type="button" class="arrow" data-slide="1" aria-label="Later filings"></button></span></div><div class="shelf" role="group" aria-label="All filings">${cards.join('')}</div>`;
+  const row = $('shelf').querySelector('.shelf');
+  const [back, on] = $('shelf').querySelectorAll('.arrow');
+  const ends = () => {
+    back.disabled = row.scrollLeft < 4;
+    on.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
+    back.parentElement.hidden = row.scrollWidth <= row.clientWidth + 4;
+  };
+  for (const b of [back, on]) b.onclick = () => row.scrollBy({ left: Number(b.dataset.slide) * row.clientWidth * 0.8, behavior: calm ? 'instant' : 'smooth' });
+  row.addEventListener('scroll', ends, { passive: true });
+  new ResizeObserver(ends).observe(row);
+  // Touch screens swipe by themselves; this lets a mouse drag the row too.
+  let from = null;
+  let dragged = false;
+  row.addEventListener('pointerdown', (e) => { dragged = false; if (e.pointerType === 'mouse' && e.button === 0) from = { x: e.clientX, left: row.scrollLeft }; });
+  row.addEventListener('pointermove', (e) => {
+    if (!from) return;
+    if (!dragged && Math.abs(e.clientX - from.x) > 6) { dragged = true; row.setPointerCapture(e.pointerId); row.classList.add('dragging'); }
+    if (dragged) row.scrollLeft = from.left - (e.clientX - from.x);
+  });
+  const drop = () => { from = null; row.classList.remove('dragging'); };
+  row.addEventListener('pointerup', drop);
+  row.addEventListener('pointercancel', drop);
+  row.addEventListener('click', (e) => { if (dragged) { e.stopPropagation(); dragged = false; } }, true);
+  ends();
 }
 /* ---------- One year, in full ---------- */
 function openYear(i) {
@@ -68,8 +104,9 @@ function openYear(i) {
   $('year-title').textContent = y.label;
   $('year-dates').textContent = `${showDate(y.from)} to ${showDate(y.to)}`;
   $('year-body').innerHTML = yearDetails(data, i);
-  const papers = data.filings.filter((f) => f.year === y.label);
-  $('year-papers').innerHTML = papers.length ? `<h4>Filings</h4>${papers.map((f) => `<button type="button" data-doc="${data.filings.indexOf(f)}">${esc(f.form)}</button>`).join('')}` : '';
+  const papers = current.order.filter((f) => f.year === y.label);
+  $('year-papers').innerHTML = papers.length ? `<h4>Filings</h4>${papers.map((f) => `<button type="button" data-doc="${esc(f.id)}">${esc(filingName(data, f))}</button>`).join('')}` : '';
+  $('year-papers').onclick = (e) => { const b = e.target.closest('[data-doc]'); if (b) openFiling(b.dataset.doc, yearFilings(y.label)); };
   openAtTop($('year'));
 }
 for (const d of document.querySelectorAll('dialog')) {
@@ -130,7 +167,7 @@ function chooseMetric(metric) {
   const n = view?.taller ?? 1;
   $('scale').textContent = metric
     ? `${n > 1 ? `Profit is drawn ${n.toLocaleString('en-IN')} times taller than sales here, so you can see it. ` : ''}Losses go below the floor.`
-    : 'The green top is the part it kept as profit. A red top is a loss.';
+    : 'The green top is the part it kept as profit. Red below the floor is a loss.';
   view?.set({ metric });
 }
 
@@ -151,7 +188,7 @@ function drawFilings(data) {
     return f.name ?? f.lender ?? f.directors?.join(', ') ?? (f.shares ? `${f.shares.toLocaleString('en-IN')} shares` : f.id);
   };
   $('kinds').innerHTML = groups.map((k) => `<details class="kind"><summary><b>${esc(k)}</b><span>${KINDS[k] ?? 'We don’t know this form, so it’s listed here but not used in the story.'}</span><i>${kinds.get(k).length}</i></summary><ul>${
-    kinds.get(k).map((f) => `<li><button type="button" data-doc="${data.filings.indexOf(f)}"><span>${showDate(f.filed)}</span><span>${esc(gist(f))}${f.dateDoubtful ? ' (this date can’t be right)' : ''}</span><u>Read it</u></button></li>`).join('')
+    kinds.get(k).map((f) => `<li><button type="button" data-doc="${esc(f.id)}"><span>${showDate(f.filed)}</span><span>${esc(gist(f))}${f.dateDoubtful ? ' (this date can’t be right)' : ''}</span><u>Read it</u></button></li>`).join('')
   }</ul></details>`).join('');
 }
 
@@ -191,7 +228,7 @@ async function show(raw) {
     const { createScene } = await import('./scene.js');
     const made = await createScene({
       stage: $('stage'), data, steps, fields, goal: () => (current === mine ? goal() : 0), isPhone, calm,
-      onPaper: openFiling,
+      onPaper: (id, about) => openFiling(id, about ? noteFilings(about) : everyFiling()),
       onYear: openYear,
     });
     if (current !== mine) return made.destroy();
@@ -215,11 +252,17 @@ $('steps').onclick = (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.m) chooseMetric(Number(b.dataset.m));
-  if (b.dataset.open) openFiling(current.order.find((f) => f.id === b.dataset.open).original);
+  if (b.dataset.open) {
+    const beside = b.closest('.read');
+    openFiling(b.dataset.open, beside ? noteFilings([...beside.children].map((x) => x.dataset.open)) : everyFiling());
+  }
   if (b.dataset.year) openYear(Number(b.dataset.year));
   if ('next' in b.dataset) goToStep(1);
 };
-for (const id of ['kinds', 'year-papers']) $(id).onclick = (e) => { const b = e.target.closest('[data-doc]'); if (b) openFiling(current.data.filings[b.dataset.doc].original); };
+$('kinds').onclick = (e) => {
+  const b = e.target.closest('[data-doc]');
+  if (b) openFiling(b.dataset.doc, kindFilings(current.data.filings.find((f) => f.id === b.dataset.doc).form));
+};
 
 /* ---------- Loading ---------- */
 async function open(text) {
