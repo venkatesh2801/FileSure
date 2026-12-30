@@ -80,12 +80,38 @@ export function yearDetails(data, i) {
     if (f.form === 'Director joined') says.push(`${esc(f.name)} joined as director.`);
   }
   if (y.annualReturn) says.push(`The yearly return lists ${plural(y.annualReturn.shareholders, 'owner')}.`);
+  for (const l of data.loans.filter((l) => l.doubtful && l.repaid.year === y.label)) says.push(`A filing says the ${rupees(l.repaid.amount_inr)} loan was repaid on ${showDate(l.repaid.filed)}. That is before it was registered, so we treat the date as unknown.`);
   if (says.length) out.push(`<ul class="plain">${says.map((s) => `<li>${s}</li>`).join('')}</ul>`);
   if (a?.corrected) out.push(note('Our correction', `The filing says ${a.asFiled.revenue} lakhs. We read it as ${a.asFiled.revenue} crores.`));
   if (a?.replaced) out.push(note('Filed twice', `We use the ${a.revised ? 'version marked “Revised”' : 'later version'}. Sales went from ${money(a.replaced.revenue)} to ${money(a.revenue)}, and profit from ${signed(a.replaced.profit)} to ${signed(a.profit)}.`));
   if (a && a.unit !== 'lakhs') out.push(note(`Filed in ${a.unit}`, `The filing says ${a.original.revenue} ${a.unit}, which is ${money(a.revenue)}.`));
   return out.join('');
 }
+/** Two sets of accounts for one year need telling apart. */
+export function filingName(data, f) {
+  const a = data.years.find((y) => y.label === f.year)?.accounts;
+  if (a?.replaced?.id === f.id) return `${f.form} (first version)`;
+  if (a?.replaced && a.id === f.id) return `${f.form} (${a.revised ? 'revised' : 'later version'})`;
+  return f.form;
+}
+
+/** Whether the story uses a filing as it stands, and what we changed if not. */
+export function howUsed(data, f) {
+  const out = [];
+  const a = f.form === 'Accounts' ? data.years.find((y) => y.label === f.year)?.accounts : null;
+  if (a?.replaced?.id === f.id) return { changed: true, text: `Not used. The company filed a ${a.revised ? 'revised' : 'later'} version, ${esc(a.id)}, so we use that one.` };
+  if (a) {
+    const figures = `sales of ${money(a.revenue)} and ${a.profit < 0 ? 'a loss' : 'a profit'} of ${money(Math.abs(a.profit))}`;
+    if (a.corrected) out.push(`We read the unit as crores, giving ${figures}. This is our correction, not the company’s.`);
+    else if (a.unit !== 'lakhs') out.push(`Converted to ${figures}, so every year can be compared.`);
+    if (a.replaced) out.push(`Used in place of ${esc(a.replaced.id)}, which was filed first.`);
+  }
+  if (f.dateDoubtful) out.push('We don’t use this date. It is before the loan was registered, so both can’t be right.');
+  const twice = data.duplicates.find((d) => d.id === f.id);
+  if (twice) out.push(`This filing is in the file twice${twice.dates[0] !== twice.dates[1] ? `, dated ${twice.dates.map(esc).join(' and ')}` : ''}. We count it once.`);
+  return out.length ? { changed: true, text: out.join(' ') } : { changed: false, text: 'Used as filed. Nothing was changed.' };
+}
+
 const signed = (n) => (n < 0 ? `a loss of ${money(-n)}` : money(n));
 const note = (title, text, filings = []) => `<div class="fix"><b>${title}</b><p>${text}</p>${filings.length ? `<div class="read">${filings.map((f) => `<button type="button" data-open="${esc(f.id)}">Read the ${f.what}</button>`).join('')}</div>` : ''}</div>`;
 

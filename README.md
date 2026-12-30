@@ -10,7 +10,7 @@ The company and every figure are made up.
 
 - Scroll through the story, or tap a year at the top to jump to it
 - Tap a column or a year's line for that year's details
-- Tap a paper, or a card under "So we sorted them by year", to read a filing exactly as filed, then use Previous and Next
+- Tap a paper, or a card under "So we sorted them by year", to read the original record and see how the story used it. Previous and Next stay within what you opened: one year, one kind of filing, or all of them
 - Switch the last chart between sales and profit
 - Open another filings file at the bottom
 

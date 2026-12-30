@@ -72,8 +72,16 @@ summary{cursor:pointer}
 .seg [aria-pressed=true]{background:var(--press);color:#fff}
 
 #shelf{width:100%}
-#shelf p{color:var(--soft);margin-bottom:10px}
-.shelf{display:flex;gap:10px;overflow-x:auto;padding:3px 3px 12px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--main) transparent}
+#shelf p{color:var(--soft)}
+.shelf-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:8px}
+.shelf-top span{display:flex;gap:8px}
+.arrow{width:44px;height:44px;border:1px solid var(--main);border-radius:50%;background:var(--panel);display:grid;place-items:center}
+.arrow::before{content:"";width:9px;height:9px;border:solid var(--deep);border-width:2px 2px 0 0;rotate:45deg;margin-left:-3px}
+.arrow:first-child::before{rotate:-135deg;margin-left:3px}
+.arrow:hover{background:var(--tint)}
+.arrow:disabled{opacity:.3;cursor:default}
+.shelf.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.shelf{pointer-events:auto;display:flex;gap:10px;overflow-x:auto;padding:3px 3px 12px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--main) transparent}
 .shelf button{flex:0 0 122px;min-height:84px;padding:12px 9px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:1px solid var(--line);border-top:4px solid var(--main);border-radius:6px;background:var(--panel);scroll-snap-align:start;line-height:1.25;overflow-wrap:anywhere}
 .shelf button:hover{border-color:var(--main)}
 .shelf span{font-size:14px;color:var(--soft)}
@@ -81,6 +89,9 @@ summary{cursor:pointer}
 .read{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .read button{min-height:44px;padding:0 14px;border:1px solid var(--note);border-radius:var(--round);background:none;color:var(--note);font-weight:600;font-size:15px}
 .read button:hover{background:#fff}
+#doc-use{margin-bottom:16px}
+.plainly{font-size:16px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+.plainly b{color:var(--ink);font-weight:600}
 .turn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .turn span{font-size:15px;color:var(--soft)}
 .turn button{min-height:46px;padding:0 18px;border:1px solid var(--main);border-radius:var(--round);background:none;color:var(--deep);font-weight:600}
